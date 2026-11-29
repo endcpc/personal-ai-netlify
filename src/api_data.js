@@ -26,11 +26,25 @@
 //   GET    /api/admin/keys              POST /api/admin/rekey（金鑰輪替後重新加密）
 //   GET    /api/backup[?table=&cursor=] 分頁匯出   POST /api/backup/restore {table, rows}
 //   POST   /api/memories/suggest       {messages, provider_id, model} → 建議（不寫入）
+//   POST   /api/providers/:id/models/probe  {model_id, kind:'vision'|'tools'} 實際測試模型能力並保存（model_caps）
+//   PUT    /api/providers/:id/models/caps   {model_id, vision?, tools?, reasoning?, effort?, reset?} 手動覆寫能力
+//   GET    /api/agents[?lang=]          PUT /api/agents {overrides?, custom?, active_agent?}（Agent／角色與權限）
+//   GET    /api/tool-policy             PUT /api/tool-policy {mode, max_rounds, parallel, rule_text, role_overrides, priority}
 import { errorJson, json } from './config.js'
 import { requireAuth } from './auth.js'
 import { bodyErrorMessage, readJsonBody } from './body.js'
 import { getDb } from './db.js'
-import { fetchWithTimeout, modelsUrl, upstreamHeaders } from './providers.js'
+import { chatCompletionsUrl, fetchWithTimeout, modelsUrl, upstreamHeaders } from './providers.js'
+import {
+  capKey, detectCaps, effectiveCaps, getCapsMap, interpretProbe, looksLikeEmbedding, rememberMetaCaps, setModelCaps, toolsProbeBody, visionProbeBody,
+} from './model_caps.js'
+import {
+  ACTIVE_AGENT_SETTING, AGENTS_SETTING, DEFAULT_GROUPS, GROUPS, cleanAgentsSetting, listAgents, resolveAgent, toolGroup, toolPolicyFor,
+} from './agents.js'
+import { TOOL_POLICY_SETTING, cleanToolPolicy, defaultToolRule, getToolPolicy } from './tool_policy.js'
+import { autoToolRole, toolRole, toolServerId } from './tool_roles.js'
+import { resolveAllTools } from './doc_tools.js'
+import { resolveMcpTools } from './mcp.js'
 import {
   createProvider, deleteProvider, envProviderErrors, keyStatus, rekeyProviders, groupedModels, listProviders, providerCredentials, setProviderModels, updateProvider,
 } from './repo/providers.js'
@@ -100,13 +114,56 @@ const ROUTES = [
   ['GET', /^\/api\/profile$/, async ({ db }) => json({ ok: true, profile: await getProfile(db) })],
   ['PUT', /^\/api\/profile$/, async ({ db, body }) => json({ ok: true, profile: await putProfile(db, body.profile || body) })],
 
-  ['GET', /^\/api\/providers$/, async ({ db, env }) => json({ ok: true, providers: await listProviders(db, env), env_errors: envProviderErrors(env) })],
+  ['GET', /^\/api\/providers$/, async ({ db, env }) => json({ ok: true, providers: withCaps(await listProviders(db, env), await getCapsMap(db)), env_errors: envProviderErrors(env) })],
   ['POST', /^\/api\/providers$/, async ({ db, env, body }) => json({ ok: true, provider: await createProvider(db, env, body) }, 201)],
   ['PATCH', new RegExp(`^/api/providers/${ID}$`), async ({ db, env, body, m }) => found(await updateProvider(db, env, m[1], body), 'provider')],
   ['DELETE', new RegExp(`^/api/providers/${ID}$`), async ({ db, m }) => ok(await deleteProvider(db, m[1]))],
   ['PUT', new RegExp(`^/api/providers/${ID}/models$`), async ({ db, env, body, m }) => found(await setProviderModels(db, env, m[1], body), 'provider')],
   ['POST', new RegExp(`^/api/providers/${ID}/discover$`), async ({ db, env, m, request }) => discoverModels(db, env, m[1], request)],
-  ['GET', /^\/api\/models\/grouped$/, async ({ db, env }) => json({ ok: true, groups: await groupedModels(db, env) })],
+  ['POST', new RegExp(`^/api/providers/${ID}/models/probe$`), async ({ db, env, body, m, request }) => probeModel(db, env, m[1], body, request)],
+  ['PUT', new RegExp(`^/api/providers/${ID}/models/caps$`), async ({ db, body, m }) => {
+    const modelId = String(body.model_id || '').trim().slice(0, 200)
+    if (!modelId) return errorJson('缺少 model_id', 400, 'bad_request')
+    const patch = { source: 'manual' }
+    for (const k of ['vision', 'tools', 'reasoning']) if (typeof body[k] === 'boolean') patch[k] = body[k]
+    if (typeof body.effort === 'string') patch.effort = body.effort
+    if (body.reset) patch.reset = true
+    return json({ ok: true, model_id: modelId, caps: await setModelCaps(db, m[1], modelId, patch, { force: true }) })
+  }],
+  ['GET', /^\/api\/models\/grouped$/, async ({ db, env }) => {
+    const map = await getCapsMap(db)
+    const groups = (await groupedModels(db, env)).map((g) => ({
+      ...g, models: g.models.map((x) => ({ ...x, caps: publicCaps(effectiveCaps(map[capKey(g.provider.id, x.id)], x.id)) })),
+    }))
+    return json({ ok: true, groups })
+  }],
+
+  // Agent／角色（內建角色覆寫＋自訂 Agent＋權限）
+  ['GET', /^\/api\/agents$/, async ({ db, url }) => json({ ok: true, ...(await agentsPayload(db, url.searchParams.get('lang'))) })],
+  ['PUT', /^\/api\/agents$/, async ({ db, body, url }) => {
+    const cur = cleanAgentsSetting((await getSettings(db))[AGENTS_SETTING])
+    const patch = {}
+    if (body.overrides !== undefined || body.custom !== undefined) {
+      const next = cleanAgentsSetting({
+        overrides: body.overrides !== undefined ? body.overrides : cur.overrides,
+        custom: body.custom !== undefined ? body.custom : cur.custom,
+      })
+      patch[AGENTS_SETTING] = Object.keys(next.overrides).length || next.custom.length ? next : null
+    }
+    if (body.active_agent !== undefined) {
+      const id = String(body.active_agent || '').slice(0, 40)
+      patch[ACTIVE_AGENT_SETTING] = id && /^[a-z0-9][a-z0-9_-]{0,39}$/.test(id) ? id : null
+    }
+    if (Object.keys(patch).length) await putSettings(db, patch)
+    return json({ ok: true, ...(await agentsPayload(db, body.lang || url.searchParams.get('lang'))) })
+  }],
+  // 工具規則
+  ['GET', /^\/api\/tool-policy$/, async ({ db, env }) => json({ ok: true, ...(await toolPolicyPayload(db, env)) })],
+  ['PUT', /^\/api\/tool-policy$/, async ({ db, env, body }) => {
+    const next = cleanToolPolicy(body.policy || body)
+    await putSettings(db, { [TOOL_POLICY_SETTING]: next })
+    return json({ ok: true, ...(await toolPolicyPayload(db, env)) })
+  }],
 
   ['GET', /^\/api\/conversations$/, async ({ db, url }) => json({
     ok: true,
@@ -145,10 +202,15 @@ const ROUTES = [
   })],
   ['POST', new RegExp(`^/api/mcp/servers/${ID}/refresh$`), async ({ db, env, m }) => mcpOut(async () => ({ server: await refreshMcpServer(db, env, m[1]) }))],
   ['DELETE', new RegExp(`^/api/mcp/servers/${ID}$`), async ({ db, m }) => ok(await deleteMcpServer(db, m[1]))],
-  ['POST', /^\/api\/mcp\/call$/, async ({ db, env, body }) => mcpOut(async () => ({ result: await callMcpTool(db, env, body || {}) }))],
+  ['POST', /^\/api\/mcp\/call$/, async ({ db, env, body }) => mcpOut(async () => {
+    await assertAgentAllows(db, body)
+    return { result: await callMcpTool(db, env, body || {}) }
+  })],
   // 統一工具呼叫：docs__ 開頭＝內建文件工具（寫入類由前端先取得使用者允許），web__＝內建網路搜尋（唯讀），其餘＝MCP
   ['POST', /^\/api\/tools\/call$/, async ({ db, env, body }) => mcpOut(async () => {
     const name = body && body.name
+    // 目前 Agent 禁止的工具：伺服器拒絕（Agent 一律從設定載入，不信任前端送來的權限）
+    await assertAgentAllows(db, body)
     if (isDocTool(name)) return { result: await callDocTool(db, env, body || {}) }
     if (isWebTool(name)) return { result: await callWebTool(db, env, body || {}) }
     return { result: await callMcpTool(db, env, body || {}) }
@@ -207,6 +269,124 @@ function ok(done) {
   return done ? json({ ok: true }) : errorJson('找不到資料', 404, 'not_found')
 }
 
+// ── 模型能力 ─────────────────────────────────────────
+const publicCaps = (c) => ({ vision: !!c.vision, tools: c.tools !== false, reasoning: c.reasoning !== false, effort: c.effort || '', source: c.source || 'heuristic' })
+
+function withCaps(providers, map) {
+  return providers.map((p) => ({
+    ...p,
+    models: (p.models || []).map((x) => ({ ...x, caps: publicCaps(effectiveCaps(map[capKey(p.id, x.model_id)], x.model_id)) })),
+  }))
+}
+
+async function probeModel(db, env, id, body, request) {
+  const modelId = String((body && (body.model_id || body.model)) || '').trim().slice(0, 200)
+  const kind = body && body.kind === 'tools' ? 'tools' : 'vision'
+  if (!modelId) return errorJson('缺少 model_id', 400, 'bad_request')
+  const cred = await providerCredentials(db, env, id)
+  let upstream
+  try {
+    upstream = await fetchWithTimeout(chatCompletionsUrl(cred.baseUrl), {
+      method: 'POST',
+      headers: { ...upstreamHeaders(cred.apiKey), Accept: 'application/json' },
+      body: JSON.stringify(kind === 'tools' ? toolsProbeBody(modelId) : visionProbeBody(modelId)),
+      signal: request.signal,
+    }, 40_000)
+  } catch {
+    return errorJson('無法連線到供應商（測試逾時或網路錯誤）', 502, 'provider_unreachable')
+  }
+  let data = null
+  let detail = ''
+  const text = await upstream.text().catch(() => '')
+  try { data = JSON.parse(text) } catch {
+    // 部分供應商忽略 stream:false 仍回 SSE：把 SSE 合併成一則訊息
+    if (/^\s*data:/m.test(text)) data = sseToMessage(text)
+  }
+  if (!upstream.ok) {
+    const e = data && (data.error?.message || data.message || data.error)
+    detail = typeof e === 'string' ? e : (e ? JSON.stringify(e) : text.slice(0, 300))
+  }
+  const result = interpretProbe(kind, upstream.status, data, detail)
+  let caps
+  if (result.supported === true || result.supported === false) {
+    caps = await setModelCaps(db, id, modelId, { source: 'probe', [kind]: result.supported, probe: { [kind]: result.detail } }, { force: true })
+  } else {
+    caps = effectiveCaps((await getCapsMap(db))[capKey(id, modelId)], modelId)
+  }
+  return json({ ok: true, kind, model_id: modelId, supported: result.supported, detail: result.detail, caps: publicCaps(caps) })
+}
+
+function sseToMessage(text) {
+  let content = ''
+  const calls = []
+  for (const line of String(text).split('\n')) {
+    const t = line.trim()
+    if (!t.startsWith('data:')) continue
+    const d = t.slice(5).trim()
+    if (!d || d === '[DONE]') continue
+    try {
+      const p = JSON.parse(d)
+      const delta = p.choices && p.choices[0] && (p.choices[0].delta || p.choices[0].message)
+      if (delta && typeof delta.content === 'string') content += delta.content
+      if (delta && Array.isArray(delta.tool_calls)) for (const c of delta.tool_calls) if (c && c.function && c.function.name) calls.push({ function: { name: c.function.name } })
+    } catch {}
+  }
+  return { choices: [{ message: { content, tool_calls: calls } }] }
+}
+
+// ── Agent／工具規則 ───────────────────────────────────
+async function agentsPayload(db, lang) {
+  const s = await getSettings(db)
+  const agents = listAgents(s[AGENTS_SETTING], lang || 'zh-TW')
+  const active = typeof s[ACTIVE_AGENT_SETTING] === 'string' && agents.some((a) => a.id === s[ACTIVE_AGENT_SETTING]) ? s[ACTIVE_AGENT_SETTING] : 'none'
+  return { agents, active_agent: active, groups: GROUPS, default_groups: DEFAULT_GROUPS }
+}
+
+/** 被目前 Agent 禁止的工具 → 403。沒送 agent_id 時用 settings.active_agent。 */
+async function assertAgentAllows(db, body) {
+  const name = String((body && body.name) || '')
+  if (!name) return
+  const s = await getSettings(db)
+  const agent = await resolveAgent(db, body && typeof body.agent_id === 'string' ? body.agent_id : '', { settings: s })
+  const policy = cleanToolPolicy(s[TOOL_POLICY_SETTING])
+  if (policy.mode === 'none') throw Object.assign(new Error('工具規則設為「禁止工具」，無法執行工具'), { status: 403 })
+  // MCP 工具的說明（判斷是否屬於「讀取網頁」群組）
+  let desc = ''
+  const sid = toolServerId(name)
+  if (sid && Array.isArray(s['mcp.servers'])) {
+    const srv = s['mcp.servers'].find((x) => x && x.id === sid)
+    const tool = srv && (srv.tools || []).find((t) => t && name === `${sid}__${String(t.name).replace(/[^A-Za-z0-9_-]/g, '_')}`.slice(0, 64))
+    if (tool) desc = tool.description || ''
+  }
+  if (toolPolicyFor(agent, name, desc, policy.role_overrides) === 'deny') {
+    throw Object.assign(new Error(`目前角色「${agent ? agent.name : ''}」不允許使用這個工具`), { status: 403 })
+  }
+}
+
+async function toolPolicyPayload(db, env) {
+  const policy = await getToolPolicy(db)
+  let tools = []
+  try { tools = await resolveAllTools(db, resolveMcpTools, undefined, env) } catch {}
+  let servers = []
+  try { servers = (await listMcpServers(db, env)).servers } catch {}
+  const serverName = Object.fromEntries(servers.map((x) => [x.id, x.name]))
+  return {
+    policy,
+    default_rule: defaultToolRule(tools, policy),
+    tools: tools.map((t) => {
+      const f = t.function || {}
+      const sid = toolServerId(f.name)
+      return {
+        name: f.name, description: String(f.description || '').slice(0, 300),
+        role: toolRole(f.name, f.description, policy.role_overrides) || 'other', auto_role: autoToolRole(f.name, f.description) || 'other',
+        server_id: sid, server_name: sid ? (serverName[sid] || sid) : (f.name.startsWith('docs__') ? '文件' : '網路'),
+        group: toolGroup(f.name, f.description, policy.role_overrides),
+      }
+    }),
+    servers: servers.map((x) => ({ id: x.id, name: x.name, enabled: x.enabled })),
+  }
+}
+
 async function discoverModels(db, env, id, request) {
   const cred = await providerCredentials(db, env, id)
   let upstream
@@ -222,11 +402,28 @@ async function discoverModels(db, env, id, request) {
   let data
   try { data = await upstream.json() } catch { return errorJson('供應商回應格式不正確', 502, 'bad_provider_json') }
   const rows = Array.isArray(data.data) ? data.data : Array.isArray(data.models) ? data.models : []
-  const models = rows
-    .map((r) => (typeof r === 'string' ? r : r && (r.id || r.name)))
-    .filter((x) => typeof x === 'string' && x && x.length < 200)
-    .slice(0, 500)
-  return json({ ok: true, models })
+  const items = []
+  const seen = new Set()
+  for (const r of rows) {
+    // Gemini 原生格式的 name 是 models/gemini-…，OpenAI 相容端點用 id
+    let mid = typeof r === 'string' ? r : r && (r.id || r.name)
+    if (typeof mid !== 'string' || !mid || mid.length >= 200) continue
+    if (typeof r === 'object' && !r.id && /^models\//.test(mid)) mid = mid.slice(7)
+    if (seen.has(mid)) continue
+    seen.add(mid)
+    const row = typeof r === 'object' ? r : null
+    items.push({
+      id: mid,
+      name: row && typeof (row.display_name || row.displayName || row.name) === 'string' && (row.display_name || row.displayName || row.name) !== mid ? String(row.display_name || row.displayName || row.name).slice(0, 200) : '',
+      caps: detectCaps(mid, row),
+      embed: looksLikeEmbedding(mid, row),
+      context_length: row && Number(row.context_length || row.inputTokenLimit || row.context_window) || null,
+    })
+    if (items.length >= 1000) break
+  }
+  // 供應商有給中繼資料（例如 OpenRouter）時記下能力，不覆蓋測試或手動設定
+  try { await rememberMetaCaps(db, id, items) } catch (err) { console.error('remember caps failed', err && err.message) }
+  return json({ ok: true, models: items.map((x) => x.id), items })
 }
 
 /** 回傳 Response；路徑不屬於資料 API 時回 null。 */

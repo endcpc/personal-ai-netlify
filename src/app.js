@@ -22,16 +22,12 @@ import { loginResponse } from './login_page.js'
 import { htmlResponse } from './html_shell.js'
 import { applySecurityHeaders, previewFrameResponse, sameOriginRequest } from './security.js'
 import { bodyErrorMessage, readFormBody, readJsonBody } from './body.js'
-import { handleChat, replySaver } from './chat.js'
-import { saveServerMessages } from './repo/conversations.js'
-import { chatContextLoader } from './repo/context.js'
-import { resolveMcpTools } from './mcp.js'
-import { resolveAllTools } from './doc_tools.js'
-import { resolveWebSearch } from './web_search_config.js'
+import { handleChat } from './chat.js'
+import { chatHooks } from './chat_hooks.js'
 import { handleImageRequest } from './images.js'
 import { TOOLS, runTool } from './tools/registry.js'
 import { envProviders, fetchWithTimeout, modelsUrl, providerFromBody, upstreamHeaders } from './providers.js'
-import { providerCredentials, resolveChatProvider } from './repo/providers.js'
+import { providerCredentials } from './repo/providers.js'
 
 // Netlify 版：靜態檔由 CDN 直接提供（public/），這個 router 只處理頁面與 /api/*。
 // /api/chat 由 Edge Function 先攔截（見 netlify/edge-functions/chat.js），不會進到這裡；
@@ -99,13 +95,8 @@ async function apiRoute(request, env, path, method) {
   if (path === '/api/chat') {
     if (method !== 'POST') return errorJson('Method not allowed', 405)
     if (!(await requireAuth(request, env))) return errorJson('請先登入', 401, 'unauthorized')
-    return handleChat(request, env, {
-      resolveProvider: (body, e) => resolveChatProvider(getDb(e), body, e),
-      loadContext: getDb(env) ? chatContextLoader(getDb(env)) : undefined,
-      resolveSearch: getDb(env) ? (e) => resolveWebSearch(getDb(e), e) : undefined,
-      resolveTools: getDb(env) ? (e) => resolveAllTools(getDb(env), resolveMcpTools, undefined, e || env) : undefined,
-      saveReply: getDb(env) ? replySaver((input) => saveServerMessages(getDb(env), input)) : undefined,
-    })
+    // 與 Edge Function 共用同一組掛勾（src/chat_hooks.js），兩條路徑行為一致
+    return handleChat(request, env, chatHooks(getDb(env)))
   }
   if (path === '/api/image') {
     if (!['GET', 'POST'].includes(method)) return errorJson('Method not allowed', 405)
