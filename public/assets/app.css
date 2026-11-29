@@ -265,6 +265,9 @@
       min-width: 280px; width: max(100%, 300px); max-width: min(380px, calc(100vw - 24px));
       background: var(--card); border: 1px solid var(--line-2); border-radius: 14px; padding: 6px;
       box-shadow: 0 18px 48px rgba(0,0,0,0.55);
+      /* 模型多時可上下捲動：高度限制在視窗內（52px 頂欄＋間距），不讓選項跑出畫面外 */
+      max-height: calc(100vh - 80px); max-height: calc(100dvh - 80px);
+      overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch;
     }
     .model-picker.open .model-menu { display: block; }
     .model-option {
