@@ -14,7 +14,7 @@
 
 技術：Netlify Functions／Edge Functions＋Neon Postgres（pgvector）＋S3 相容物件儲存。由 [`scupro/personal-ai`](https://github.com/scupro/personal-ai)（Cloudflare Workers＋D1）移植而來。
 
-> **狀態**：已正式部署，含 MCP 工具、文件工具、網路搜尋工具與伺服器端保存回答；92 項測試通過。
+> **狀態**：已正式部署，含 MCP 工具、文件工具、網路搜尋工具與伺服器端保存回答；109 項測試通過。
 > 尚未實測：真實 MCP 伺服器、Neon Object Storage、中文 BM25（lakebase）、Jina／Tavily 網頁搜尋、用戶端斷線後 Edge 背景保存回答。
 
 - 完整架構與設計理由：[`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md)
@@ -37,7 +37,10 @@
 | 語意嵌入 | **預設關閉**（只用關鍵字）；在面板選任一供應商的嵌入模型即開啟（例如 Cloudflare Workers AI `@cf/baai/bge-m3`、Cohere `embed-v5.0-pro`、OpenAI `text-embedding-3-small`） |
 | 技能 | 自訂技能由伺服器注入系統提示（always／keyword／手動）；輸入框可選技能，前端無法偽造 |
 | 記憶 | 長期記憶由伺服器注入；對話後可產生「記憶建議」，**使用者確認後才寫入** |
-| MCP 工具 | 面板新增遠端 MCP 伺服器（Streamable HTTP）；Token 加密存 Neon；模型要呼叫工具時**先在對話中顯示確認卡，按「允許」才執行** |
+| MCP 工具 | 面板新增遠端 MCP 伺服器（Streamable HTTP）；Token 加密存 Neon；模型要呼叫工具時**先在對話中顯示確認卡，按「允許」才執行** ；伺服器可用 ↑↓ 排序（工具依此順序提供，總數上限 64） |
+| 選工具規則 | 依工具名稱／說明判斷用途（讀取網頁、網路搜尋、執行程式碼），在工具說明加用途標記並在系統提示加入規則：有網址用讀取網頁工具，沙盒只用來執行程式（`src/tool_roles.js`） |
+| 供應商排序 | 供應商頁 ↑↓ 調整順序（寫入 `sort_order`），模型選單依此排序；環境變數供應商不可排序 |
+| 溫度 | 設定「一般」可調 0–2（存在瀏覽器 `ta_temperature`），隨每次請求送出 |
 | 維運 | 金鑰輪替與重新加密、JSON 分頁備份與還原、舊 D1 資料匯入 |
 
 ## 架構

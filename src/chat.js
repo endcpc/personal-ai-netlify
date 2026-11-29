@@ -11,6 +11,7 @@ import {
   providerError,
   upstreamHeaders,
 } from './providers.js'
+import { tagToolDescriptions, toolChoiceRule } from './tool_roles.js'
 import { formatSearchContext, limitSearchResults, searchLimits, searchWeb } from './tools/search.js'
 import { bodyErrorMessage, readJsonBody } from './body.js'
 
@@ -111,6 +112,7 @@ function systemPrompt(body, searchResults) {
   // 伺服器注入的技能與 Memory（第四階段）；只能由伺服器設定，前端送來的同名欄位會被忽略
   if (typeof body.__serverContext === 'string' && body.__serverContext) parts.push(body.__serverContext)
   parts.push(toolRules(body.__toolNames, { exhausted: !!body.__toolsExhausted }))
+  if (!body.__toolsExhausted && typeof body.__toolChoice === 'string' && body.__toolChoice) parts.push(body.__toolChoice)
   // 沒有 tools 定義時，工具回合改以文字放進 system（見 toolTurnsText）
   if (body.__toolTurnsAsText) {
     const tt = toolTurnsText(body.tool_turns)
@@ -428,6 +430,7 @@ export async function handleChat(request, env, { resolveProvider, loadContext, r
 
   // 工具（內建文件工具＋MCP）：先決定，系統提示才能據此加入誠實規則
   delete body.__toolNames
+  delete body.__toolChoice
   delete body.__toolsExhausted
   delete body.__toolTurnsAsText
   // tools_exhausted：前端工具回合已用完 → 這次不送工具，要求模型只根據已取得的結果回答
@@ -436,6 +439,9 @@ export async function handleChat(request, env, { resolveProvider, loadContext, r
   if (resolveTools && body.use_tools !== false) {
     try { tools = (await resolveTools(env)) || [] } catch (err) { console.error('tools load failed', err && err.message) }
   }
+  // 工具用途標記與選工具規則：避免拿沙盒（執行程式碼）抓網頁等繞路行為（src/tool_roles.js）
+  tools = tagToolDescriptions(tools)
+  body.__toolChoice = toolChoiceRule(tools)
   body.__toolNames = tools.map((t) => t && t.function && t.function.name).filter(Boolean)
   body.__toolTurnsAsText = !tools.length && Array.isArray(body.tool_turns) && body.tool_turns.length > 0
 

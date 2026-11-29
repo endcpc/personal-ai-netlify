@@ -252,6 +252,12 @@ export async function updateMcpServer(db, env = {}, id, body = {}, ownerId = OWN
   if (body.url !== undefined) { const u = normalizeMcpUrl(body.url); if (u !== s.url) { s.url = u; needRefresh = true } }
   if (body.header_name !== undefined) { s.header_name = cleanHeaderName(body.header_name); needRefresh = true }
   if (body.enabled !== undefined) s.enabled = !!body.enabled
+  // 排序：move = 'up' | 'down'，與相鄰伺服器交換位置（工具依伺服器順序提供給模型，總數上限 64）
+  if (body.move === 'up' || body.move === 'down') {
+    const i = list.indexOf(s)
+    const j = body.move === 'up' ? i - 1 : i + 1
+    if (j >= 0 && j < list.length) { list[i] = list[j]; list[j] = s }
+  }
   if (body.disabled_tools !== undefined) {
     s.disabled_tools = (Array.isArray(body.disabled_tools) ? body.disabled_tools : []).map((x) => String(x).slice(0, 128)).slice(0, MAX_TOOLS)
   }

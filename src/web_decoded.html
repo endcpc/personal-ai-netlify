@@ -1380,6 +1380,13 @@ body:has(.art-panel.open) .tap-builder-pill { width: 32px; padding: 0; justify-c
               <button type="button" class="choice-pill" data-pref="ta_len_mode" data-value="extendido" data-i18n="long">Largo</button>
             </div>
           </div>
+          <div class="form-group">
+            <label class="form-label">溫度（越低越穩定，越高越有變化）</label>
+            <div class="settings-row">
+              <input type="range" id="set-temperature" min="0" max="2" step="0.1" value="0.7" oninput="document.getElementById('temp-value').textContent=this.value">
+              <span id="temp-value">0.7</span>
+            </div>
+          </div>
           <p class="settings-hint">Personal AI · 2026.2 · ai.personal-ai.workers.dev</p>
         </div>
 
@@ -1555,6 +1562,8 @@ body:has(.art-panel.open) .tap-builder-pill { width: 32px; padding: 0; justify-c
             <label class="form-label">使用中的供應商</label>
             <div style="display:flex;gap:6px">
               <select id="provider-active-select" class="form-input" style="flex:1"></select>
+              <button type="button" id="provider-up-btn" class="topbar-action-btn" title="往前移（模型選單也依此排序）">↑</button>
+              <button type="button" id="provider-down-btn" class="topbar-action-btn" title="往後移">↓</button>
               <button type="button" id="provider-new-btn" class="topbar-action-btn">新增</button>
             </div>
           </div>
@@ -2099,6 +2108,27 @@ body:has(.art-panel.open) .tap-builder-pill { width: 32px; padding: 0; justify-c
     sel.value = list.some(function(p) { return p.id === want; }) ? want : (list[0] ? list[0].id : '__new');
     loadProviderForm(sel.value === '__new' ? '' : sel.value);
   }
+  // 供應商排序：只調整資料庫中的供應商（環境變數供應商唯讀），把 sort_order 依新順序重寫
+  async function moveProvider(delta) {
+    var sel = document.getElementById('provider-active-select');
+    var id = sel ? sel.value : '';
+    if (!serverMode() || !id || id === '__new') return;
+    var db = SERVER_PROVIDERS.filter(function(p) { return !p.readonly && p.source !== 'env'; });
+    var i = -1;
+    for (var k = 0; k < db.length; k++) if (db[k].id === id) i = k;
+    if (i < 0) { setProviderStatus('環境變數供應商無法排序', true); return; }
+    var j = i + delta;
+    if (j < 0 || j >= db.length) return;
+    var tmp = db[i]; db[i] = db[j]; db[j] = tmp;
+    try {
+      for (var n = 0; n < db.length; n++) {
+        if (db[n].sort_order !== n) await storeFetch('PATCH', '/api/providers/' + encodeURIComponent(db[n].id), { sort_order: n });
+      }
+      await loadServerProviders();
+      if (sel) { sel.value = id; loadProviderForm(id); }
+      setProviderStatus('已調整順序', false);
+    } catch (e) { setProviderStatus(e.message || '排序失敗', true); }
+  }
   async function saveProvider() {
     var v = providerFormValues();
     var editing = editingProviderId() ? providerById(editingProviderId()) : null;
@@ -2197,6 +2227,8 @@ body:has(.art-panel.open) .tap-builder-pill { width: 32px; padding: 0; justify-c
     var sel = document.getElementById('provider-active-select');
     if (sel) sel.addEventListener('change', function() { loadProviderForm(this.value === '__new' ? '' : this.value); });
     var bind = function(id, fn) { var el = document.getElementById(id); if (el) el.addEventListener('click', fn); };
+    bind('provider-up-btn', function() { moveProvider(-1); });
+    bind('provider-down-btn', function() { moveProvider(1); });
     bind('provider-new-btn', function() { var sel = document.getElementById('provider-active-select'); if (sel) sel.value = '__new'; loadProviderForm(''); });
     bind('provider-save-btn', saveProvider);
     bind('provider-delete-btn', deleteProvider);
@@ -3124,6 +3156,8 @@ body:has(.art-panel.open) .tap-builder-pill { width: 32px; padding: 0; justify-c
     return '<div class="mcp-server" style="border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin-bottom:6px">' +
       '<div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">' +
         '<label style="display:flex;gap:6px;align-items:center;flex:1;min-width:160px"><input type="checkbox" data-mcp-enable="' + escapeHtml(sv.id) + '"' + (sv.enabled ? ' checked' : '') + '><b>' + escapeHtml(sv.name) + '</b></label>' +
+        '<button type="button" class="topbar-action-btn" data-mcp-move="' + escapeHtml(sv.id) + '" data-dir="up" title="往前移">↑</button>' +
+        '<button type="button" class="topbar-action-btn" data-mcp-move="' + escapeHtml(sv.id) + '" data-dir="down" title="往後移">↓</button>' +
         '<button type="button" class="topbar-action-btn" data-mcp-refresh="' + escapeHtml(sv.id) + '">重新連線</button>' +
         '<button type="button" class="topbar-action-btn" data-mcp-token="' + escapeHtml(sv.id) + '">換 Token</button>' +
         '<button type="button" class="topbar-action-btn" data-mcp-del="' + escapeHtml(sv.id) + '">刪除</button>' +
@@ -3179,7 +3213,15 @@ body:has(.art-panel.open) .tap-builder-pill { width: 32px; padding: 0; justify-c
     var t = ev.target;
     var id;
     try {
-      if ((id = t.getAttribute('data-mcp-refresh'))) {
+      if ((id = t.getAttribute('data-mcp-move'))) {
+        var dir = t.getAttribute('data-dir') === 'up' ? 'up' : 'down';
+        var rm = await storeFetch('PATCH', '/api/mcp/servers/' + encodeURIComponent(id), { move: dir });
+        if (Array.isArray(rm.order)) {
+          var byId = {}; mcpServersCache.forEach(function(x) { byId[x.id] = x; });
+          mcpServersCache = rm.order.map(function(x) { return byId[x]; }).filter(Boolean);
+        }
+        renderMcpList();
+      } else if ((id = t.getAttribute('data-mcp-refresh'))) {
         p5Status('mcp-status', '正在連線…', false);
         var r = await storeFetch('POST', '/api/mcp/servers/' + encodeURIComponent(id) + '/refresh');
         mcpReplace(r.server);
@@ -4002,7 +4044,7 @@ body:has(.art-panel.open) .tap-builder-pill { width: 32px; padding: 0; justify-c
       var slot = key != null && acc._map[key] != null ? acc._map[key] : (key == null && acc._last >= 0 ? acc._last : -1);
       var c = slot >= 0 ? acc[slot] : null;
       var isNew = !c || (d.id && c.id
-        ? d.id !== c.id
+        ? d.id !== c.id || (fn.name && c.name && fn.name !== c.name)
         : !!(fn.name && c.name && toolArgsComplete(c.arguments)));
       if (isNew) {
         slot = (key != null && acc._map[key] == null && !acc[key]) ? key : acc.length;
@@ -4011,10 +4053,7 @@ body:has(.art-panel.open) .tap-builder-pill { width: 32px; padding: 0; justify-c
       if (key != null) acc._map[key] = slot;
       acc._last = slot;
       if (d.id) c.id = d.id;
-      if (fn.name) {
-        if (!c.name) c.name = fn.name;
-        else if (c.name !== fn.name) c.name += fn.name;
-      }
+      if (fn.name && !c.name) c.name = fn.name;
       if (fn.arguments) {
         var a = typeof fn.arguments === 'string' ? fn.arguments : JSON.stringify(fn.arguments);
         // 有些供應商每個片段都重送完整參數：已完整且內容相同就不再串接
@@ -5107,9 +5146,13 @@ body:has(.art-panel.open) .tap-builder-pill { width: 32px; padding: 0; justify-c
         try { return Intl.DateTimeFormat().resolvedOptions().timeZone || 'Asia/Taipei'; } catch(e) { return 'Asia/Taipei'; }
       })();
       var resolvedModel = useServerProvider ? selectedModel : (provider.model || selectedModel);
+      var temperature = Number(localStorage.getItem('ta_temperature') || 0.7);
+      if (!Number.isFinite(temperature)) temperature = 0.7;
+      temperature = Math.min(2, Math.max(0, temperature));
       var payload = {
           prompt: fullPrompt,
           model: resolvedModel,
+          temperature: temperature,
           custom_prompt: [projectContext(), (window.TAP ? TAP.roleContext() : ''), langInstr, toneInstr, customPrompt].filter(Boolean).join('\n'),
           knowledge_snippets: snippets,
           search_web: isWebSearch && !pendingImage,
@@ -6509,6 +6552,10 @@ body:has(.art-panel.open) .tap-builder-pill { width: 32px; padding: 0; justify-c
     if (compactEl) compactEl.checked = localStorage.getItem('ta_compact_sb') === '1';
     if (motionEl) motionEl.checked = localStorage.getItem('ta_reduce_motion') === '1';
     if (docsEl) docsEl.checked = localStorage.getItem('ta_use_docs') !== '0';
+    var tempEl = document.getElementById('set-temperature');
+    if (tempEl) tempEl.value = localStorage.getItem('ta_temperature') || '0.7';
+    var tempValEl = document.getElementById('temp-value');
+    if (tempValEl && tempEl) tempValEl.textContent = tempEl.value;
     var adaptEl = document.getElementById('set-adapt');
     if (adaptEl) adaptEl.checked = adaptEnabled();
     pullProfile();
@@ -6573,12 +6620,14 @@ body:has(.art-panel.open) .tap-builder-pill { width: 32px; padding: 0; justify-c
     var motionEl = document.getElementById('set-reduce-motion');
     var docsEl = document.getElementById('set-use-docs');
     var ephEl = document.getElementById('set-ephemeral');
+    var tempEl = document.getElementById('set-temperature');
     localStorage.setItem('ta_show_time', timeEl && timeEl.checked ? '1' : '0');
     localStorage.setItem('ta_confirm_del', confEl && confEl.checked ? '1' : '0');
     localStorage.setItem('ta_compact_sb', compactEl && compactEl.checked ? '1' : '0');
     localStorage.setItem('ta_reduce_motion', motionEl && motionEl.checked ? '1' : '0');
     localStorage.setItem('ta_use_docs', docsEl && docsEl.checked ? '1' : '0');
     localStorage.setItem('ta_ephemeral', ephEl && ephEl.checked ? '1' : '0');
+    localStorage.setItem('ta_temperature', tempEl ? tempEl.value : '0.7');
     var modelSel = document.getElementById('set-default-model');
     if (modelSel && modelSel.value) setModel(modelSel.value);
     applyAppearance();

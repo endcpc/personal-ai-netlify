@@ -139,7 +139,10 @@ const ROUTES = [
   // MCP 遠端工具（面板設定；工具呼叫需前端使用者按「允許」）
   ['GET', /^\/api\/mcp\/servers$/, async ({ db, env }) => json({ ok: true, ...(await listMcpServers(db, env)) })],
   ['POST', /^\/api\/mcp\/servers$/, async ({ db, env, body }) => mcpOut(async () => ({ server: await createMcpServer(db, env, body || {}) }), 201)],
-  ['PATCH', new RegExp(`^/api/mcp/servers/${ID}$`), async ({ db, env, body, m }) => mcpOut(async () => ({ server: await updateMcpServer(db, env, m[1], body || {}) }))],
+  ['PATCH', new RegExp(`^/api/mcp/servers/${ID}$`), async ({ db, env, body, m }) => mcpOut(async () => {
+    const server = await updateMcpServer(db, env, m[1], body || {})
+    return body && body.move ? { server, order: (await listMcpServers(db, env)).servers.map((s) => s.id) } : { server }
+  })],
   ['POST', new RegExp(`^/api/mcp/servers/${ID}/refresh$`), async ({ db, env, m }) => mcpOut(async () => ({ server: await refreshMcpServer(db, env, m[1]) }))],
   ['DELETE', new RegExp(`^/api/mcp/servers/${ID}$`), async ({ db, m }) => ok(await deleteMcpServer(db, m[1]))],
   ['POST', /^\/api\/mcp\/call$/, async ({ db, env, body }) => mcpOut(async () => ({ result: await callMcpTool(db, env, body || {}) }))],

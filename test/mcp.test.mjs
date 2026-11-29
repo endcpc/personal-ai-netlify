@@ -122,3 +122,24 @@ test('chat: injects MCP tools and converts tool turns', async () => {
     assert.deepEqual(roles, ['system', 'user', 'assistant', 'tool'])
   } finally { globalThis.fetch = orig }
 })
+
+test('mcp: reorder servers with move up/down changes tool order', async () => {
+  const db = await makeDb()
+  const env = { ENCRYPTION_KEY: KEY }
+  const opts = { fetchImpl: fakeMcp([]) }
+  const a = await createMcpServer(db, env, { name: 'A', url: 'https://a.example.com/mcp' }, undefined, opts)
+  const b = await createMcpServer(db, env, { name: 'B', url: 'https://b.example.com/mcp' }, undefined, opts)
+  let ids = (await listMcpServers(db, env)).servers.map((s) => s.id)
+  assert.deepEqual(ids, [a.id, b.id])
+  await updateMcpServer(db, env, b.id, { move: 'up' }, undefined, opts)
+  ids = (await listMcpServers(db, env)).servers.map((s) => s.id)
+  assert.deepEqual(ids, [b.id, a.id])
+  const tools = await resolveMcpTools(db)
+  assert.ok(tools[0].function.description.startsWith('[B]'))
+  await updateMcpServer(db, env, b.id, { move: 'up' }, undefined, opts) // 已在最前：不變
+  ids = (await listMcpServers(db, env)).servers.map((s) => s.id)
+  assert.deepEqual(ids, [b.id, a.id])
+  await updateMcpServer(db, env, b.id, { move: 'down' }, undefined, opts)
+  ids = (await listMcpServers(db, env)).servers.map((s) => s.id)
+  assert.deepEqual(ids, [a.id, b.id])
+})
