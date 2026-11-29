@@ -186,7 +186,7 @@ test('web tool: /api/tools/call routes web__ names', async () => {
     // 沒有 Key：400，訊息說明去哪裡設定
     res = await post(base, { name: 'web__search', arguments: '{"query":"x"}' })
     assert.equal(res.status, 400)
-    assert.match((await res.json()).error || '', /網頁搜尋/)
+    assert.match((await res.json()).error || '', /設定 →「網路搜尋」/)
     // tools.web 關閉：403
     await putSettings(db, { 'tools.web': false })
     res = await post({ ...base, JINA_API_KEY: 'jina_k' }, { name: 'web__search', arguments: '{"query":"x"}' })
@@ -340,7 +340,7 @@ test('frontend: web__search runs without a card, dedupes, labels the line and li
     : answer(`明天會下雨（來源：${url}）`))
   try {
     // 設定頁：網路搜尋工具勾選預設開啟
-    env.w.document.querySelector('[data-pane="pane-providers"]').click()
+    env.w.document.querySelector('[data-pane="pane-search"]').click()
     await waitFor(() => env.$('web-tools-toggle') && env.$('web-tools-toggle').checked)
     assert.ok(env.upstream.length === 0)
     send(env, '明天高雄會下雨嗎')
@@ -395,7 +395,7 @@ test('frontend: search_web stays on in tool rounds and reuses first-round result
     }).observe(env2.w.document.body, { childList: true, subtree: true })
     send(env2, '今天股市表現如何')
     await waitFor(() => notes.length > 0, 30000)
-    assert.equal(notes[0], '網路搜尋未執行：未設定搜尋 Key（設定 → 供應商 →「網頁搜尋」）')
+    assert.equal(notes[0], '網路搜尋未執行：未設定搜尋 Key（設定 →「網路搜尋」）')
     assert.deepEqual(env2.chatResponses, ['no_key'])
     assert.ok(!(env2.upstream[0].tools || []).some((t) => t.function.name === 'web__search'))
   } finally { await env2.close() }

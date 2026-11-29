@@ -1,6 +1,6 @@
 (function() {
   var _root = document.getElementById('app');
-  if (_root) _root.innerHTML = "<div class=\"ta-app\">\n<div class=\"ta-app\">\n  <div class=\"sidebar-overlay\" id=\"sidebar-overlay\"></div>\n  <aside class=\"ta-sidebar\" id=\"sidebar\">\n    <div class=\"sb-head\">\n      <a href=\"/\" class=\"brand-logo\">\n        <img src=\"/avatar.png\" alt=\"\" class=\"brand-avatar\">\n        <span class=\"brand-title\">Personal AI</span>\n      </a>\n      <button id=\"sidebar-close-btn\" class=\"icon-btn\" title=\"Cerrar\" style=\"display:none\">✕</button>\n    </div>\n    <button id=\"new-chat-btn\" class=\"new-chat-btn\" type=\"button\">\n      <span class=\"nc-main\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" class=\"sb-ico\"><path d=\"M12 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-6\"/><path d=\"M18.4 2.6a2 2 0 0 1 2.9 2.9L12 14.8 8 16l1.2-4z\"/></svg><span data-i18n=\"newChat\">Nueva conversación</span></span>\n      <kbd class=\"hint\">Ctrl K</kbd>\n    </button>\n    <button id=\"temp-chat-btn\" class=\"new-chat-btn ghost\" type=\"button\">\n      <span class=\"nc-main\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" class=\"sb-ico\"><circle cx=\"12\" cy=\"12\" r=\"9\" stroke-dasharray=\"3 3\"/><path d=\"M12 7v5l3 2\"/></svg><span data-i18n=\"tempChat\">Chat temporal</span></span>\n      <kbd class=\"hint\">Ctrl ⇧ N</kbd>\n    </button>\n    <div class=\"history-search-box\">\n      <input type=\"search\" id=\"history-search\" class=\"history-search-input\" placeholder=\"Buscar…\" autocomplete=\"off\" data-i18n=\"searchPh\" data-i18n-attr=\"placeholder\">\n    </div>\n    <div class=\"sb-tabs\">\n      <button type=\"button\" class=\"sb-tab active\" data-view=\"chats\" id=\"tab-chats\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" class=\"sb-ico\"><path d=\"M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z\"/></svg><span data-i18n=\"chats\">Chats</span></button>\n      <button type=\"button\" class=\"sb-tab\" data-view=\"projects\" id=\"tab-projects\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" class=\"sb-ico\"><path d=\"M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\"/></svg><span data-i18n=\"projects\">Proyectos</span></button>\n      <button type=\"button\" class=\"sb-tab\" data-view=\"docs\" id=\"tab-docs\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" class=\"sb-ico\"><path d=\"M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z\"/><path d=\"M14 3v5h5\"/><path d=\"M9 13h6M9 17h4\"/></svg><span data-i18n=\"docs\">Documentos</span></button>\n      \n      <button type=\"button\" class=\"sb-tab\" data-view=\"prompts\" id=\"tab-prompts\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" class=\"sb-ico\"><path d=\"M4 6h16M4 12h10M4 18h7\"/><path d=\"m17 15 3 3-3 3\"/></svg><span>Prompts</span></button>\n    </div>\n    <div class=\"history-list\" id=\"history-list\"></div>\n    <div class=\"sb-foot\">\n                  <button type=\"button\" id=\"open-settings-btn\" class=\"sb-link\" data-open-settings=\"pane-general\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" class=\"sb-ico\"><circle cx=\"12\" cy=\"12\" r=\"3\"/><path d=\"M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z\"/></svg><span data-i18n=\"settings\">Ajustes</span></button>\n      \n      <div class=\"sb-account\">\n      <button type=\"button\" class=\"user-pill\" id=\"user-profile-pill\" data-open-settings=\"pane-account\">\n        <div style=\"display:flex;align-items:center;gap:8px;min-width:0\">\n          <div class=\"avatar-letter\" id=\"user-letter\">T</div>\n          <div style=\"min-width:0\">\n            <div class=\"user-info-name\" id=\"user-display-name\">Invitado</div>\n            <div class=\"user-info-tier\" id=\"user-display-tier\">50K tokens / día</div>\n          </div>\n        </div>\n      </button>\n      <div id=\"lang-select\" class=\"lang-picker\" aria-label=\"Language\"></div>\n      </div>\n    </div>\n  </aside>\n\n  <main class=\"ta-main\">\n    <header class=\"ta-topbar\">\n      <div class=\"topbar-left\">\n        <button id=\"sidebar-toggle-btn\" class=\"icon-btn menu-toggle-btn\" type=\"button\" title=\"Menú\" aria-label=\"Menú\">\n          <svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"><line x1=\"3\" y1=\"12\" x2=\"21\" y2=\"12\"/><line x1=\"3\" y1=\"6\" x2=\"21\" y2=\"6\"/><line x1=\"3\" y1=\"18\" x2=\"21\" y2=\"18\"/></svg>\n        </button>\n        <div class=\"model-picker\" id=\"model-picker\">\n          <button type=\"button\" class=\"model-picker-btn\" id=\"model-picker-btn\" aria-haspopup=\"listbox\" aria-expanded=\"false\">\n            <span class=\"model-picker-label\" id=\"model-picker-label\">GPT OSS 120B</span>\n            <svg class=\"model-picker-caret\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\"><path d=\"M6 9l6 6 6-6\"/></svg>\n          </button>\n          <div class=\"model-menu\" id=\"model-menu\" role=\"listbox\"></div>\n        </div>\n      </div>\n      <div class=\"topbar-right\">\n        <span id=\"temp-badge\" class=\"temp-badge\" data-i18n=\"tempOn\">Temporal</span>\n        <button id=\"cmd-open-btn\" class=\"topbar-icon-btn\" type=\"button\" title=\"Ctrl+P\" data-i18n=\"commandPalette\" data-i18n-attr=\"title\" aria-label=\"Comandos\">\n          <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"3\" y=\"3\" width=\"7\" height=\"7\" rx=\"1.5\"/><rect x=\"14\" y=\"3\" width=\"7\" height=\"7\" rx=\"1.5\"/><rect x=\"3\" y=\"14\" width=\"7\" height=\"7\" rx=\"1.5\"/><rect x=\"14\" y=\"14\" width=\"7\" height=\"7\" rx=\"1.5\"/></svg>\n        </button>\n        <button id=\"export-chat-btn\" class=\"topbar-icon-btn\" type=\"button\" data-i18n=\"exportChat\" data-i18n-attr=\"title\" aria-label=\"Exportar\">\n          <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3v12\"/><path d=\"M8 11l4 4 4-4\"/><path d=\"M5 21h14\"/></svg>\n        </button>\n        <button id=\"topbar-auth-btn\" class=\"topbar-action-btn primary\" type=\"button\" data-open-settings=\"pane-general\">\n          <span class=\"avatar-letter\" id=\"topbar-letter\" hidden>T</span>\n          <span id=\"topbar-auth-text\">設定</span>\n        </button>\n      </div>\n    </header>\n    <div class=\"ta-chat-scroll\" id=\"chat-scroll\">\n      <div class=\"ta-chat-wrap\" id=\"chat-container\"></div>\n    </div>\n    <footer class=\"ta-input-dock\">\n      <div class=\"capsule-box\">\n        <div id=\"attached-badge\" class=\"file-badge-preview\">\n          <img id=\"attached-thumb\" alt=\"\" hidden>\n          <span id=\"attached-kind\">Documento</span>\n          <span id=\"attached-name\">documento.txt</span>\n          <button id=\"remove-file-btn\" type=\"button\" style=\"background:none;border:none;color:var(--dim);cursor:pointer\">✕</button>\n        </div>\n        <textarea id=\"prompt-input\" class=\"prompt-textarea\" rows=\"1\" placeholder=\"Pregunta lo que quieras…\" data-i18n=\"askPh\" data-i18n-attr=\"placeholder\"></textarea>\n        <div class=\"dock-controls\">\n          <div class=\"dock-plus\" id=\"dock-plus\">\n            <button type=\"button\" class=\"dock-btn dock-plus-btn\" id=\"dock-plus-btn\" aria-haspopup=\"menu\" aria-expanded=\"false\" aria-controls=\"dock-plus-menu\" aria-label=\"Más opciones\" title=\"Más opciones\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" aria-hidden=\"true\"><path d=\"M12 5v14M5 12h14\"/></svg></button>\n            <div class=\"dock-plus-menu\" id=\"dock-plus-menu\" role=\"menu\" hidden>\n              <button type=\"button\" role=\"menuitem\" class=\"dpm-item\" data-dpm=\"attach\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" class=\"sb-ico\"><path d=\"M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48\"/></svg><span class=\"dpm-label\">Adjuntar archivo</span></button>\n              <button type=\"button\" role=\"menuitemcheckbox\" aria-checked=\"false\" class=\"dpm-item\" data-dpm=\"web\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" class=\"sb-ico\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18\"/></svg><span class=\"dpm-label\">Buscar en la web</span><span class=\"dpm-check\" aria-hidden=\"true\">✓</span></button>\n              <button type=\"button\" role=\"menuitemcheckbox\" aria-checked=\"false\" class=\"dpm-item\" data-dpm=\"image\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" class=\"sb-ico\"><rect x=\"3\" y=\"4\" width=\"18\" height=\"16\" rx=\"2\"/><circle cx=\"9\" cy=\"10\" r=\"2\"/><path d=\"m21 16-5-5-9 9\"/></svg><span class=\"dpm-label\">Crear imagen</span><span class=\"dpm-check\" aria-hidden=\"true\">✓</span></button>\n                          </div>\n          </div>\n          <div class=\"control-pills\">\n            <button id=\"web-search-pill\" class=\"dock-pill\" type=\"button\" data-i18n=\"searchWeb\">Buscar</button>\n            <button id=\"image-gen-pill\" class=\"dock-pill\" type=\"button\" data-i18n=\"image\">Imagen</button>\n            <select id=\"skill-pill\" class=\"dock-pill skill-pill\" aria-label=\"技能\" hidden></select>\n            <div class=\"length-segmented-pill\" style=\"display:none;\" title=\"Longitud\"><button class=\"length-opt-btn active\" data-len=\"normal\" id=\"len-btn-normal\" type=\"button\" data-i18n=\"normal\">Normal</button></div>\n          </div>\n          <div class=\"dock-action-buttons\">\n            <input type=\"file\" id=\"file-uploader\" style=\"display:none\" accept=\"image/jpeg,image/png,image/webp,image/gif,.txt,.md,.json,.js,.ts,.py,.csv,.log,.html,.css\">\n            <button id=\"attach-file-btn\" class=\"dock-btn\" type=\"button\" title=\"Adjuntar archivo o imagen\" aria-label=\"Adjuntar\" data-i18n=\"attach\" data-i18n-attr=\"title\">\n              <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48\"/></svg>\n            </button>\n            <button id=\"mic-btn\" class=\"dock-btn\" type=\"button\" title=\"Grabar voz\" aria-label=\"Grabar voz\" data-i18n=\"dictate\" data-i18n-attr=\"title\">\n              <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"9\" y=\"2\" width=\"6\" height=\"12\" rx=\"3\"/><path d=\"M5 11a7 7 0 0 0 14 0\"/><path d=\"M12 18v4\"/><path d=\"M8 22h8\"/></svg>\n            </button>\n            <button id=\"speak-last-btn\" class=\"dock-btn\" type=\"button\" title=\"Leer respuesta\" aria-label=\"Leer\" data-i18n=\"speakLast\" data-i18n-attr=\"title\">\n              <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M11 5L6 9H3v6h3l5 4V5z\"/><path d=\"M15.5 8.5a5 5 0 0 1 0 7\"/><path d=\"M18.5 6a8.5 8.5 0 0 1 0 12\"/></svg>\n            </button>\n            <button id=\"send-btn\" class=\"send-submit-btn\" type=\"button\" title=\"Enviar\">\n              <svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\"><path d=\"M12 19V5M5 12l7-7 7 7\"/></svg>\n            </button>\n          </div>\n        </div>\n      </div>\n      <p class=\"disclaimer\"><span data-i18n=\"disclaimer\">Personal AI puede equivocarse.</span></p>\n    </footer>\n  </main>\n\n  <aside class=\"art-panel\" id=\"art-panel\" aria-label=\"Artefacto\">\n    <div class=\"art-head\">\n      <div class=\"art-head-top\">\n        <div class=\"art-title-wrap\">\n          <textarea class=\"art-title-input\" id=\"art-title\" maxlength=\"72\" rows=\"2\" placeholder=\"Título corto (máx. 72)\" data-art-i18n-ph=\"titlePh\" aria-label=\"Título\">Artifact</textarea>\n          <div class=\"art-title-count\" id=\"art-title-count\">0/72</div>\n        </div>\n        <button type=\"button\" class=\"icon-btn\" id=\"art-close-btn\" data-art-i18n-title=\"close\" title=\"Cerrar\" aria-label=\"Cerrar\">✕</button>\n      </div>\n      <div class=\"art-toolbar\">\n        <select id=\"art-format\" class=\"art-format\" title=\"Formato\" aria-label=\"Formato del artifact\"></select>\n        <button type=\"button\" class=\"topbar-action-btn\" id=\"art-copy-btn\" data-art-i18n=\"copy\">Copiar</button>\n        <button type=\"button\" class=\"topbar-action-btn\" id=\"art-save-btn\" data-art-i18n=\"save\">Guardar</button>\n      </div>\n      <div class=\"art-viewbar\">\n        <div class=\"art-view\" role=\"tablist\" aria-label=\"Vista\">\n          <button type=\"button\" class=\"art-view-btn active\" role=\"tab\" aria-selected=\"true\" data-view=\"preview\" id=\"art-view-preview\" data-art-i18n=\"preview\">Vista previa</button>\n          <button type=\"button\" class=\"art-view-btn\" role=\"tab\" aria-selected=\"false\" data-view=\"code\" id=\"art-view-code\" data-art-i18n=\"code\">Código</button>\n        </div>\n        <select id=\"art-version\" class=\"art-format art-version\" aria-label=\"Versión\" hidden></select>\n        <span class=\"art-viewbar-spacer\"></span>\n        <button type=\"button\" class=\"icon-btn art-icon-btn\" id=\"art-download-btn\" data-art-i18n-title=\"download\" title=\"Descargar\" aria-label=\"Descargar\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 4v11\"/><path d=\"m7 10 5 5 5-5\"/><path d=\"M5 20h14\"/></svg></button>\n        <button type=\"button\" class=\"icon-btn art-icon-btn\" id=\"art-fs-btn\" data-art-i18n-title=\"fullscreen\" title=\"Pantalla completa\" aria-label=\"Pantalla completa\" aria-pressed=\"false\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 9V4h5\"/><path d=\"M20 9V4h-5\"/><path d=\"M4 15v5h5\"/><path d=\"M20 15v5h-5\"/></svg></button>\n      </div>\n      \n    </div>\n    <div class=\"art-extras\">\n      <button type=\"button\" class=\"art-extras-toggle\" id=\"art-extras-toggle\" data-art-i18n=\"extras\">Fuentes, recursos y widgets</button>\n      <div class=\"art-extras-body\" id=\"art-extras-body\" hidden>\n        <label for=\"art-sources\" data-art-i18n=\"sources\">Fuentes propias (una por línea: Título | https://…)</label>\n        <textarea id=\"art-sources\" placeholder=\"SEC 10-K | https://www.sec.gov/…\"></textarea>\n        <label for=\"art-resources\" data-art-i18n=\"resources\">Recursos (una por línea)</label>\n        <textarea id=\"art-resources\" placeholder=\"Modelo Excel | https://…\"></textarea>\n        <label for=\"art-widgets\">Widgets (quote:MSFT · note:texto · https://…)</label>\n        <textarea id=\"art-widgets\" placeholder=\"quote:MSFT&#10;note:Riesgo: múltiplo elevado&#10;https://www.tradingview.com/symbols/MSFT/\"></textarea>\n      </div>\n    </div>\n    <div class=\"art-split\" id=\"art-split\">\n      <textarea class=\"art-editor\" id=\"art-editor\" spellcheck=\"false\" data-art-i18n-ph=\"editorPh\" placeholder=\"Escribe aquí el contenido. La IA genera una base; tú la editas.\" aria-label=\"Editor del artifact\"></textarea>\n      <iframe class=\"art-preview\" id=\"art-preview\" hidden sandbox=\"allow-scripts allow-forms allow-modals allow-popups\" referrerpolicy=\"no-referrer\" title=\"Vista del artifact\"></iframe>\n    </div>\n  </aside>\n</div>\n\n<div class=\"modal-backdrop\" id=\"modal-settings\">\n  <div class=\"modal-card settings-wide\">\n    <div class=\"modal-header\"><div class=\"modal-title\" data-i18n=\"settings\">Ajustes</div><button class=\"modal-close-btn\" data-modal=\"modal-settings\" type=\"button\" aria-label=\"Cerrar\" data-i18n=\"close\" data-i18n-attr=\"aria-label\">✕</button></div>\n    <div class=\"settings-layout\">\n      <nav class=\"settings-nav\" aria-label=\"設定\">\n        <div class=\"settings-nav-label\">應用程式</div>\n        <button type=\"button\" class=\"settings-nav-btn active\" data-pane=\"pane-general\" data-i18n=\"tabGeneral\">一般</button>\n        <button type=\"button\" class=\"settings-nav-btn\" data-pane=\"pane-providers\">供應商</button>\n        <button type=\"button\" class=\"settings-nav-btn\" data-pane=\"pane-appearance\" data-i18n=\"tabAppearance\">外觀</button>\n        <button type=\"button\" class=\"settings-nav-btn\" data-pane=\"pane-behavior\" data-i18n=\"tabBehavior\">行為</button>\n        <button type=\"button\" class=\"settings-nav-btn\" data-pane=\"pane-customize\" data-i18n=\"tabCustomize\">個人化</button>\n        <button type=\"button\" class=\"settings-nav-btn\" data-pane=\"pane-skills\">技能</button>\n        <button type=\"button\" class=\"settings-nav-btn\" data-pane=\"pane-memory\">記憶</button>\n        <div class=\"settings-nav-label\">資料</div>\n        <button type=\"button\" class=\"settings-nav-btn\" data-pane=\"pane-data\" data-i18n=\"tabData\">資料控制</button>\n      </nav>\n      <div class=\"settings-main\">\n        <div id=\"pane-general\" class=\"settings-pane active\">\n          <div class=\"settings-section-title\" data-i18n=\"tabGeneral\">General</div>\n          <p class=\"settings-section-desc\" data-i18n=\"generalDesc\">Idioma, modelo por defecto y longitud de respuesta.</p>\n          <div class=\"form-group\">\n            <label class=\"form-label\" data-i18n=\"language\">Idioma</label>\n            <div id=\"set-lang\" class=\"lang-picker open-down\"></div>\n          </div>\n          <div class=\"form-group\">\n            <label class=\"form-label\" data-i18n=\"setDefaultModel\">Modelo por defecto</label>\n            <select id=\"set-default-model\" class=\"form-input\"></select>\n          </div>\n          <div class=\"form-group\">\n            <label class=\"form-label\" data-i18n=\"setDefaultLength\">Longitud por defecto</label>\n            <div class=\"choice-row\" id=\"set-default-length\">\n              <button type=\"button\" class=\"choice-pill\" data-pref=\"ta_len_mode\" data-value=\"corto\" data-i18n=\"short\">Corto</button>\n              <button type=\"button\" class=\"choice-pill\" data-pref=\"ta_len_mode\" data-value=\"normal\" data-i18n=\"normal\">Normal</button>\n              <button type=\"button\" class=\"choice-pill\" data-pref=\"ta_len_mode\" data-value=\"extendido\" data-i18n=\"long\">Largo</button>\n            </div>\n          </div>\n          <div class=\"form-group\">\n            <label class=\"form-label\">溫度（越低越穩定，越高越有變化）</label>\n            <div class=\"settings-row\">\n              <input type=\"range\" id=\"set-temperature\" min=\"0\" max=\"2\" step=\"0.1\" value=\"0.7\" oninput=\"document.getElementById('temp-value').textContent=this.value\">\n              <span id=\"temp-value\">0.7</span>\n            </div>\n          </div>\n          <p class=\"settings-hint\">Personal AI · 2026.2 · ai.personal-ai.workers.dev</p>\n        </div>\n\n        <div id=\"pane-account\" class=\"settings-pane\">\n          <div class=\"settings-section-title\" data-i18n=\"tabAccount\">Cuenta</div>\n          <p class=\"settings-section-desc\" data-i18n=\"accountDesc\">Tu perfil, plan, correos y acceso.</p>\n          <div id=\"account-guest\" style=\"display:none;text-align:center;padding:18px 8px;\">\n            <p style=\"font-size:0.84rem;color:var(--muted);margin-bottom:12px\" data-i18n=\"needLogin\">Inicia sesión para sincronizar la cuenta.</p>\n            <a href=\"/login\" class=\"topbar-action-btn primary\" style=\"text-decoration:none\" data-i18n=\"signIn\">Acceder</a>\n          </div>\n          <div id=\"account-authed\">\n            <div class=\"settings-card\">\n              <div class=\"settings-kv\">\n                <div class=\"settings-kv-label\" data-i18n=\"displayName\">Nombre</div>\n                <div class=\"settings-kv-control\">\n                  <input type=\"text\" id=\"set-display-name\" class=\"form-input\" maxlength=\"80\" autocomplete=\"name\">\n                </div>\n              </div>\n              <div class=\"settings-kv\">\n                <div class=\"settings-kv-label\" data-i18n=\"emailLabel\">Correo</div>\n                <div class=\"settings-kv-value\" id=\"account-email-display\"></div>\n              </div>\n              <div class=\"settings-kv\">\n                <div class=\"settings-kv-label\" data-i18n=\"tabPlan\">Plan y facturación</div>\n                <span class=\"plan-badge\" id=\"account-plan-badge\">FREE</span>\n              </div>\n            </div>\n\n            <div class=\"settings-block-title\" data-i18n=\"emailPrefs\">Correos</div>\n            <p class=\"settings-hint\" data-i18n=\"emailsHint\">Elige qué correos quieres recibir en tu bandeja.</p>\n            <div class=\"settings-card\">\n              <label class=\"toggle-row\"><span data-i18n=\"notifyProduct\">Novedades de producto</span><input type=\"checkbox\" id=\"set-notify-product\" checked></label>\n              <label class=\"toggle-row\"><span data-i18n=\"notifySecurity\">Alertas de seguridad</span><input type=\"checkbox\" id=\"set-notify-security\" checked></label>\n              <label class=\"toggle-row\"><span data-i18n=\"notifyDigest\">Resumen ocasional</span><input type=\"checkbox\" id=\"set-notify-digest\"></label>\n              <div class=\"settings-actions\">\n                <button type=\"button\" id=\"test-email-btn\" class=\"topbar-action-btn\" data-i18n=\"testEmail\">Enviar correo de prueba</button>\n              </div>\n            </div>\n\n            <p id=\"oauth-pass-hint\" class=\"settings-hint\" style=\"display:none;margin-top:16px\"></p>\n            <div id=\"password-fields\">\n              <div class=\"settings-block-title\" data-i18n=\"passwordSection\">Contraseña</div>\n              <div class=\"settings-card\">\n                <div class=\"form-group\">\n                  <label class=\"form-label\" data-i18n=\"currentPassword\">Contraseña actual</label>\n                  <input type=\"password\" id=\"set-cur-pass\" class=\"form-input\" autocomplete=\"current-password\">\n                </div>\n                <div class=\"form-group\">\n                  <label class=\"form-label\" data-i18n=\"newPassword\">Nueva contraseña</label>\n                  <input type=\"password\" id=\"set-new-pass\" class=\"form-input\" autocomplete=\"new-password\" minlength=\"6\">\n                </div>\n                <div class=\"settings-actions\">\n                  <button type=\"button\" id=\"change-pass-btn\" class=\"topbar-action-btn primary\" data-i18n=\"changePassword\">Cambiar contraseña</button>\n                </div>\n              </div>\n            </div>\n\n            <div class=\"settings-block-title\" data-i18n=\"sessionTitle\">Sesión</div>\n            <div class=\"settings-card\" style=\"padding:16px\">\n              <div class=\"settings-kv-label\" data-i18n=\"logout\">Cerrar sesión</div>\n              <p class=\"settings-kv-sub\" data-i18n=\"sessionHint\">Cierra la sesión en este navegador. El historial local se queda.</p>\n              <button type=\"button\" id=\"settings-logout-btn-legacy\" class=\"logout-big-btn\" data-i18n=\"logout\">Cerrar sesión</button>\n            </div>\n          </div>\n        </div>\n\n        <div id=\"pane-appearance\" class=\"settings-pane\">\n          <div class=\"settings-section-title\" data-i18n=\"tabAppearance\">Apariencia</div>\n          <p class=\"settings-section-desc\" data-i18n=\"appearanceDesc\">Tema, tamaño de letra y densidad de la interfaz.</p>\n          <div class=\"form-group\">\n            <label class=\"form-label\" data-i18n=\"appearanceTheme\">Tema</label>\n            <div class=\"theme-grid\">\n              <button type=\"button\" class=\"theme-card\" data-pref=\"ta_theme\" data-value=\"dark\"><span class=\"theme-swatch\" data-swatch=\"dark\"></span><span data-i18n=\"themeDark\">Oscuro</span></button>\n              <button type=\"button\" class=\"theme-card\" data-pref=\"ta_theme\" data-value=\"gray\"><span class=\"theme-swatch\" data-swatch=\"gray\"></span><span data-i18n=\"themeGray\">Gris</span></button>\n              <button type=\"button\" class=\"theme-card\" data-pref=\"ta_theme\" data-value=\"dim\"><span class=\"theme-swatch\" data-swatch=\"dim\"></span><span data-i18n=\"themeDim\">Carbón</span></button>\n              <button type=\"button\" class=\"theme-card\" data-pref=\"ta_theme\" data-value=\"navy\"><span class=\"theme-swatch\" data-swatch=\"navy\"></span><span data-i18n=\"themeNavy\">Marino</span></button>\n              <button type=\"button\" class=\"theme-card\" data-pref=\"ta_theme\" data-value=\"light\"><span class=\"theme-swatch\" data-swatch=\"light\"></span><span data-i18n=\"themeLight\">Claro</span></button>\n              <button type=\"button\" class=\"theme-card\" data-pref=\"ta_theme\" data-value=\"paper\"><span class=\"theme-swatch\" data-swatch=\"paper\"></span><span data-i18n=\"themePaper\">Papel</span></button>\n              <button type=\"button\" class=\"theme-card\" data-pref=\"ta_theme\" data-value=\"hacker\"><span class=\"theme-swatch\" data-swatch=\"hacker\"></span><span>Hacker</span></button>\n              <button type=\"button\" class=\"theme-card\" data-pref=\"ta_theme\" data-value=\"cyberpunk\"><span class=\"theme-swatch\" data-swatch=\"cyberpunk\"></span><span>Cyberpunk</span></button>\n              <button type=\"button\" class=\"theme-card\" data-pref=\"ta_theme\" data-value=\"sunset\"><span class=\"theme-swatch\" data-swatch=\"sunset\"></span><span>Sunset</span></button>\n              <button type=\"button\" class=\"theme-card\" data-pref=\"ta_theme\" data-value=\"ocean\"><span class=\"theme-swatch\" data-swatch=\"ocean\"></span><span>Ocean</span></button>\n              <button type=\"button\" class=\"theme-card\" data-pref=\"ta_theme\" data-value=\"forest\"><span class=\"theme-swatch\" data-swatch=\"forest\"></span><span>Forest</span></button>\n              <button type=\"button\" class=\"theme-card\" data-pref=\"ta_theme\" data-value=\"rose\"><span class=\"theme-swatch\" data-swatch=\"rose\"></span><span>Rose</span></button>\n              <button type=\"button\" class=\"theme-card\" data-pref=\"ta_theme\" data-value=\"lavender\"><span class=\"theme-swatch\" data-swatch=\"lavender\"></span><span>Lavender</span></button>\n              <button type=\"button\" class=\"theme-card\" data-pref=\"ta_theme\" data-value=\"system\"><span class=\"theme-swatch\" data-swatch=\"system\"></span><span data-i18n=\"themeSystem\">Sistema</span></button>\n            </div>\n          </div>\n          <div class=\"form-group\">\n            <label class=\"form-label\" data-i18n=\"accentLabel\">Acento</label>\n            <div class=\"accent-row\">\n              <button type=\"button\" class=\"accent-dot accent-auto\" data-pref=\"ta_accent\" data-value=\"auto\" title=\"Neutro\" aria-label=\"Neutro\"></button>\n              <button type=\"button\" class=\"accent-dot\" data-pref=\"ta_accent\" data-value=\"#38bdf8\" style=\"background:#38bdf8\" title=\"Cielo\"></button>\n              <button type=\"button\" class=\"accent-dot\" data-pref=\"ta_accent\" data-value=\"#a1a1aa\" style=\"background:#a1a1aa\" title=\"Gris\"></button>\n              <button type=\"button\" class=\"accent-dot\" data-pref=\"ta_accent\" data-value=\"#34d399\" style=\"background:#34d399\" title=\"Menta\"></button>\n              <button type=\"button\" class=\"accent-dot\" data-pref=\"ta_accent\" data-value=\"#2dd4bf\" style=\"background:#2dd4bf\" title=\"Teal\"></button>\n              <button type=\"button\" class=\"accent-dot\" data-pref=\"ta_accent\" data-value=\"#818cf8\" style=\"background:#818cf8\" title=\"Índigo\"></button>\n              <button type=\"button\" class=\"accent-dot\" data-pref=\"ta_accent\" data-value=\"#a78bfa\" style=\"background:#a78bfa\" title=\"Violeta\"></button>\n              <button type=\"button\" class=\"accent-dot\" data-pref=\"ta_accent\" data-value=\"#f59e0b\" style=\"background:#f59e0b\" title=\"Ámbar\"></button>\n              <button type=\"button\" class=\"accent-dot\" data-pref=\"ta_accent\" data-value=\"#fb7185\" style=\"background:#fb7185\" title=\"Rosa\"></button>\n            </div>\n          </div>\n          <div class=\"form-group\">\n            <label class=\"form-label\" data-i18n=\"fontSize\">Tamaño de letra</label>\n            <div class=\"choice-row\">\n              <button type=\"button\" class=\"choice-pill\" data-pref=\"ta_font\" data-value=\"sm\" data-i18n=\"fontSm\">Compacto</button>\n              <button type=\"button\" class=\"choice-pill\" data-pref=\"ta_font\" data-value=\"md\" data-i18n=\"fontMd\">Normal</button>\n              <button type=\"button\" class=\"choice-pill\" data-pref=\"ta_font\" data-value=\"lg\" data-i18n=\"fontLg\">Grande</button>\n            </div>\n          </div>\n          <div class=\"settings-card\">\n            <label class=\"toggle-row\"><span data-i18n=\"compactSidebar\">Barra lateral compacta</span><input type=\"checkbox\" id=\"set-compact-sb\"></label>\n            <label class=\"toggle-row\"><span data-i18n=\"reduceMotion\">Reducir movimiento</span><input type=\"checkbox\" id=\"set-reduce-motion\"></label>\n          </div>\n        </div>\n\n        <div id=\"pane-behavior\" class=\"settings-pane\">\n          <div class=\"settings-section-title\" data-i18n=\"tabBehavior\">Comportamiento</div>\n          <p class=\"settings-section-desc\" data-i18n=\"behaviorDesc\">Cómo envía, busca y confirma el workspace.</p>\n          <div class=\"settings-card\">\n            <label class=\"toggle-row\"><span data-i18n=\"enterToSend\">Enter envía el mensaje</span><input type=\"checkbox\" id=\"set-enter-send\" checked></label>\n            <label class=\"toggle-row\"><span data-i18n=\"autoSearch\">Buscar en la web por defecto</span><input type=\"checkbox\" id=\"set-auto-search\"></label>\n            <label class=\"toggle-row\"><span data-i18n=\"showTimestamps\">Mostrar hora en los mensajes</span><input type=\"checkbox\" id=\"set-show-time\"></label>\n            <label class=\"toggle-row\"><span data-i18n=\"confirmDeleteChat\">Confirmar al borrar un chat</span><input type=\"checkbox\" id=\"set-confirm-del\" checked></label>\n            <label class=\"toggle-row\"><span data-i18n=\"autoRead\">Leer en voz alta las respuestas</span><input type=\"checkbox\" id=\"set-auto-read\"></label>\n          </div>\n          <p class=\"settings-hint\" data-i18n=\"autoReadHint\">Al terminar cada respuesta, el navegador la lee. También puedes pulsar el altavoz del compositor o «Escuchar» en cada mensaje.</p>\n        </div>\n\n        <div id=\"pane-customize\" class=\"settings-pane\">\n          <div class=\"settings-section-title\" data-i18n=\"tabCustomize\">Personalizar</div>\n          <p class=\"settings-section-desc\" data-i18n=\"customizeDesc\">Instrucciones propias y tono de respuesta.</p>\n          <div class=\"form-group\">\n            <label class=\"form-label\" data-i18n=\"toneLabel\">Tono</label>\n            <div class=\"choice-row\">\n              <button type=\"button\" class=\"choice-pill\" data-pref=\"ta_tone\" data-value=\"auto\" data-i18n=\"toneAuto\">Auto</button>\n              <button type=\"button\" class=\"choice-pill\" data-pref=\"ta_tone\" data-value=\"direct\" data-i18n=\"toneDirect\">Directo</button>\n              <button type=\"button\" class=\"choice-pill\" data-pref=\"ta_tone\" data-value=\"technical\" data-i18n=\"toneTechnical\">Técnico</button>\n              <button type=\"button\" class=\"choice-pill\" data-pref=\"ta_tone\" data-value=\"concise\" data-i18n=\"toneConcise\">Conciso</button>\n            </div>\n          </div>\n          <div class=\"form-group\">\n            <label class=\"form-label\" data-i18n=\"systemPrompt\">Instrucción de sistema</label>\n            <textarea id=\"custom-system-prompt\" class=\"form-textarea\" placeholder=\"Cómo debe responder Personal AI…\"></textarea>\n          </div>\n          <div class=\"settings-card\">\n            <label class=\"toggle-row\"><span data-i18n=\"useDocsContext\">Usar documentos como memoria</span><input type=\"checkbox\" id=\"set-use-docs\" checked></label>\n            <label class=\"toggle-row\"><span data-i18n=\"adaptOn\">Adaptarse a mí</span><input type=\"checkbox\" id=\"set-adapt\" checked></label>\n          </div>\n          <p class=\"settings-hint\" data-i18n=\"adaptHint\">Personal recuerda cómo te llamas, lo que le pides que no olvide y los temas que sueles tratar. Dile «recuerda que…» o «olvida eso».</p>\n          <div class=\"form-group\">\n            <label class=\"form-label\" data-i18n=\"adaptSummary\">Lo que sé de ti</label>\n            <div id=\"adapt-summary\" class=\"settings-hint\">—</div>\n          </div>\n          <div id=\"adapt-notes\" class=\"settings-card\"></div>\n          <div class=\"form-group\">\n            <label class=\"form-label\" data-i18n=\"adaptAdd\">Añadir un hecho</label>\n            <div style=\"display:flex;gap:6px\">\n              <input type=\"text\" id=\"adapt-note-input\" class=\"form-input\" style=\"flex:1\" data-i18n=\"adaptAddPh\" data-i18n-attr=\"placeholder\" placeholder=\"Recuerda que…\">\n              <button type=\"button\" id=\"adapt-note-btn\" class=\"topbar-action-btn primary\" data-i18n=\"save\">Guardar</button>\n            </div>\n          </div>\n          <button type=\"button\" id=\"adapt-forget-btn\" class=\"topbar-action-btn\" data-i18n=\"adaptForget\">Olvidar mi perfil</button>\n        </div>\n\n        \n        <div id=\"pane-providers\" class=\"settings-pane\">\n          <div class=\"settings-section-title\">供應商</div>\n          <p class=\"settings-section-desc\">連線到任何 OpenAI 相容的 <code>/chat/completions</code> 服務。API Key 在伺服器端加密保存，不會回傳到瀏覽器；自建模型可以不填 Key。</p>\n          <p class=\"settings-hint\" id=\"server-default-hint\">沒有內建供應商：可在下方新增，或由部署者用 <code>PROVIDER_N_*</code> 環境變數設定（唯讀顯示）。新增後請到「一般」選擇預設模型。</p>\n          <p class=\"settings-hint\" id=\"provider-env-errors\" style=\"display:none;color:var(--red)\"></p>\n          <div class=\"form-group\">\n            <label class=\"form-label\">使用中的供應商</label>\n            <div style=\"display:flex;gap:6px\">\n              <select id=\"provider-active-select\" class=\"form-input\" style=\"flex:1\"></select>\n              <button type=\"button\" id=\"provider-up-btn\" class=\"topbar-action-btn\" title=\"往前移（模型選單也依此排序）\">↑</button>\n              <button type=\"button\" id=\"provider-down-btn\" class=\"topbar-action-btn\" title=\"往後移\">↓</button>\n              <button type=\"button\" id=\"provider-new-btn\" class=\"topbar-action-btn\">新增</button>\n            </div>\n          </div>\n          <div class=\"settings-card\">\n            <div class=\"settings-kv\">\n              <div class=\"settings-kv-label\">名稱</div>\n              <div class=\"settings-kv-control\"><input id=\"provider-name\" class=\"form-input\" type=\"text\" maxlength=\"60\" placeholder=\"例如 OpenAI\"></div>\n            </div>\n            <div class=\"settings-kv\">\n              <div class=\"settings-kv-label\">Base URL</div>\n              <div class=\"settings-kv-control\"><input id=\"provider-base\" class=\"form-input\" type=\"url\" placeholder=\"https://api.example.com/v1\" autocomplete=\"off\"></div>\n            </div>\n            <div class=\"settings-kv\">\n              <div class=\"settings-kv-label\">API Key</div>\n              <div class=\"settings-kv-control\"><input id=\"provider-key\" class=\"form-input\" type=\"password\" placeholder=\"sk-…（自建模型可留空）\" autocomplete=\"off\"><label class=\"settings-hint\" style=\"display:flex;gap:6px;align-items:center;margin-top:4px\"><input type=\"checkbox\" id=\"provider-clear-key\" disabled> 清除已儲存的 Key</label></div>\n            </div>\n            <div class=\"settings-kv\">\n              <div class=\"settings-kv-label\">聊天模型（多個以逗號分隔）</div>\n              <div class=\"settings-kv-control\"><input id=\"provider-model\" class=\"form-input\" type=\"text\" list=\"provider-model-list\" placeholder=\"gpt-4o-mini\" autocomplete=\"off\"><datalist id=\"provider-model-list\"></datalist></div>\n            </div>\n            <div class=\"settings-kv\">\n              <div class=\"settings-kv-label\">嵌入模型（選填，多個以逗號分隔）</div>\n              <div class=\"settings-kv-control\"><input id=\"provider-embed-models\" class=\"form-input\" type=\"text\" list=\"provider-model-list\" placeholder=\"text-embedding-3-small\" autocomplete=\"off\"></div>\n            </div>\n            <p id=\"provider-env-note\" class=\"settings-hint\" style=\"display:none\"></p>\n            <div class=\"settings-actions\" style=\"display:flex;gap:6px;flex-wrap:wrap\">\n              <button type=\"button\" id=\"provider-test-btn\" class=\"topbar-action-btn\">測試連線</button>\n              <button type=\"button\" id=\"provider-models-btn\" class=\"topbar-action-btn\">抓取模型</button>\n              <button type=\"button\" id=\"provider-save-btn\" class=\"topbar-action-btn primary\">儲存</button>\n              <button type=\"button\" id=\"provider-delete-btn\" class=\"topbar-action-btn btn-danger\">刪除</button>\n            </div>\n            <p id=\"provider-status\" class=\"settings-hint\" style=\"min-height:18px\"></p>\n          </div>\n          <p class=\"settings-hint\">只允許公開 HTTPS 位址。localhost、私有 IP、<code>.local</code>、<code>.internal</code> 會被拒絕。</p>\n          <div class=\"settings-card\" id=\"embed-card\" style=\"margin-top:14px\">\n            <div class=\"form-label\" style=\"margin-bottom:6px\">語意檢索（嵌入模型）</div>\n            <p class=\"settings-hint\" style=\"margin-top:0\">選一個提供 <code>/embeddings</code> 的供應商（例如 OpenAI 的 text-embedding-3-small）。知識庫會同時用關鍵字與語意找段落。未設定時只用關鍵字檢索。</p>\n            <div style=\"display:flex;gap:6px;flex-wrap:wrap\">\n              <select id=\"embed-provider\" class=\"form-input\" style=\"flex:1;min-width:140px\"></select>\n              <input id=\"embed-model\" class=\"form-input\" style=\"flex:1;min-width:160px\" type=\"text\" list=\"embed-model-list\" placeholder=\"text-embedding-3-small\" autocomplete=\"off\"><datalist id=\"embed-model-list\"></datalist>\n            </div>\n            <div class=\"settings-actions\" style=\"display:flex;gap:6px;flex-wrap:wrap;margin-top:8px\">\n              <button type=\"button\" id=\"embed-save-btn\" class=\"topbar-action-btn primary\">儲存並測試</button>\n              <button type=\"button\" id=\"embed-run-btn\" class=\"topbar-action-btn\">補建索引</button>\n            </div>\n            <p id=\"embed-status\" class=\"settings-hint\" style=\"min-height:18px\"></p>\n          </div>\n          <div class=\"settings-card\" id=\"kw-card\" style=\"margin-top:14px\">\n            <div class=\"form-label\" style=\"margin-bottom:6px\">關鍵字檢索</div>\n            <p class=\"settings-hint\" style=\"margin-top:0\">「自動」在資料庫支援時用中文斷詞＋BM25 排序（Neon Lakebase Search），沒有結果或出錯時退回二字組比對；也可固定只用其中一種。</p>\n            <div style=\"display:flex;gap:6px;flex-wrap:wrap\">\n              <select id=\"kw-mode\" class=\"form-input\" style=\"flex:1;min-width:160px\">\n                <option value=\"auto\">自動（建議）</option>\n                <option value=\"bm25\">中文斷詞＋BM25</option>\n                <option value=\"bigram\">二字組（舊版）</option>\n              </select>\n              <button type=\"button\" id=\"kw-save-btn\" class=\"topbar-action-btn primary\">儲存</button>\n            </div>\n            <p id=\"kw-status\" class=\"settings-hint\" style=\"min-height:18px\"></p>\n          </div>\n          <div class=\"settings-card\" id=\"ws-card\" style=\"margin-top:14px\">\n            <div class=\"form-label\" style=\"margin-bottom:6px\">網頁搜尋</div>\n            <p class=\"settings-hint\" style=\"margin-top:0\">輸入框「搜尋」開啟時，伺服器先用這裡的服務搜尋，再把摘要交給模型。Key 加密存在資料庫；用完額度時貼上新 Key 儲存即可，不用重新部署。</p>\n            <div style=\"display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px\">\n              <select id=\"ws-provider\" class=\"form-input\" style=\"flex:1;min-width:160px\">\n                <option value=\"\">自動（有 Key 的先用，Jina 優先）</option>\n                <option value=\"jina\">Jina（s.jina.ai）</option>\n                <option value=\"tavily\">Tavily</option>\n                <option value=\"off\">關閉</option>\n              </select>\n            </div>\n            <div style=\"display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px\">\n              <select id=\"ws-key-provider\" class=\"form-input\" style=\"width:120px\">\n                <option value=\"jina\">Jina Key</option>\n                <option value=\"tavily\">Tavily Key</option>\n              </select>\n              <input type=\"password\" id=\"ws-key\" class=\"form-input\" style=\"flex:1;min-width:160px\" placeholder=\"貼上新 Key（留空不變）\" autocomplete=\"off\">\n              <button type=\"button\" id=\"ws-key-clear-btn\" class=\"topbar-action-btn\">刪除此 Key</button>\n            </div>\n            <div style=\"display:flex;gap:6px;flex-wrap:wrap;align-items:center\">\n              <label class=\"settings-hint\" style=\"margin:0\">結果數 <input type=\"number\" id=\"ws-max\" class=\"form-input\" style=\"width:64px\" min=\"1\" max=\"5\"></label>\n              <label class=\"settings-hint\" style=\"margin:0\">每則字數 <input type=\"number\" id=\"ws-snippet\" class=\"form-input\" style=\"width:80px\" min=\"100\" max=\"1200\" step=\"50\"></label>\n              <label class=\"settings-hint\" style=\"margin:0\">總字數 <input type=\"number\" id=\"ws-context\" class=\"form-input\" style=\"width:84px\" min=\"300\" max=\"6000\" step=\"100\"></label>\n              <button type=\"button\" id=\"ws-save-btn\" class=\"topbar-action-btn primary\">儲存</button>\n            </div>\n            <p id=\"ws-status\" class=\"settings-hint\" style=\"min-height:18px\"></p>\n          </div>\n          <div class=\"settings-card\" id=\"mcp-card\" style=\"margin-top:14px\">\n            <div class=\"form-label\" style=\"margin-bottom:6px\">MCP 工具</div>\n            <p class=\"settings-hint\" style=\"margin-top:0\">連接遠端 MCP 伺服器（Streamable HTTP，需 HTTPS）。模型想用工具時會先在對話中顯示工具與參數，你按「允許」才會執行。Token 加密存在資料庫。本機（stdio）類 MCP 無法在 Netlify 上執行。</p>\n            <div id=\"mcp-list\"></div>\n            <div style=\"display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 6px\">\n              <input type=\"text\" id=\"mcp-name\" class=\"form-input\" style=\"width:140px\" placeholder=\"名稱\" autocomplete=\"off\">\n              <input type=\"url\" id=\"mcp-url\" class=\"form-input\" style=\"flex:1;min-width:200px\" placeholder=\"https://example.com/mcp\" autocomplete=\"off\">\n            </div>\n            <label style=\"display:flex;align-items:center;gap:6px;margin:4px 0 6px;cursor:pointer\">\n              <input type=\"checkbox\" id=\"mcp-auth\"> 需要認證（Authorization: Bearer Token）\n            </label>\n            <div id=\"mcp-auth-fields\" style=\"display:none;margin-bottom:6px\">\n              <input type=\"password\" id=\"mcp-token\" class=\"form-input\" style=\"width:100%\" placeholder=\"Token\" autocomplete=\"off\">\n              <details style=\"margin-top:4px\"><summary class=\"settings-hint\" style=\"cursor:pointer\">進階：伺服器要求其他標頭名稱（例如 X-API-Key）</summary>\n                <input type=\"text\" id=\"mcp-header\" class=\"form-input\" style=\"width:200px;margin-top:4px\" placeholder=\"Authorization\" autocomplete=\"off\">\n              </details>\n            </div>\n            <div style=\"display:flex;gap:6px;flex-wrap:wrap\">\n              <button type=\"button\" id=\"mcp-add-btn\" class=\"topbar-action-btn primary\">新增並連線</button>\n            </div>\n            <p id=\"mcp-status\" class=\"settings-hint\" style=\"min-height:18px\"></p>\n          </div>\n          <div class=\"settings-card\" id=\"doc-tools-card\" style=\"margin-top:14px\">\n            <div class=\"form-label\" style=\"margin-bottom:6px\">文件工具</div>\n            <label style=\"display:flex;align-items:center;gap:6px;cursor:pointer\">\n              <input type=\"checkbox\" id=\"doc-tools-toggle\"> 讓模型使用文件工具（讀取免確認，寫入需確認）\n            </label>\n            <p class=\"settings-hint\" style=\"margin:4px 0 0\">開啟後，模型可自行列出、搜尋、讀取知識庫文件；新增或修改文件前會先顯示確認卡，你按「允許」才會儲存。</p>\n            <p id=\"doc-tools-status\" class=\"settings-hint\" style=\"min-height:18px\"></p>\n          </div>\n          <div class=\"settings-card\" id=\"web-tools-card\" style=\"margin-top:14px\">\n            <div class=\"form-label\" style=\"margin-bottom:6px\">網路搜尋工具</div>\n            <label style=\"display:flex;align-items:center;gap:6px;cursor:pointer\">\n              <input type=\"checkbox\" id=\"web-tools-toggle\"> 讓模型自行搜尋網路（web__search，免確認）\n            </label>\n            <p class=\"settings-hint\" style=\"margin:4px 0 0\">需先在「網頁搜尋」設定 Jina 或 Tavily 的 Key。開啟後，即使輸入框的「網路搜尋」沒開，模型需要即時資訊時也能自己搜尋並附上來源。</p>\n            <p id=\"web-tools-status\" class=\"settings-hint\" style=\"min-height:18px\"></p>\n          </div>\n        </div>\n\n        <div id=\"pane-plan\" class=\"settings-pane\">\n          <div class=\"settings-section-title\" data-i18n=\"tabPlan\">Plan y facturación</div>\n          <p class=\"settings-section-desc\" data-i18n=\"planDesc\">Tu plan actual. El cobro con tarjeta llegará cuando se active Stripe.</p>\n          <div class=\"form-group\">\n            <label class=\"form-label\" data-i18n=\"currentPlan\">Plan actual</label>\n            <div><span class=\"plan-badge\" id=\"plan-current-badge\">FREE</span></div>\n          </div>\n          <a class=\"topbar-action-btn\" href=\"mailto:owner@personal-ai.workers.dev?subject=Personal%20AI%20Enterprise\" style=\"text-decoration:none;width:fit-content\" data-i18n=\"planContact\">Contactar para Enterprise</a>\n        </div>\n\n        <div id=\"pane-usage\" class=\"settings-pane\">\n          <div class=\"settings-section-title\" data-i18n=\"tabUsage\">Uso</div>\n          <p class=\"settings-section-desc\" data-i18n=\"usageDesc\">Consumo diario y cuándo se reinicia el cupo.</p>\n          <div class=\"form-group\">\n            <label class=\"form-label\" data-i18n=\"usageUsed\">Tokens de hoy</label>\n            <div id=\"usage-used\" style=\"font-weight:650\">—</div>\n            <div class=\"usage-bar\"><span id=\"usage-bar-fill\"></span></div>\n          </div>\n          <div class=\"form-group\">\n            <label class=\"form-label\" data-i18n=\"usageReset\">Reinicio disponible</label>\n            <div id=\"usage-reset\">00:00 UTC</div>\n          </div>\n          <div class=\"form-group\">\n            <label class=\"form-label\" data-i18n=\"opsToday\">Actividad de hoy (servicio)</label>\n            <div class=\"ops-grid\">\n              <div class=\"ops-stat\"><b id=\"ops-chats\">—</b><span data-i18n=\"opsChats\">Chats</span></div>\n              <div class=\"ops-stat\"><b id=\"ops-images\">—</b><span data-i18n=\"opsImages\">Imágenes</span></div>\n              <div class=\"ops-stat\"><b id=\"ops-voice\">—</b><span data-i18n=\"opsVoice\">Voz</span></div>\n              <div class=\"ops-stat\"><b id=\"ops-ideas\">—</b><span data-i18n=\"opsIdeas\">Ideas</span></div>\n            </div>\n          </div>\n        </div>\n\n        <div id=\"pane-ideas\" class=\"settings-pane\">\n          <div class=\"settings-section-title\" data-i18n=\"ideas\">Qué quieres añadir</div>\n          <p class=\"settings-section-desc\" data-i18n=\"ideasDesc\">Cuéntale a Owner qué función, corrección o mejora quieres. Llega a owner@personal-ai.workers.dev y entra en el informe diario.</p>\n          <div class=\"form-group\">\n            <label class=\"form-label\" data-i18n=\"ideaCat\">Tipo</label>\n            <div class=\"choice-row\">\n              <button type=\"button\" class=\"choice-pill active\" data-idea-cat=\"feat\" data-i18n=\"ideaCatFeat\">Función</button>\n              <button type=\"button\" class=\"choice-pill\" data-idea-cat=\"fix\" data-i18n=\"ideaCatFix\">Corrección</button>\n              <button type=\"button\" class=\"choice-pill\" data-idea-cat=\"other\" data-i18n=\"ideaCatOther\">Otro</button>\n            </div>\n          </div>\n          <div class=\"form-group\">\n            <label class=\"form-label\" data-i18n=\"ideas\">Idea</label>\n            <textarea id=\"idea-text\" class=\"form-input\" rows=\"5\" data-i18n=\"ideasPh\" data-i18n-attr=\"placeholder\" placeholder=\"Quiero que la IA…\"></textarea>\n          </div>\n          <div class=\"form-group\">\n            <label class=\"form-label\" data-i18n=\"ideasEmail\">Tu email (opcional)</label>\n            <input type=\"email\" id=\"idea-email\" class=\"form-input\" autocomplete=\"email\">\n          </div>\n          <input type=\"text\" class=\"hp-field\" id=\"idea-website\" name=\"website\" tabindex=\"-1\" autocomplete=\"off\" aria-hidden=\"true\">\n          <div class=\"settings-actions\">\n            <button type=\"button\" id=\"idea-send-btn\" class=\"topbar-action-btn primary\" data-i18n=\"ideasSend\">Enviar a Owner</button>\n          </div>\n          <p class=\"settings-hint\" id=\"idea-status\"></p>\n        </div>\n\n        <div id=\"pane-skills\" class=\"settings-pane\">\n          <div class=\"settings-section-title\">技能</div>\n          <p class=\"settings-section-desc\">技能是一段固定指示，由伺服器在對話時加入。可設定每次都用、訊息含關鍵字時用，或在輸入框旁手動選用。</p>\n          <p class=\"settings-hint\" id=\"skills-offline\" style=\"display:none\">技能需要伺服器資料庫（DATABASE_URL）。</p>\n          <div id=\"skills-online\">\n            <label class=\"toggle-row\"><span>在對話中使用技能</span><input type=\"checkbox\" id=\"set-use-skills\" checked></label>\n            <div id=\"skills-list\" style=\"margin:10px 0\"></div>\n            <div class=\"settings-card\">\n              <div class=\"form-label\" id=\"skill-f-title\" style=\"margin-bottom:8px\">新增技能</div>\n              <div class=\"form-group\"><label class=\"form-label\" for=\"skill-f-name\">名稱</label><input id=\"skill-f-name\" class=\"form-input\" type=\"text\" maxlength=\"200\" placeholder=\"例：翻譯助手\"></div>\n              <div class=\"form-group\"><label class=\"form-label\" for=\"skill-f-desc\">說明（選填）</label><input id=\"skill-f-desc\" class=\"form-input\" type=\"text\" maxlength=\"2000\" placeholder=\"一句話說明用途\"></div>\n              <div class=\"form-group\"><label class=\"form-label\" for=\"skill-f-instr\">指示</label><textarea id=\"skill-f-instr\" class=\"form-textarea\" rows=\"5\" maxlength=\"50000\" placeholder=\"例：翻成英文，保留原文段落，專有名詞附原文。\"></textarea></div>\n              <div class=\"form-group\"><label class=\"form-label\" for=\"skill-f-trigger\">何時使用</label>\n                <select id=\"skill-f-trigger\" class=\"form-input\"><option value=\"manual\">手動選用</option><option value=\"keyword\">訊息含關鍵字時</option><option value=\"always\">每次對話</option></select></div>\n              <div class=\"form-group\" id=\"skill-f-keywords-row\" style=\"display:none\"><label class=\"form-label\" for=\"skill-f-keywords\">關鍵字（逗號分隔）</label><input id=\"skill-f-keywords\" class=\"form-input\" type=\"text\" placeholder=\"翻譯, translate\"></div>\n              <div style=\"display:flex;gap:6px;justify-content:flex-end\">\n                <button type=\"button\" id=\"skill-f-cancel\" class=\"topbar-action-btn\">清除</button>\n                <button type=\"button\" id=\"skill-f-save\" class=\"topbar-action-btn primary\">儲存技能</button>\n              </div>\n            </div>\n            <p class=\"settings-hint\" id=\"skills-status\" style=\"min-height:18px\"></p>\n          </div>\n        </div>\n        <div id=\"pane-memory\" class=\"settings-pane\">\n          <div class=\"settings-section-title\">記憶</div>\n          <p class=\"settings-section-desc\">記憶是關於你的事實與偏好，伺服器會挑相關的加入對話。只有你按「記住」或自己新增的內容才會保存。</p>\n          <p class=\"settings-hint\" id=\"memory-offline\" style=\"display:none\">記憶需要伺服器資料庫（DATABASE_URL）。</p>\n          <div id=\"memory-online\">\n            <label class=\"toggle-row\"><span>在對話中使用記憶</span><input type=\"checkbox\" id=\"set-use-memory\" checked></label>\n            <label class=\"toggle-row\"><span>回覆後建議可記住的事（會多呼叫一次模型）</span><input type=\"checkbox\" id=\"set-mem-suggest\" checked></label>\n            <div class=\"settings-card\" style=\"margin-top:10px\">\n              <div class=\"form-group\"><label class=\"form-label\" for=\"mem-f-content\">新增記憶</label><textarea id=\"mem-f-content\" class=\"form-textarea\" rows=\"2\" maxlength=\"4000\" placeholder=\"例：使用者偏好條列式回答\"></textarea></div>\n              <div style=\"display:flex;gap:6px;flex-wrap:wrap\">\n                <select id=\"mem-f-kind\" class=\"form-input\" style=\"flex:1;min-width:110px\"><option value=\"fact\">事實</option><option value=\"preference\">偏好</option><option value=\"instruction\">指示</option><option value=\"note\">備註</option></select>\n                <select id=\"mem-f-scope\" class=\"form-input\" style=\"flex:2;min-width:150px\"></select>\n                <button type=\"button\" id=\"mem-f-save\" class=\"topbar-action-btn primary\">記住</button>\n              </div>\n            </div>\n            <div class=\"form-label\" style=\"margin:12px 0 8px\">已保存（<span id=\"memory-count\">0</span>）</div>\n            <div id=\"memory-list\"></div>\n            <p class=\"settings-hint\" id=\"memory-status\" style=\"min-height:18px\"></p>\n          </div>\n        </div>\n        <div id=\"pane-data\" class=\"settings-pane\">\n          <div class=\"settings-section-title\" data-i18n=\"tabData\">Controles de datos</div>\n          <p class=\"settings-section-desc\" data-i18n=\"dataDesc\">Exportar, vaciar o no persistir el workspace en este navegador.</p>\n          <div class=\"settings-card\">\n            <label class=\"toggle-row\"><span data-i18n=\"sessionOnly\">No guardar chats al cerrar</span><input type=\"checkbox\" id=\"set-ephemeral\"></label>\n          </div>\n          <p class=\"settings-hint\" data-i18n=\"sessionOnlyHint\">Si está activo, el historial no se escribe en localStorage.</p>\n          <div class=\"settings-card\">\n            <div class=\"settings-actions\">\n              <button type=\"button\" id=\"btn-export-all\" class=\"topbar-action-btn\" data-i18n=\"exportAll\">Exportar chats y documentos</button>\n            </div>\n            <div class=\"settings-actions\">\n              <button type=\"button\" id=\"btn-clear-chats\" class=\"topbar-action-btn\" data-i18n=\"clearChats\">Vaciar historial de chats</button>\n            </div>\n            <div class=\"settings-actions\">\n              <button type=\"button\" id=\"btn-clear-docs\" class=\"topbar-action-btn\" data-i18n=\"empty\">Vaciar documentos</button>\n            </div>\n          </div>\n          <div class=\"settings-card\" id=\"backup-card\">\n            <div class=\"form-label\" style=\"margin-bottom:6px\">伺服器完整備份</div>\n            <p class=\"settings-hint\" style=\"margin-top:0\">包含對話、專案、知識庫、技能、記憶、設定與供應商（不含 API Key 與上傳檔案本體）。</p>\n            <div class=\"settings-actions\" style=\"display:flex;gap:6px;flex-wrap:wrap\">\n              <button type=\"button\" id=\"backup-download-btn\" class=\"topbar-action-btn\">下載備份</button>\n              <button type=\"button\" id=\"backup-restore-btn\" class=\"topbar-action-btn\">從備份還原</button>\n              <input type=\"file\" id=\"backup-restore-input\" accept=\"application/json,.json\" style=\"display:none\">\n            </div>\n            <p id=\"backup-status\" class=\"settings-hint\" style=\"min-height:18px\"></p>\n          </div>\n          <div class=\"settings-card\" id=\"keys-card\">\n            <div class=\"form-label\" style=\"margin-bottom:6px\">API Key 加密金鑰</div>\n            <p class=\"settings-hint\" style=\"margin-top:0\">輪替時把新金鑰設為 ENCRYPTION_KEY、舊的設為 ENCRYPTION_KEY_PREVIOUS，部署後在這裡重新加密。</p>\n            <div class=\"settings-actions\"><button type=\"button\" id=\"rekey-btn\" class=\"topbar-action-btn\" style=\"display:none\">重新加密</button></div>\n            <p id=\"keys-status\" class=\"settings-hint\" style=\"min-height:18px\"></p>\n          </div>\n          <div class=\"settings-card\">\n            <div class=\"settings-actions\" style=\"display:flex;gap:6px;flex-wrap:wrap\">\n              <button type=\"button\" id=\"sync-now-btn\" class=\"topbar-action-btn\">與伺服器同步</button>\n              <button type=\"button\" id=\"settings-logout-btn\" class=\"topbar-action-btn\">登出</button>\n            </div>\n            <p id=\"sync-status\" class=\"settings-hint\" style=\"min-height:18px\">尚未連線伺服器</p>\n          </div>\n        </div>\n      </div>\n    </div>\n    <div class=\"modal-footer\">\n      <span id=\"settings-status\" class=\"settings-status\"></span>\n      <button class=\"settings-foot-btn\" data-modal=\"modal-settings\" type=\"button\" data-i18n=\"cancel\">Cancelar</button>\n      <button id=\"save-settings-btn\" class=\"settings-foot-btn primary\" type=\"button\" data-i18n=\"save\">Guardar</button>\n    </div>\n  </div>\n</div>\n\n<div class=\"modal-backdrop\" id=\"modal-profile\">\n  <div class=\"modal-card\">\n    <div class=\"modal-header\"><div class=\"modal-title\">Cuenta</div><button class=\"modal-close-btn\" data-modal=\"modal-profile\" type=\"button\">✕</button></div>\n    <div class=\"modal-body\" id=\"profile-modal-body\"></div>\n  </div>\n</div>\n\n<div class=\"modal-backdrop\" id=\"modal-knowledge\">\n  <div class=\"modal-card\">\n    <div class=\"modal-header\"><div class=\"modal-title\">Nuevo documento</div><button class=\"modal-close-btn\" data-modal=\"modal-knowledge\" type=\"button\">✕</button></div>\n    <div class=\"modal-body\">\n      <div class=\"form-group\">\n        <label class=\"form-label\">Título</label>\n        <input type=\"text\" id=\"train-title\" class=\"form-input\" placeholder=\"Especificación, notas, reglas…\">\n      </div>\n      <div class=\"form-group\">\n        <label class=\"form-label\">專案（資料夾）</label>\n        <select id=\"train-project\" class=\"form-input\"><option value=\"\">未分類</option></select>\n      </div>\n      <div class=\"form-group\">\n        <label class=\"form-label\">Contenido</label>\n        <textarea id=\"train-content\" class=\"form-textarea\" placeholder=\"Pega el texto…\"></textarea>\n      </div>\n      <div style=\"display:flex;justify-content:space-between;align-items:center\">\n        <input type=\"file\" id=\"import-rag-file\" style=\"display:none\" multiple accept=\".pdf,.docx,.txt,.md,.markdown,.json,.csv,.tsv,.log,.html,.htm,.xml,.yaml,.yml,.js,.ts,.py,.css,.sql,.srt\">\n        <button type=\"button\" id=\"import-docs-btn\" class=\"topbar-action-btn\">Importar archivos</button>\n        <button id=\"save-knowledge-btn\" class=\"topbar-action-btn primary\" type=\"button\">Guardar</button>\n      </div>\n      <div>\n        <div style=\"display:flex;justify-content:space-between;margin-bottom:8px\">\n          <span class=\"form-label\">Activos (<span id=\"knowledge-count\">0</span>/20)</span>\n          <button id=\"clear-rag-btn\" type=\"button\" style=\"background:none;border:none;color:var(--red);font-size:0.72rem;cursor:pointer\">Vaciar</button>\n        </div>\n        <div id=\"knowledge-list-box\"></div>\n      </div>\n      <div id=\"server-files-wrap\" style=\"display:none\">\n        <div style=\"display:flex;justify-content:space-between;margin:12px 0 8px\">\n          <span class=\"form-label\" id=\"server-files-title\">已上傳檔案</span>\n        </div>\n        <div id=\"server-files-box\"></div>\n        <p class=\"settings-hint\" id=\"files-status\" style=\"min-height:18px\"></p>\n        <p class=\"settings-hint\">PDF、DOCX、純文字會在瀏覽器抽出文字後加入知識庫；掃描型 PDF 沒有文字層，只保存檔案。</p>\n      </div>\n    </div>\n  </div>\n</div>\n\n<div class=\"cmd-overlay\" id=\"cmd-overlay\" role=\"dialog\" aria-label=\"Paleta de comandos\">\n  <div class=\"cmd-box\">\n    <input id=\"cmd-input\" type=\"search\" autocomplete=\"off\" placeholder=\"Ir a un comando…\" data-i18n=\"palettePh\" data-i18n-attr=\"placeholder\">\n    <div id=\"cmd-list\"></div>\n  </div>\n</div>\n\n</div>";
+  if (_root) _root.innerHTML = "<div class=\"ta-app\">\n<div class=\"ta-app\">\n  <div class=\"sidebar-overlay\" id=\"sidebar-overlay\"></div>\n  <aside class=\"ta-sidebar\" id=\"sidebar\">\n    <div class=\"sb-head\">\n      <a href=\"/\" class=\"brand-logo\">\n        <img src=\"/avatar.png\" alt=\"\" class=\"brand-avatar\">\n        <span class=\"brand-title\">Personal AI</span>\n      </a>\n      <button id=\"sidebar-close-btn\" class=\"icon-btn\" title=\"Cerrar\" style=\"display:none\">✕</button>\n    </div>\n    <button id=\"new-chat-btn\" class=\"new-chat-btn\" type=\"button\">\n      <span class=\"nc-main\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" class=\"sb-ico\"><path d=\"M12 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-6\"/><path d=\"M18.4 2.6a2 2 0 0 1 2.9 2.9L12 14.8 8 16l1.2-4z\"/></svg><span data-i18n=\"newChat\">Nueva conversación</span></span>\n      <kbd class=\"hint\">Ctrl K</kbd>\n    </button>\n    <button id=\"temp-chat-btn\" class=\"new-chat-btn ghost\" type=\"button\">\n      <span class=\"nc-main\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" class=\"sb-ico\"><circle cx=\"12\" cy=\"12\" r=\"9\" stroke-dasharray=\"3 3\"/><path d=\"M12 7v5l3 2\"/></svg><span data-i18n=\"tempChat\">Chat temporal</span></span>\n      <kbd class=\"hint\">Ctrl ⇧ N</kbd>\n    </button>\n    <div class=\"history-search-box\">\n      <input type=\"search\" id=\"history-search\" class=\"history-search-input\" placeholder=\"Buscar…\" autocomplete=\"off\" data-i18n=\"searchPh\" data-i18n-attr=\"placeholder\">\n    </div>\n    <div class=\"sb-tabs\">\n      <button type=\"button\" class=\"sb-tab active\" data-view=\"chats\" id=\"tab-chats\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" class=\"sb-ico\"><path d=\"M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z\"/></svg><span data-i18n=\"chats\">Chats</span></button>\n      <button type=\"button\" class=\"sb-tab\" data-view=\"projects\" id=\"tab-projects\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" class=\"sb-ico\"><path d=\"M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\"/></svg><span data-i18n=\"projects\">Proyectos</span></button>\n      <button type=\"button\" class=\"sb-tab\" data-view=\"docs\" id=\"tab-docs\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" class=\"sb-ico\"><path d=\"M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z\"/><path d=\"M14 3v5h5\"/><path d=\"M9 13h6M9 17h4\"/></svg><span data-i18n=\"docs\">Documentos</span></button>\n      \n      <button type=\"button\" class=\"sb-tab\" data-view=\"prompts\" id=\"tab-prompts\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" class=\"sb-ico\"><path d=\"M4 6h16M4 12h10M4 18h7\"/><path d=\"m17 15 3 3-3 3\"/></svg><span>Prompts</span></button>\n    </div>\n    <div class=\"history-list\" id=\"history-list\"></div>\n    <div class=\"sb-foot\">\n                  <button type=\"button\" id=\"open-settings-btn\" class=\"sb-link\" data-open-settings=\"pane-general\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" class=\"sb-ico\"><circle cx=\"12\" cy=\"12\" r=\"3\"/><path d=\"M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z\"/></svg><span data-i18n=\"settings\">Ajustes</span></button>\n      \n      <div class=\"sb-account\">\n      <button type=\"button\" class=\"user-pill\" id=\"user-profile-pill\" data-open-settings=\"pane-account\">\n        <div style=\"display:flex;align-items:center;gap:8px;min-width:0\">\n          <div class=\"avatar-letter\" id=\"user-letter\">T</div>\n          <div style=\"min-width:0\">\n            <div class=\"user-info-name\" id=\"user-display-name\">Invitado</div>\n            <div class=\"user-info-tier\" id=\"user-display-tier\">50K tokens / día</div>\n          </div>\n        </div>\n      </button>\n      <div id=\"lang-select\" class=\"lang-picker\" aria-label=\"Language\"></div>\n      </div>\n    </div>\n  </aside>\n\n  <main class=\"ta-main\">\n    <header class=\"ta-topbar\">\n      <div class=\"topbar-left\">\n        <button id=\"sidebar-toggle-btn\" class=\"icon-btn menu-toggle-btn\" type=\"button\" title=\"Menú\" aria-label=\"Menú\">\n          <svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"><line x1=\"3\" y1=\"12\" x2=\"21\" y2=\"12\"/><line x1=\"3\" y1=\"6\" x2=\"21\" y2=\"6\"/><line x1=\"3\" y1=\"18\" x2=\"21\" y2=\"18\"/></svg>\n        </button>\n        <div class=\"model-picker\" id=\"model-picker\">\n          <button type=\"button\" class=\"model-picker-btn\" id=\"model-picker-btn\" aria-haspopup=\"listbox\" aria-expanded=\"false\">\n            <span class=\"model-picker-label\" id=\"model-picker-label\">GPT OSS 120B</span>\n            <svg class=\"model-picker-caret\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\"><path d=\"M6 9l6 6 6-6\"/></svg>\n          </button>\n          <div class=\"model-menu\" id=\"model-menu\" role=\"listbox\"></div>\n        </div>\n      </div>\n      <div class=\"topbar-right\">\n        <span id=\"temp-badge\" class=\"temp-badge\" data-i18n=\"tempOn\">Temporal</span>\n        <button id=\"cmd-open-btn\" class=\"topbar-icon-btn\" type=\"button\" title=\"Ctrl+P\" data-i18n=\"commandPalette\" data-i18n-attr=\"title\" aria-label=\"Comandos\">\n          <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"3\" y=\"3\" width=\"7\" height=\"7\" rx=\"1.5\"/><rect x=\"14\" y=\"3\" width=\"7\" height=\"7\" rx=\"1.5\"/><rect x=\"3\" y=\"14\" width=\"7\" height=\"7\" rx=\"1.5\"/><rect x=\"14\" y=\"14\" width=\"7\" height=\"7\" rx=\"1.5\"/></svg>\n        </button>\n        <button id=\"export-chat-btn\" class=\"topbar-icon-btn\" type=\"button\" data-i18n=\"exportChat\" data-i18n-attr=\"title\" aria-label=\"Exportar\">\n          <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3v12\"/><path d=\"M8 11l4 4 4-4\"/><path d=\"M5 21h14\"/></svg>\n        </button>\n        <button id=\"topbar-auth-btn\" class=\"topbar-action-btn primary\" type=\"button\" data-open-settings=\"pane-general\">\n          <span class=\"avatar-letter\" id=\"topbar-letter\" hidden>T</span>\n          <span id=\"topbar-auth-text\">設定</span>\n        </button>\n      </div>\n    </header>\n    <div class=\"ta-chat-scroll\" id=\"chat-scroll\">\n      <div class=\"ta-chat-wrap\" id=\"chat-container\"></div>\n    </div>\n    <footer class=\"ta-input-dock\">\n      <div class=\"capsule-box\">\n        <div id=\"attached-badge\" class=\"file-badge-preview\">\n          <img id=\"attached-thumb\" alt=\"\" hidden>\n          <span id=\"attached-kind\">Documento</span>\n          <span id=\"attached-name\">documento.txt</span>\n          <button id=\"remove-file-btn\" type=\"button\" style=\"background:none;border:none;color:var(--dim);cursor:pointer\">✕</button>\n        </div>\n        <textarea id=\"prompt-input\" class=\"prompt-textarea\" rows=\"1\" placeholder=\"Pregunta lo que quieras…\" data-i18n=\"askPh\" data-i18n-attr=\"placeholder\"></textarea>\n        <div class=\"dock-controls\">\n          <div class=\"dock-plus\" id=\"dock-plus\">\n            <button type=\"button\" class=\"dock-btn dock-plus-btn\" id=\"dock-plus-btn\" aria-haspopup=\"menu\" aria-expanded=\"false\" aria-controls=\"dock-plus-menu\" aria-label=\"Más opciones\" title=\"Más opciones\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" aria-hidden=\"true\"><path d=\"M12 5v14M5 12h14\"/></svg></button>\n            <div class=\"dock-plus-menu\" id=\"dock-plus-menu\" role=\"menu\" hidden>\n              <button type=\"button\" role=\"menuitem\" class=\"dpm-item\" data-dpm=\"attach\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" class=\"sb-ico\"><path d=\"M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48\"/></svg><span class=\"dpm-label\">Adjuntar archivo</span></button>\n              <button type=\"button\" role=\"menuitemcheckbox\" aria-checked=\"false\" class=\"dpm-item\" data-dpm=\"web\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" class=\"sb-ico\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18\"/></svg><span class=\"dpm-label\">Buscar en la web</span><span class=\"dpm-check\" aria-hidden=\"true\">✓</span></button>\n              <button type=\"button\" role=\"menuitemcheckbox\" aria-checked=\"false\" class=\"dpm-item\" data-dpm=\"image\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" class=\"sb-ico\"><rect x=\"3\" y=\"4\" width=\"18\" height=\"16\" rx=\"2\"/><circle cx=\"9\" cy=\"10\" r=\"2\"/><path d=\"m21 16-5-5-9 9\"/></svg><span class=\"dpm-label\">Crear imagen</span><span class=\"dpm-check\" aria-hidden=\"true\">✓</span></button>\n                          </div>\n          </div>\n          <div class=\"control-pills\">\n            <button id=\"web-search-pill\" class=\"dock-pill\" type=\"button\" data-i18n=\"searchWeb\">Buscar</button>\n            <button id=\"image-gen-pill\" class=\"dock-pill\" type=\"button\" data-i18n=\"image\">Imagen</button>\n            <select id=\"skill-pill\" class=\"dock-pill skill-pill\" aria-label=\"技能\" hidden></select>\n            <div class=\"length-segmented-pill\" style=\"display:none;\" title=\"Longitud\"><button class=\"length-opt-btn active\" data-len=\"normal\" id=\"len-btn-normal\" type=\"button\" data-i18n=\"normal\">Normal</button></div>\n          </div>\n          <div class=\"dock-action-buttons\">\n            <input type=\"file\" id=\"file-uploader\" style=\"display:none\" accept=\"image/jpeg,image/png,image/webp,image/gif,.txt,.md,.json,.js,.ts,.py,.csv,.log,.html,.css\">\n            <button id=\"attach-file-btn\" class=\"dock-btn\" type=\"button\" title=\"Adjuntar archivo o imagen\" aria-label=\"Adjuntar\" data-i18n=\"attach\" data-i18n-attr=\"title\">\n              <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48\"/></svg>\n            </button>\n            <button id=\"mic-btn\" class=\"dock-btn\" type=\"button\" title=\"Grabar voz\" aria-label=\"Grabar voz\" data-i18n=\"dictate\" data-i18n-attr=\"title\">\n              <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"9\" y=\"2\" width=\"6\" height=\"12\" rx=\"3\"/><path d=\"M5 11a7 7 0 0 0 14 0\"/><path d=\"M12 18v4\"/><path d=\"M8 22h8\"/></svg>\n            </button>\n            <button id=\"speak-last-btn\" class=\"dock-btn\" type=\"button\" title=\"Leer respuesta\" aria-label=\"Leer\" data-i18n=\"speakLast\" data-i18n-attr=\"title\">\n              <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M11 5L6 9H3v6h3l5 4V5z\"/><path d=\"M15.5 8.5a5 5 0 0 1 0 7\"/><path d=\"M18.5 6a8.5 8.5 0 0 1 0 12\"/></svg>\n            </button>\n            <button id=\"send-btn\" class=\"send-submit-btn\" type=\"button\" title=\"Enviar\">\n              <svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\"><path d=\"M12 19V5M5 12l7-7 7 7\"/></svg>\n            </button>\n          </div>\n        </div>\n      </div>\n      <p class=\"disclaimer\"><span data-i18n=\"disclaimer\">Personal AI puede equivocarse.</span></p>\n    </footer>\n  </main>\n\n  <aside class=\"art-panel\" id=\"art-panel\" aria-label=\"Artefacto\">\n    <div class=\"art-head\">\n      <div class=\"art-head-top\">\n        <div class=\"art-title-wrap\">\n          <textarea class=\"art-title-input\" id=\"art-title\" maxlength=\"72\" rows=\"2\" placeholder=\"Título corto (máx. 72)\" data-art-i18n-ph=\"titlePh\" aria-label=\"Título\">Artifact</textarea>\n          <div class=\"art-title-count\" id=\"art-title-count\">0/72</div>\n        </div>\n        <button type=\"button\" class=\"icon-btn\" id=\"art-close-btn\" data-art-i18n-title=\"close\" title=\"Cerrar\" aria-label=\"Cerrar\">✕</button>\n      </div>\n      <div class=\"art-toolbar\">\n        <select id=\"art-format\" class=\"art-format\" title=\"Formato\" aria-label=\"Formato del artifact\"></select>\n        <button type=\"button\" class=\"topbar-action-btn\" id=\"art-copy-btn\" data-art-i18n=\"copy\">Copiar</button>\n        <button type=\"button\" class=\"topbar-action-btn\" id=\"art-save-btn\" data-art-i18n=\"save\">Guardar</button>\n      </div>\n      <div class=\"art-viewbar\">\n        <div class=\"art-view\" role=\"tablist\" aria-label=\"Vista\">\n          <button type=\"button\" class=\"art-view-btn active\" role=\"tab\" aria-selected=\"true\" data-view=\"preview\" id=\"art-view-preview\" data-art-i18n=\"preview\">Vista previa</button>\n          <button type=\"button\" class=\"art-view-btn\" role=\"tab\" aria-selected=\"false\" data-view=\"code\" id=\"art-view-code\" data-art-i18n=\"code\">Código</button>\n        </div>\n        <select id=\"art-version\" class=\"art-format art-version\" aria-label=\"Versión\" hidden></select>\n        <span class=\"art-viewbar-spacer\"></span>\n        <button type=\"button\" class=\"icon-btn art-icon-btn\" id=\"art-download-btn\" data-art-i18n-title=\"download\" title=\"Descargar\" aria-label=\"Descargar\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 4v11\"/><path d=\"m7 10 5 5 5-5\"/><path d=\"M5 20h14\"/></svg></button>\n        <button type=\"button\" class=\"icon-btn art-icon-btn\" id=\"art-fs-btn\" data-art-i18n-title=\"fullscreen\" title=\"Pantalla completa\" aria-label=\"Pantalla completa\" aria-pressed=\"false\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 9V4h5\"/><path d=\"M20 9V4h-5\"/><path d=\"M4 15v5h5\"/><path d=\"M20 15v5h-5\"/></svg></button>\n      </div>\n      \n    </div>\n    <div class=\"art-extras\">\n      <button type=\"button\" class=\"art-extras-toggle\" id=\"art-extras-toggle\" data-art-i18n=\"extras\">Fuentes, recursos y widgets</button>\n      <div class=\"art-extras-body\" id=\"art-extras-body\" hidden>\n        <label for=\"art-sources\" data-art-i18n=\"sources\">Fuentes propias (una por línea: Título | https://…)</label>\n        <textarea id=\"art-sources\" placeholder=\"SEC 10-K | https://www.sec.gov/…\"></textarea>\n        <label for=\"art-resources\" data-art-i18n=\"resources\">Recursos (una por línea)</label>\n        <textarea id=\"art-resources\" placeholder=\"Modelo Excel | https://…\"></textarea>\n        <label for=\"art-widgets\">Widgets (quote:MSFT · note:texto · https://…)</label>\n        <textarea id=\"art-widgets\" placeholder=\"quote:MSFT&#10;note:Riesgo: múltiplo elevado&#10;https://www.tradingview.com/symbols/MSFT/\"></textarea>\n      </div>\n    </div>\n    <div class=\"art-split\" id=\"art-split\">\n      <textarea class=\"art-editor\" id=\"art-editor\" spellcheck=\"false\" data-art-i18n-ph=\"editorPh\" placeholder=\"Escribe aquí el contenido. La IA genera una base; tú la editas.\" aria-label=\"Editor del artifact\"></textarea>\n      <iframe class=\"art-preview\" id=\"art-preview\" hidden sandbox=\"allow-scripts allow-forms allow-modals allow-popups\" referrerpolicy=\"no-referrer\" title=\"Vista del artifact\"></iframe>\n    </div>\n  </aside>\n</div>\n\n<div class=\"modal-backdrop\" id=\"modal-settings\">\n  <div class=\"modal-card settings-wide\">\n    <div class=\"modal-header\"><div class=\"modal-title\" data-i18n=\"settings\">Ajustes</div><button class=\"modal-close-btn\" data-modal=\"modal-settings\" type=\"button\" aria-label=\"Cerrar\" data-i18n=\"close\" data-i18n-attr=\"aria-label\">✕</button></div>\n    <div class=\"settings-layout\">\n      <nav class=\"settings-nav\" aria-label=\"設定\">\n        <div class=\"settings-nav-label\">應用程式</div>\n        <button type=\"button\" class=\"settings-nav-btn active\" data-pane=\"pane-general\" data-i18n=\"tabGeneral\">一般</button>\n        <div class=\"settings-nav-label\">模型與工具</div>\n        <button type=\"button\" class=\"settings-nav-btn\" data-pane=\"pane-providers\">模型供應商</button>\n        <button type=\"button\" class=\"settings-nav-btn\" data-pane=\"pane-agents\">Agent／角色</button>\n        <button type=\"button\" class=\"settings-nav-btn\" data-pane=\"pane-search\">網路搜尋</button>\n        <button type=\"button\" class=\"settings-nav-btn\" data-pane=\"pane-mcp\">MCP 工具</button>\n        <button type=\"button\" class=\"settings-nav-btn\" data-pane=\"pane-kb\">知識庫檢索</button>\n        <button type=\"button\" class=\"settings-nav-btn\" data-pane=\"pane-tool-rules\">工具規則</button>\n        <div class=\"settings-nav-label\">個人</div>\n        <button type=\"button\" class=\"settings-nav-btn\" data-pane=\"pane-appearance\" data-i18n=\"tabAppearance\">外觀</button>\n        <button type=\"button\" class=\"settings-nav-btn\" data-pane=\"pane-behavior\" data-i18n=\"tabBehavior\">行為</button>\n        <button type=\"button\" class=\"settings-nav-btn\" data-pane=\"pane-customize\" data-i18n=\"tabCustomize\">個人化</button>\n        <button type=\"button\" class=\"settings-nav-btn\" data-pane=\"pane-skills\">技能</button>\n        <button type=\"button\" class=\"settings-nav-btn\" data-pane=\"pane-memory\">記憶</button>\n        <div class=\"settings-nav-label\">資料</div>\n        <button type=\"button\" class=\"settings-nav-btn\" data-pane=\"pane-data\" data-i18n=\"tabData\">資料控制</button>\n      </nav>\n      <div class=\"settings-main\">\n        <div id=\"pane-general\" class=\"settings-pane active\">\n          <div class=\"settings-section-title\" data-i18n=\"tabGeneral\">General</div>\n          <p class=\"settings-section-desc\" data-i18n=\"generalDesc\">Idioma, modelo por defecto y longitud de respuesta.</p>\n          <div class=\"form-group\">\n            <label class=\"form-label\" data-i18n=\"language\">Idioma</label>\n            <div id=\"set-lang\" class=\"lang-picker open-down\"></div>\n          </div>\n          <div class=\"form-group\">\n            <label class=\"form-label\" data-i18n=\"setDefaultModel\">Modelo por defecto</label>\n            <select id=\"set-default-model\" class=\"form-input\"></select>\n          </div>\n          <div class=\"form-group\">\n            <label class=\"form-label\" data-i18n=\"setDefaultLength\">Longitud por defecto</label>\n            <div class=\"choice-row\" id=\"set-default-length\">\n              <button type=\"button\" class=\"choice-pill\" data-pref=\"ta_len_mode\" data-value=\"corto\" data-i18n=\"short\">Corto</button>\n              <button type=\"button\" class=\"choice-pill\" data-pref=\"ta_len_mode\" data-value=\"normal\" data-i18n=\"normal\">Normal</button>\n              <button type=\"button\" class=\"choice-pill\" data-pref=\"ta_len_mode\" data-value=\"extendido\" data-i18n=\"long\">Largo</button>\n            </div>\n          </div>\n          <div class=\"form-group\">\n            <label class=\"form-label\">溫度（越低越穩定，越高越有變化）</label>\n            <div class=\"settings-row\">\n              <input type=\"range\" id=\"set-temperature\" min=\"0\" max=\"2\" step=\"0.1\" value=\"0.7\" oninput=\"document.getElementById('temp-value').textContent=this.value\">\n              <span id=\"temp-value\">0.7</span>\n            </div>\n          </div>\n          <p class=\"settings-hint\">Personal AI · 2026.2 · ai.personal-ai.workers.dev</p>\n        </div>\n\n        <div id=\"pane-account\" class=\"settings-pane\">\n          <div class=\"settings-section-title\" data-i18n=\"tabAccount\">Cuenta</div>\n          <p class=\"settings-section-desc\" data-i18n=\"accountDesc\">Tu perfil, plan, correos y acceso.</p>\n          <div id=\"account-guest\" style=\"display:none;text-align:center;padding:18px 8px;\">\n            <p style=\"font-size:0.84rem;color:var(--muted);margin-bottom:12px\" data-i18n=\"needLogin\">Inicia sesión para sincronizar la cuenta.</p>\n            <a href=\"/login\" class=\"topbar-action-btn primary\" style=\"text-decoration:none\" data-i18n=\"signIn\">Acceder</a>\n          </div>\n          <div id=\"account-authed\">\n            <div class=\"settings-card\">\n              <div class=\"settings-kv\">\n                <div class=\"settings-kv-label\" data-i18n=\"displayName\">Nombre</div>\n                <div class=\"settings-kv-control\">\n                  <input type=\"text\" id=\"set-display-name\" class=\"form-input\" maxlength=\"80\" autocomplete=\"name\">\n                </div>\n              </div>\n              <div class=\"settings-kv\">\n                <div class=\"settings-kv-label\" data-i18n=\"emailLabel\">Correo</div>\n                <div class=\"settings-kv-value\" id=\"account-email-display\"></div>\n              </div>\n              <div class=\"settings-kv\">\n                <div class=\"settings-kv-label\" data-i18n=\"tabPlan\">Plan y facturación</div>\n                <span class=\"plan-badge\" id=\"account-plan-badge\">FREE</span>\n              </div>\n            </div>\n\n            <div class=\"settings-block-title\" data-i18n=\"emailPrefs\">Correos</div>\n            <p class=\"settings-hint\" data-i18n=\"emailsHint\">Elige qué correos quieres recibir en tu bandeja.</p>\n            <div class=\"settings-card\">\n              <label class=\"toggle-row\"><span data-i18n=\"notifyProduct\">Novedades de producto</span><input type=\"checkbox\" id=\"set-notify-product\" checked></label>\n              <label class=\"toggle-row\"><span data-i18n=\"notifySecurity\">Alertas de seguridad</span><input type=\"checkbox\" id=\"set-notify-security\" checked></label>\n              <label class=\"toggle-row\"><span data-i18n=\"notifyDigest\">Resumen ocasional</span><input type=\"checkbox\" id=\"set-notify-digest\"></label>\n              <div class=\"settings-actions\">\n                <button type=\"button\" id=\"test-email-btn\" class=\"topbar-action-btn\" data-i18n=\"testEmail\">Enviar correo de prueba</button>\n              </div>\n            </div>\n\n            <p id=\"oauth-pass-hint\" class=\"settings-hint\" style=\"display:none;margin-top:16px\"></p>\n            <div id=\"password-fields\">\n              <div class=\"settings-block-title\" data-i18n=\"passwordSection\">Contraseña</div>\n              <div class=\"settings-card\">\n                <div class=\"form-group\">\n                  <label class=\"form-label\" data-i18n=\"currentPassword\">Contraseña actual</label>\n                  <input type=\"password\" id=\"set-cur-pass\" class=\"form-input\" autocomplete=\"current-password\">\n                </div>\n                <div class=\"form-group\">\n                  <label class=\"form-label\" data-i18n=\"newPassword\">Nueva contraseña</label>\n                  <input type=\"password\" id=\"set-new-pass\" class=\"form-input\" autocomplete=\"new-password\" minlength=\"6\">\n                </div>\n                <div class=\"settings-actions\">\n                  <button type=\"button\" id=\"change-pass-btn\" class=\"topbar-action-btn primary\" data-i18n=\"changePassword\">Cambiar contraseña</button>\n                </div>\n              </div>\n            </div>\n\n            <div class=\"settings-block-title\" data-i18n=\"sessionTitle\">Sesión</div>\n            <div class=\"settings-card\" style=\"padding:16px\">\n              <div class=\"settings-kv-label\" data-i18n=\"logout\">Cerrar sesión</div>\n              <p class=\"settings-kv-sub\" data-i18n=\"sessionHint\">Cierra la sesión en este navegador. El historial local se queda.</p>\n              <button type=\"button\" id=\"settings-logout-btn-legacy\" class=\"logout-big-btn\" data-i18n=\"logout\">Cerrar sesión</button>\n            </div>\n          </div>\n        </div>\n\n        <div id=\"pane-appearance\" class=\"settings-pane\">\n          <div class=\"settings-section-title\" data-i18n=\"tabAppearance\">Apariencia</div>\n          <p class=\"settings-section-desc\" data-i18n=\"appearanceDesc\">Tema, tamaño de letra y densidad de la interfaz.</p>\n          <div class=\"form-group\">\n            <label class=\"form-label\" data-i18n=\"appearanceTheme\">Tema</label>\n            <div class=\"theme-grid\">\n              <button type=\"button\" class=\"theme-card\" data-pref=\"ta_theme\" data-value=\"dark\"><span class=\"theme-swatch\" data-swatch=\"dark\"></span><span data-i18n=\"themeDark\">Oscuro</span></button>\n              <button type=\"button\" class=\"theme-card\" data-pref=\"ta_theme\" data-value=\"gray\"><span class=\"theme-swatch\" data-swatch=\"gray\"></span><span data-i18n=\"themeGray\">Gris</span></button>\n              <button type=\"button\" class=\"theme-card\" data-pref=\"ta_theme\" data-value=\"dim\"><span class=\"theme-swatch\" data-swatch=\"dim\"></span><span data-i18n=\"themeDim\">Carbón</span></button>\n              <button type=\"button\" class=\"theme-card\" data-pref=\"ta_theme\" data-value=\"navy\"><span class=\"theme-swatch\" data-swatch=\"navy\"></span><span data-i18n=\"themeNavy\">Marino</span></button>\n              <button type=\"button\" class=\"theme-card\" data-pref=\"ta_theme\" data-value=\"light\"><span class=\"theme-swatch\" data-swatch=\"light\"></span><span data-i18n=\"themeLight\">Claro</span></button>\n              <button type=\"button\" class=\"theme-card\" data-pref=\"ta_theme\" data-value=\"paper\"><span class=\"theme-swatch\" data-swatch=\"paper\"></span><span data-i18n=\"themePaper\">Papel</span></button>\n              <button type=\"button\" class=\"theme-card\" data-pref=\"ta_theme\" data-value=\"hacker\"><span class=\"theme-swatch\" data-swatch=\"hacker\"></span><span>Hacker</span></button>\n              <button type=\"button\" class=\"theme-card\" data-pref=\"ta_theme\" data-value=\"cyberpunk\"><span class=\"theme-swatch\" data-swatch=\"cyberpunk\"></span><span>Cyberpunk</span></button>\n              <button type=\"button\" class=\"theme-card\" data-pref=\"ta_theme\" data-value=\"sunset\"><span class=\"theme-swatch\" data-swatch=\"sunset\"></span><span>Sunset</span></button>\n              <button type=\"button\" class=\"theme-card\" data-pref=\"ta_theme\" data-value=\"ocean\"><span class=\"theme-swatch\" data-swatch=\"ocean\"></span><span>Ocean</span></button>\n              <button type=\"button\" class=\"theme-card\" data-pref=\"ta_theme\" data-value=\"forest\"><span class=\"theme-swatch\" data-swatch=\"forest\"></span><span>Forest</span></button>\n              <button type=\"button\" class=\"theme-card\" data-pref=\"ta_theme\" data-value=\"rose\"><span class=\"theme-swatch\" data-swatch=\"rose\"></span><span>Rose</span></button>\n              <button type=\"button\" class=\"theme-card\" data-pref=\"ta_theme\" data-value=\"lavender\"><span class=\"theme-swatch\" data-swatch=\"lavender\"></span><span>Lavender</span></button>\n              <button type=\"button\" class=\"theme-card\" data-pref=\"ta_theme\" data-value=\"system\"><span class=\"theme-swatch\" data-swatch=\"system\"></span><span data-i18n=\"themeSystem\">Sistema</span></button>\n            </div>\n          </div>\n          <div class=\"form-group\">\n            <label class=\"form-label\" data-i18n=\"accentLabel\">Acento</label>\n            <div class=\"accent-row\">\n              <button type=\"button\" class=\"accent-dot accent-auto\" data-pref=\"ta_accent\" data-value=\"auto\" title=\"Neutro\" aria-label=\"Neutro\"></button>\n              <button type=\"button\" class=\"accent-dot\" data-pref=\"ta_accent\" data-value=\"#38bdf8\" style=\"background:#38bdf8\" title=\"Cielo\"></button>\n              <button type=\"button\" class=\"accent-dot\" data-pref=\"ta_accent\" data-value=\"#a1a1aa\" style=\"background:#a1a1aa\" title=\"Gris\"></button>\n              <button type=\"button\" class=\"accent-dot\" data-pref=\"ta_accent\" data-value=\"#34d399\" style=\"background:#34d399\" title=\"Menta\"></button>\n              <button type=\"button\" class=\"accent-dot\" data-pref=\"ta_accent\" data-value=\"#2dd4bf\" style=\"background:#2dd4bf\" title=\"Teal\"></button>\n              <button type=\"button\" class=\"accent-dot\" data-pref=\"ta_accent\" data-value=\"#818cf8\" style=\"background:#818cf8\" title=\"Índigo\"></button>\n              <button type=\"button\" class=\"accent-dot\" data-pref=\"ta_accent\" data-value=\"#a78bfa\" style=\"background:#a78bfa\" title=\"Violeta\"></button>\n              <button type=\"button\" class=\"accent-dot\" data-pref=\"ta_accent\" data-value=\"#f59e0b\" style=\"background:#f59e0b\" title=\"Ámbar\"></button>\n              <button type=\"button\" class=\"accent-dot\" data-pref=\"ta_accent\" data-value=\"#fb7185\" style=\"background:#fb7185\" title=\"Rosa\"></button>\n            </div>\n          </div>\n          <div class=\"form-group\">\n            <label class=\"form-label\" data-i18n=\"fontSize\">Tamaño de letra</label>\n            <div class=\"choice-row\">\n              <button type=\"button\" class=\"choice-pill\" data-pref=\"ta_font\" data-value=\"sm\" data-i18n=\"fontSm\">Compacto</button>\n              <button type=\"button\" class=\"choice-pill\" data-pref=\"ta_font\" data-value=\"md\" data-i18n=\"fontMd\">Normal</button>\n              <button type=\"button\" class=\"choice-pill\" data-pref=\"ta_font\" data-value=\"lg\" data-i18n=\"fontLg\">Grande</button>\n            </div>\n          </div>\n          <div class=\"settings-card\">\n            <label class=\"toggle-row\"><span data-i18n=\"compactSidebar\">Barra lateral compacta</span><input type=\"checkbox\" id=\"set-compact-sb\"></label>\n            <label class=\"toggle-row\"><span data-i18n=\"reduceMotion\">Reducir movimiento</span><input type=\"checkbox\" id=\"set-reduce-motion\"></label>\n          </div>\n        </div>\n\n        <div id=\"pane-behavior\" class=\"settings-pane\">\n          <div class=\"settings-section-title\" data-i18n=\"tabBehavior\">Comportamiento</div>\n          <p class=\"settings-section-desc\" data-i18n=\"behaviorDesc\">Cómo envía, busca y confirma el workspace.</p>\n          <div class=\"settings-card\">\n            <label class=\"toggle-row\"><span data-i18n=\"enterToSend\">Enter envía el mensaje</span><input type=\"checkbox\" id=\"set-enter-send\" checked></label>\n            <label class=\"toggle-row\"><span data-i18n=\"autoSearch\">Buscar en la web por defecto</span><input type=\"checkbox\" id=\"set-auto-search\"></label>\n            <label class=\"toggle-row\"><span data-i18n=\"showTimestamps\">Mostrar hora en los mensajes</span><input type=\"checkbox\" id=\"set-show-time\"></label>\n            <label class=\"toggle-row\"><span data-i18n=\"confirmDeleteChat\">Confirmar al borrar un chat</span><input type=\"checkbox\" id=\"set-confirm-del\" checked></label>\n            <label class=\"toggle-row\"><span data-i18n=\"autoRead\">Leer en voz alta las respuestas</span><input type=\"checkbox\" id=\"set-auto-read\"></label>\n          </div>\n          <p class=\"settings-hint\" data-i18n=\"autoReadHint\">Al terminar cada respuesta, el navegador la lee. También puedes pulsar el altavoz del compositor o «Escuchar» en cada mensaje.</p>\n        </div>\n\n        <div id=\"pane-customize\" class=\"settings-pane\">\n          <div class=\"settings-section-title\" data-i18n=\"tabCustomize\">Personalizar</div>\n          <p class=\"settings-section-desc\" data-i18n=\"customizeDesc\">Instrucciones propias y tono de respuesta.</p>\n          <div class=\"form-group\">\n            <label class=\"form-label\" data-i18n=\"toneLabel\">Tono</label>\n            <div class=\"choice-row\">\n              <button type=\"button\" class=\"choice-pill\" data-pref=\"ta_tone\" data-value=\"auto\" data-i18n=\"toneAuto\">Auto</button>\n              <button type=\"button\" class=\"choice-pill\" data-pref=\"ta_tone\" data-value=\"direct\" data-i18n=\"toneDirect\">Directo</button>\n              <button type=\"button\" class=\"choice-pill\" data-pref=\"ta_tone\" data-value=\"technical\" data-i18n=\"toneTechnical\">Técnico</button>\n              <button type=\"button\" class=\"choice-pill\" data-pref=\"ta_tone\" data-value=\"concise\" data-i18n=\"toneConcise\">Conciso</button>\n            </div>\n          </div>\n          <div class=\"form-group\">\n            <label class=\"form-label\" data-i18n=\"systemPrompt\">Instrucción de sistema</label>\n            <textarea id=\"custom-system-prompt\" class=\"form-textarea\" placeholder=\"Cómo debe responder Personal AI…\"></textarea>\n          </div>\n          <div class=\"settings-card\">\n            <label class=\"toggle-row\"><span data-i18n=\"useDocsContext\">Usar documentos como memoria</span><input type=\"checkbox\" id=\"set-use-docs\" checked></label>\n            <label class=\"toggle-row\"><span data-i18n=\"adaptOn\">Adaptarse a mí</span><input type=\"checkbox\" id=\"set-adapt\" checked></label>\n          </div>\n          <p class=\"settings-hint\" data-i18n=\"adaptHint\">Personal recuerda cómo te llamas, lo que le pides que no olvide y los temas que sueles tratar. Dile «recuerda que…» o «olvida eso».</p>\n          <div class=\"form-group\">\n            <label class=\"form-label\" data-i18n=\"adaptSummary\">Lo que sé de ti</label>\n            <div id=\"adapt-summary\" class=\"settings-hint\">—</div>\n          </div>\n          <div id=\"adapt-notes\" class=\"settings-card\"></div>\n          <div class=\"form-group\">\n            <label class=\"form-label\" data-i18n=\"adaptAdd\">Añadir un hecho</label>\n            <div style=\"display:flex;gap:6px\">\n              <input type=\"text\" id=\"adapt-note-input\" class=\"form-input\" style=\"flex:1\" data-i18n=\"adaptAddPh\" data-i18n-attr=\"placeholder\" placeholder=\"Recuerda que…\">\n              <button type=\"button\" id=\"adapt-note-btn\" class=\"topbar-action-btn primary\" data-i18n=\"save\">Guardar</button>\n            </div>\n          </div>\n          <button type=\"button\" id=\"adapt-forget-btn\" class=\"topbar-action-btn\" data-i18n=\"adaptForget\">Olvidar mi perfil</button>\n        </div>\n\n        \n        <div id=\"pane-providers\" class=\"settings-pane\">\n          <div class=\"settings-section-title\">模型供應商</div>\n          <p class=\"settings-section-desc\">連線到任何 OpenAI 相容的 <code>/chat/completions</code> 服務。API Key 在伺服器端加密保存，不會回傳到瀏覽器；自建模型可以不填 Key。點選供應商可編輯連線與管理模型。</p>\n          <p class=\"settings-hint\" id=\"server-default-hint\">沒有內建供應商：可在下方新增，或由部署者用 <code>PROVIDER_N_*</code> 環境變數設定（唯讀顯示）。新增後請到「一般」選擇預設模型。</p>\n          <p class=\"settings-hint\" id=\"provider-env-errors\" style=\"display:none;color:var(--red)\"></p>\n          <div class=\"prov-toolbar\">\n            <span class=\"form-label\" style=\"margin:0\">已新增的供應商</span>\n            <button type=\"button\" id=\"provider-new-btn\" class=\"topbar-action-btn primary\">＋ 新增供應商</button>\n          </div>\n          <div id=\"provider-list\" class=\"prov-list\" role=\"list\"></div>\n          <div class=\"settings-card prov-detail\" id=\"provider-detail\" hidden>\n            <div class=\"prov-detail-head\">\n              <button type=\"button\" id=\"provider-back-btn\" class=\"topbar-action-btn\" title=\"回到供應商清單\">← 清單</button>\n              <span id=\"provider-detail-title\" class=\"form-label\" style=\"margin:0;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap\"></span>\n              <button type=\"button\" id=\"provider-up-btn\" class=\"topbar-action-btn\" title=\"往前移（模型選單也依此排序）\">↑</button>\n              <button type=\"button\" id=\"provider-down-btn\" class=\"topbar-action-btn\" title=\"往後移\">↓</button>\n            </div>\n            <div class=\"settings-kv\">\n              <div class=\"settings-kv-label\">名稱</div>\n              <div class=\"settings-kv-control\"><input id=\"provider-name\" class=\"form-input\" type=\"text\" maxlength=\"60\" placeholder=\"例如 OpenAI\"></div>\n            </div>\n            <div class=\"settings-kv\">\n              <div class=\"settings-kv-label\">Base URL</div>\n              <div class=\"settings-kv-control\"><input id=\"provider-base\" class=\"form-input\" type=\"url\" placeholder=\"https://api.example.com/v1\" autocomplete=\"off\"></div>\n            </div>\n            <div class=\"settings-kv\">\n              <div class=\"settings-kv-label\">API Key</div>\n              <div class=\"settings-kv-control\"><input id=\"provider-key\" class=\"form-input\" type=\"password\" placeholder=\"sk-…（自建模型可留空）\" autocomplete=\"off\"><label class=\"settings-hint\" style=\"display:flex;gap:6px;align-items:center;margin-top:4px\"><input type=\"checkbox\" id=\"provider-clear-key\" disabled> 清除已儲存的 Key</label></div>\n            </div>\n            <p id=\"provider-env-note\" class=\"settings-hint\" style=\"display:none\"></p>\n            <div class=\"settings-actions\" style=\"display:flex;gap:6px;flex-wrap:wrap\">\n              <button type=\"button\" id=\"provider-test-btn\" class=\"topbar-action-btn\">測試連線</button>\n              <button type=\"button\" id=\"provider-save-btn\" class=\"topbar-action-btn primary\">儲存</button>\n              <button type=\"button\" id=\"provider-delete-btn\" class=\"topbar-action-btn btn-danger\">刪除</button>\n            </div>\n            <p id=\"provider-status\" class=\"settings-hint\" style=\"min-height:18px\"></p>\n            <div class=\"mm\" id=\"model-manager\">\n              <div class=\"mm-head\">\n                <span class=\"form-label\" style=\"margin:0\">已加入的模型 <span id=\"mm-count\" class=\"settings-hint\"></span></span>\n                <button type=\"button\" id=\"provider-models-btn\" class=\"topbar-action-btn\">抓取模型</button>\n              </div>\n              <p class=\"settings-hint\" style=\"margin:2px 0 6px\">預設每個模型都支援工具與推理；👁 視覺需逐一確認（供應商資料、名稱推測或按「測試視覺」）。點徽章可手動切換。</p>\n              <div id=\"mm-added\" class=\"mm-list\"></div>\n              <div class=\"mm-manual\">\n                <input id=\"mm-manual-id\" class=\"form-input\" type=\"text\" placeholder=\"手動加入模型 ID，例如 gpt-4o-mini\" autocomplete=\"off\">\n                <select id=\"mm-manual-kind\" class=\"form-input\" style=\"width:auto\"><option value=\"chat\">聊天</option><option value=\"embed\">嵌入</option></select>\n                <button type=\"button\" id=\"mm-manual-add\" class=\"topbar-action-btn\">加入</button>\n              </div>\n              <div id=\"mm-available\" class=\"mm-available\" hidden>\n                <div class=\"mm-filters\">\n                  <input id=\"mm-filter\" class=\"form-input\" type=\"search\" placeholder=\"搜尋模型…\" autocomplete=\"off\">\n                  <select id=\"mm-cap-filter\" class=\"form-input\"><option value=\"\">全部能力</option><option value=\"vision\">👁 視覺</option><option value=\"tools\">🛠 工具</option><option value=\"reasoning\">🧠 推理</option><option value=\"embed\">嵌入</option></select>\n                  <select id=\"mm-state-filter\" class=\"form-input\"><option value=\"\">全部</option><option value=\"new\">未加入</option><option value=\"added\">已加入</option></select>\n                </div>\n                <div class=\"mm-bulk\">\n                  <span id=\"mm-avail-count\" class=\"settings-hint\"></span>\n                  <button type=\"button\" id=\"mm-add-selected\" class=\"topbar-action-btn\">勾選的加入聊天</button>\n                  <button type=\"button\" id=\"mm-add-selected-embed\" class=\"topbar-action-btn\">勾選的加入嵌入</button>\n                </div>\n                <div id=\"mm-avail-list\" class=\"mm-list mm-avail-list\"></div>\n              </div>\n            </div>\n          </div>\n          <p class=\"settings-hint\">只允許公開 HTTPS 位址。localhost、私有 IP、<code>.local</code>、<code>.internal</code> 會被拒絕。</p>\n        </div>\n\n        <div id=\"pane-agents\" class=\"settings-pane\">\n          <div class=\"settings-section-title\">Agent／角色</div>\n          <p class=\"settings-section-desc\">輸入框的角色選單與專案的「預設角色」都使用這裡的清單。每個 Agent 有自己的系統提示、預設模型與工具權限；權限由伺服器執行，被禁止的工具不會提供給模型。</p>\n          <div class=\"prov-toolbar\">\n            <span class=\"form-label\" style=\"margin:0\">全部 Agent</span>\n            <button type=\"button\" id=\"agent-new-btn\" class=\"topbar-action-btn primary\">＋ 新增 Agent</button>\n          </div>\n          <div id=\"agent-list\" class=\"prov-list\" role=\"list\"></div>\n          <div class=\"settings-card\" id=\"agent-editor\" hidden>\n            <div class=\"prov-detail-head\">\n              <button type=\"button\" id=\"agent-back-btn\" class=\"topbar-action-btn\">← 清單</button>\n              <span id=\"agent-editor-title\" class=\"form-label\" style=\"margin:0;flex:1\"></span>\n            </div>\n            <div class=\"settings-kv\"><div class=\"settings-kv-label\">圖示／名稱</div><div class=\"settings-kv-control\" style=\"display:flex;gap:6px\"><input id=\"agent-icon\" class=\"form-input\" style=\"width:56px;text-align:center\" maxlength=\"8\" placeholder=\"🤖\"><input id=\"agent-name\" class=\"form-input\" style=\"flex:1\" maxlength=\"60\" placeholder=\"例如：法規助理\"></div></div>\n            <div class=\"form-group\"><label class=\"form-label\" for=\"agent-prompt\">系統提示</label><textarea id=\"agent-prompt\" class=\"form-textarea\" rows=\"5\" maxlength=\"8000\" placeholder=\"描述這個 Agent 的身分、任務與回答方式\"></textarea></div>\n            <div class=\"settings-kv\"><div class=\"settings-kv-label\">預設模型</div><div class=\"settings-kv-control\"><select id=\"agent-model\" class=\"form-input\"></select></div></div>\n            <div class=\"settings-kv\"><div class=\"settings-kv-label\">溫度</div><div class=\"settings-kv-control\"><input id=\"agent-temp\" class=\"form-input\" type=\"number\" min=\"0\" max=\"2\" step=\"0.1\" placeholder=\"不指定（用輸入框設定）\"></div></div>\n            <div class=\"settings-kv\"><div class=\"settings-kv-label\">推理強度</div><div class=\"settings-kv-control\"><select id=\"agent-effort\" class=\"form-input\"><option value=\"\">依模型設定</option><option value=\"off\">關閉</option><option value=\"low\">低</option><option value=\"medium\">中</option><option value=\"high\">高</option></select></div></div>\n            <div class=\"form-label\" style=\"margin:10px 0 4px\">工具權限</div>\n            <p class=\"settings-hint\" style=\"margin:0 0 6px\">自動執行＝不詢問直接執行；每次詢問＝顯示「允許」卡片；禁止＝不提供給模型，伺服器也會拒絕。</p>\n            <div id=\"agent-perms\" class=\"agent-perms\"></div>\n            <details id=\"agent-tool-perms-box\" style=\"margin-top:6px\"><summary class=\"settings-hint\" style=\"cursor:pointer\">個別工具（覆寫上面的群組設定）</summary><div id=\"agent-tool-perms\" class=\"agent-perms\"></div></details>\n            <details style=\"margin-top:6px\"><summary class=\"settings-hint\" style=\"cursor:pointer\">這個 Agent 的選工具規則（留空＝用「工具規則」的全域設定）</summary><textarea id=\"agent-tool-rule\" class=\"form-textarea\" rows=\"3\" maxlength=\"4000\" style=\"margin-top:4px\"></textarea></details>\n            <div class=\"settings-actions\" style=\"display:flex;gap:6px;flex-wrap:wrap;margin-top:10px\">\n              <button type=\"button\" id=\"agent-save-btn\" class=\"topbar-action-btn primary\">儲存</button>\n              <button type=\"button\" id=\"agent-dup-btn\" class=\"topbar-action-btn\">複製</button>\n              <button type=\"button\" id=\"agent-reset-btn\" class=\"topbar-action-btn\">還原預設</button>\n              <button type=\"button\" id=\"agent-delete-btn\" class=\"topbar-action-btn btn-danger\">刪除</button>\n            </div>\n          </div>\n          <p id=\"agent-status\" class=\"settings-hint\" style=\"min-height:18px\"></p>\n        </div>\n\n        <div id=\"pane-search\" class=\"settings-pane\">\n          <div class=\"settings-section-title\">網路搜尋</div>\n          <p class=\"settings-section-desc\">搜尋服務供輸入框的「網路搜尋」與模型的 web__search 工具共用。</p>\n          <div class=\"settings-card\" id=\"ws-card\" style=\"margin-top:10px\">\n            <div class=\"form-label\" style=\"margin-bottom:6px\">搜尋服務</div>\n            <p class=\"settings-hint\" style=\"margin-top:0\">輸入框「搜尋」開啟時，伺服器先用這裡的服務搜尋，再把摘要交給模型。Key 加密存在資料庫；用完額度時貼上新 Key 儲存即可，不用重新部署。</p>\n            <div style=\"display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px\">\n              <select id=\"ws-provider\" class=\"form-input\" style=\"flex:1;min-width:160px\">\n                <option value=\"\">自動（有 Key 的先用，Jina 優先）</option>\n                <option value=\"jina\">Jina（s.jina.ai）</option>\n                <option value=\"tavily\">Tavily</option>\n                <option value=\"off\">關閉</option>\n              </select>\n            </div>\n            <div style=\"display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px\">\n              <select id=\"ws-key-provider\" class=\"form-input\" style=\"width:120px\">\n                <option value=\"jina\">Jina Key</option>\n                <option value=\"tavily\">Tavily Key</option>\n              </select>\n              <input type=\"password\" id=\"ws-key\" class=\"form-input\" style=\"flex:1;min-width:160px\" placeholder=\"貼上新 Key（留空不變）\" autocomplete=\"off\">\n              <button type=\"button\" id=\"ws-key-clear-btn\" class=\"topbar-action-btn\">刪除此 Key</button>\n            </div>\n            <div style=\"display:flex;gap:6px;flex-wrap:wrap;align-items:center\">\n              <label class=\"settings-hint\" style=\"margin:0\">結果數 <input type=\"number\" id=\"ws-max\" class=\"form-input\" style=\"width:64px\" min=\"1\" max=\"5\"></label>\n              <label class=\"settings-hint\" style=\"margin:0\">每則字數 <input type=\"number\" id=\"ws-snippet\" class=\"form-input\" style=\"width:80px\" min=\"100\" max=\"1200\" step=\"50\"></label>\n              <label class=\"settings-hint\" style=\"margin:0\">總字數 <input type=\"number\" id=\"ws-context\" class=\"form-input\" style=\"width:84px\" min=\"300\" max=\"6000\" step=\"100\"></label>\n              <button type=\"button\" id=\"ws-save-btn\" class=\"topbar-action-btn primary\">儲存</button>\n            </div>\n            <p id=\"ws-status\" class=\"settings-hint\" style=\"min-height:18px\"></p>\n          </div>\n          <div class=\"settings-card\" id=\"web-tools-card\" style=\"margin-top:14px\">\n            <div class=\"form-label\" style=\"margin-bottom:6px\">網路搜尋工具</div>\n            <label style=\"display:flex;align-items:center;gap:6px;cursor:pointer\">\n              <input type=\"checkbox\" id=\"web-tools-toggle\"> 讓模型自行搜尋網路（web__search，免確認）\n            </label>\n            <p class=\"settings-hint\" style=\"margin:4px 0 0\">需先在上方「搜尋服務」設定 Jina 或 Tavily 的 Key。開啟後，即使輸入框的「網路搜尋」沒開，模型需要即時資訊時也能自己搜尋並附上來源。</p>\n            <p id=\"web-tools-status\" class=\"settings-hint\" style=\"min-height:18px\"></p>\n          </div>\n        </div>\n\n        <div id=\"pane-mcp\" class=\"settings-pane\">\n          <div class=\"settings-section-title\">MCP 工具</div>\n          <p class=\"settings-section-desc\">遠端 MCP 伺服器與它們提供的工具。工具的分類與優先順序在「工具規則」設定，誰能用在「Agent／角色」設定。</p>\n          <div class=\"settings-card\" id=\"mcp-card\" style=\"margin-top:14px\">\n            <div class=\"form-label\" style=\"margin-bottom:6px\">MCP 伺服器</div>\n            <p class=\"settings-hint\" style=\"margin-top:0\">連接遠端 MCP 伺服器（Streamable HTTP，需 HTTPS）。每個工具可單獨開關；是否需要你按「允許」才執行，由「Agent／角色」的權限決定（預設每次詢問）。Token 加密存在資料庫。本機（stdio）類 MCP 無法在 Netlify 上執行。</p>\n            <div id=\"mcp-list\"></div>\n            <div style=\"display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 6px\">\n              <input type=\"text\" id=\"mcp-name\" class=\"form-input\" style=\"width:140px\" placeholder=\"名稱\" autocomplete=\"off\">\n              <input type=\"url\" id=\"mcp-url\" class=\"form-input\" style=\"flex:1;min-width:200px\" placeholder=\"https://example.com/mcp\" autocomplete=\"off\">\n            </div>\n            <label style=\"display:flex;align-items:center;gap:6px;margin:4px 0 6px;cursor:pointer\">\n              <input type=\"checkbox\" id=\"mcp-auth\"> 需要認證（Authorization: Bearer Token）\n            </label>\n            <div id=\"mcp-auth-fields\" style=\"display:none;margin-bottom:6px\">\n              <input type=\"password\" id=\"mcp-token\" class=\"form-input\" style=\"width:100%\" placeholder=\"Token\" autocomplete=\"off\">\n              <details style=\"margin-top:4px\"><summary class=\"settings-hint\" style=\"cursor:pointer\">進階：伺服器要求其他標頭名稱（例如 X-API-Key）</summary>\n                <input type=\"text\" id=\"mcp-header\" class=\"form-input\" style=\"width:200px;margin-top:4px\" placeholder=\"Authorization\" autocomplete=\"off\">\n              </details>\n            </div>\n            <div style=\"display:flex;gap:6px;flex-wrap:wrap\">\n              <button type=\"button\" id=\"mcp-add-btn\" class=\"topbar-action-btn primary\">新增並連線</button>\n            </div>\n            <p id=\"mcp-status\" class=\"settings-hint\" style=\"min-height:18px\"></p>\n          </div>\n        </div>\n\n        <div id=\"pane-kb\" class=\"settings-pane\">\n          <div class=\"settings-section-title\">知識庫檢索</div>\n          <p class=\"settings-section-desc\">知識庫（文件）的檢索方式，以及模型能否自行讀寫文件。</p>\n          <div class=\"settings-card\" id=\"doc-tools-card\" style=\"margin-top:14px\">\n            <div class=\"form-label\" style=\"margin-bottom:6px\">文件工具</div>\n            <label style=\"display:flex;align-items:center;gap:6px;cursor:pointer\">\n              <input type=\"checkbox\" id=\"doc-tools-toggle\"> 讓模型使用文件工具（讀取免確認，寫入需確認）\n            </label>\n            <p class=\"settings-hint\" style=\"margin:4px 0 0\">開啟後，模型可自行列出、搜尋、讀取知識庫文件；新增或修改文件前會先顯示確認卡，你按「允許」才會儲存。</p>\n            <p id=\"doc-tools-status\" class=\"settings-hint\" style=\"min-height:18px\"></p>\n          </div>\n          <div class=\"settings-card\" id=\"embed-card\" style=\"margin-top:14px\">\n            <div class=\"form-label\" style=\"margin-bottom:6px\">語意檢索（嵌入模型）</div>\n            <p class=\"settings-hint\" style=\"margin-top:0\">選一個提供 <code>/embeddings</code> 的供應商（例如 OpenAI 的 text-embedding-3-small）。知識庫會同時用關鍵字與語意找段落。未設定時只用關鍵字檢索。</p>\n            <div style=\"display:flex;gap:6px;flex-wrap:wrap\">\n              <select id=\"embed-provider\" class=\"form-input\" style=\"flex:1;min-width:140px\"></select>\n              <input id=\"embed-model\" class=\"form-input\" style=\"flex:1;min-width:160px\" type=\"text\" list=\"embed-model-list\" placeholder=\"text-embedding-3-small\" autocomplete=\"off\"><datalist id=\"embed-model-list\"></datalist>\n            </div>\n            <div class=\"settings-actions\" style=\"display:flex;gap:6px;flex-wrap:wrap;margin-top:8px\">\n              <button type=\"button\" id=\"embed-save-btn\" class=\"topbar-action-btn primary\">儲存並測試</button>\n              <button type=\"button\" id=\"embed-run-btn\" class=\"topbar-action-btn\">補建索引</button>\n            </div>\n            <p id=\"embed-status\" class=\"settings-hint\" style=\"min-height:18px\"></p>\n          </div>\n          <div class=\"settings-card\" id=\"kw-card\" style=\"margin-top:14px\">\n            <div class=\"form-label\" style=\"margin-bottom:6px\">關鍵字檢索</div>\n            <p class=\"settings-hint\" style=\"margin-top:0\">「自動」在資料庫支援時用中文斷詞＋BM25 排序（Neon Lakebase Search），沒有結果或出錯時退回二字組比對；也可固定只用其中一種。</p>\n            <div style=\"display:flex;gap:6px;flex-wrap:wrap\">\n              <select id=\"kw-mode\" class=\"form-input\" style=\"flex:1;min-width:160px\">\n                <option value=\"auto\">自動（建議）</option>\n                <option value=\"bm25\">中文斷詞＋BM25</option>\n                <option value=\"bigram\">二字組（舊版）</option>\n              </select>\n              <button type=\"button\" id=\"kw-save-btn\" class=\"topbar-action-btn primary\">儲存</button>\n            </div>\n            <p id=\"kw-status\" class=\"settings-hint\" style=\"min-height:18px\"></p>\n          </div>\n        </div>\n\n        <div id=\"pane-tool-rules\" class=\"settings-pane\">\n          <div class=\"settings-section-title\">工具規則</div>\n          <p class=\"settings-section-desc\">決定模型何時、怎麼選擇工具。規則文字會放進系統提示；分類與優先順序會影響自動產生的規則（例如「抓網頁優先用 X」）。</p>\n          <div class=\"settings-card\">\n            <div class=\"settings-kv\"><div class=\"settings-kv-label\">使用工具</div><div class=\"settings-kv-control\"><select id=\"tp-mode\" class=\"form-input\"><option value=\"auto\">自動（模型自行判斷）</option><option value=\"needed\">需要時才用</option><option value=\"none\">禁止工具</option></select></div></div>\n            <div class=\"settings-kv\"><div class=\"settings-kv-label\">工具回合上限</div><div class=\"settings-kv-control\"><input id=\"tp-max-rounds\" class=\"form-input\" type=\"number\" min=\"1\" max=\"20\" step=\"1\"></div></div>\n            <div class=\"settings-kv\"><div class=\"settings-kv-label\">允許一次呼叫多個工具</div><div class=\"settings-kv-control\"><input id=\"tp-parallel\" type=\"checkbox\"></div></div>\n          </div>\n          <div class=\"settings-card\" style=\"margin-top:10px\">\n            <div class=\"form-label\" style=\"margin-bottom:4px\">選工具規則（注入系統提示）</div>\n            <textarea id=\"tp-rule\" class=\"form-textarea\" rows=\"5\" maxlength=\"4000\"></textarea>\n            <p class=\"settings-hint\" style=\"margin:4px 0\">與預設相同時會隨可用工具自動更新；修改後就固定使用你的文字。各 Agent 可另外覆寫。</p>\n            <button type=\"button\" id=\"tp-rule-reset\" class=\"topbar-action-btn\">還原預設</button>\n          </div>\n          <div class=\"settings-card\" style=\"margin-top:10px\">\n            <div class=\"form-label\" style=\"margin-bottom:4px\">工具分類與優先順序</div>\n            <p class=\"settings-hint\" style=\"margin:0 0 6px\">越上面越優先。分類選「自動」時依名稱與說明判斷。MCP 伺服器的分類會套用到它的所有工具（個別工具的設定優先）。</p>\n            <div id=\"tp-tools\" class=\"tp-tools\"></div>\n          </div>\n          <div class=\"settings-actions\" style=\"display:flex;gap:6px;flex-wrap:wrap;margin-top:10px\">\n            <button type=\"button\" id=\"tp-save-btn\" class=\"topbar-action-btn primary\">儲存工具規則</button>\n          </div>\n          <p id=\"tp-status\" class=\"settings-hint\" style=\"min-height:18px\"></p>\n        </div>\n\n        <div id=\"pane-plan\" class=\"settings-pane\">\n          <div class=\"settings-section-title\" data-i18n=\"tabPlan\">Plan y facturación</div>\n          <p class=\"settings-section-desc\" data-i18n=\"planDesc\">Tu plan actual. El cobro con tarjeta llegará cuando se active Stripe.</p>\n          <div class=\"form-group\">\n            <label class=\"form-label\" data-i18n=\"currentPlan\">Plan actual</label>\n            <div><span class=\"plan-badge\" id=\"plan-current-badge\">FREE</span></div>\n          </div>\n          <a class=\"topbar-action-btn\" href=\"mailto:owner@personal-ai.workers.dev?subject=Personal%20AI%20Enterprise\" style=\"text-decoration:none;width:fit-content\" data-i18n=\"planContact\">Contactar para Enterprise</a>\n        </div>\n\n        <div id=\"pane-usage\" class=\"settings-pane\">\n          <div class=\"settings-section-title\" data-i18n=\"tabUsage\">Uso</div>\n          <p class=\"settings-section-desc\" data-i18n=\"usageDesc\">Consumo diario y cuándo se reinicia el cupo.</p>\n          <div class=\"form-group\">\n            <label class=\"form-label\" data-i18n=\"usageUsed\">Tokens de hoy</label>\n            <div id=\"usage-used\" style=\"font-weight:650\">—</div>\n            <div class=\"usage-bar\"><span id=\"usage-bar-fill\"></span></div>\n          </div>\n          <div class=\"form-group\">\n            <label class=\"form-label\" data-i18n=\"usageReset\">Reinicio disponible</label>\n            <div id=\"usage-reset\">00:00 UTC</div>\n          </div>\n          <div class=\"form-group\">\n            <label class=\"form-label\" data-i18n=\"opsToday\">Actividad de hoy (servicio)</label>\n            <div class=\"ops-grid\">\n              <div class=\"ops-stat\"><b id=\"ops-chats\">—</b><span data-i18n=\"opsChats\">Chats</span></div>\n              <div class=\"ops-stat\"><b id=\"ops-images\">—</b><span data-i18n=\"opsImages\">Imágenes</span></div>\n              <div class=\"ops-stat\"><b id=\"ops-voice\">—</b><span data-i18n=\"opsVoice\">Voz</span></div>\n              <div class=\"ops-stat\"><b id=\"ops-ideas\">—</b><span data-i18n=\"opsIdeas\">Ideas</span></div>\n            </div>\n          </div>\n        </div>\n\n        <div id=\"pane-ideas\" class=\"settings-pane\">\n          <div class=\"settings-section-title\" data-i18n=\"ideas\">Qué quieres añadir</div>\n          <p class=\"settings-section-desc\" data-i18n=\"ideasDesc\">Cuéntale a Owner qué función, corrección o mejora quieres. Llega a owner@personal-ai.workers.dev y entra en el informe diario.</p>\n          <div class=\"form-group\">\n            <label class=\"form-label\" data-i18n=\"ideaCat\">Tipo</label>\n            <div class=\"choice-row\">\n              <button type=\"button\" class=\"choice-pill active\" data-idea-cat=\"feat\" data-i18n=\"ideaCatFeat\">Función</button>\n              <button type=\"button\" class=\"choice-pill\" data-idea-cat=\"fix\" data-i18n=\"ideaCatFix\">Corrección</button>\n              <button type=\"button\" class=\"choice-pill\" data-idea-cat=\"other\" data-i18n=\"ideaCatOther\">Otro</button>\n            </div>\n          </div>\n          <div class=\"form-group\">\n            <label class=\"form-label\" data-i18n=\"ideas\">Idea</label>\n            <textarea id=\"idea-text\" class=\"form-input\" rows=\"5\" data-i18n=\"ideasPh\" data-i18n-attr=\"placeholder\" placeholder=\"Quiero que la IA…\"></textarea>\n          </div>\n          <div class=\"form-group\">\n            <label class=\"form-label\" data-i18n=\"ideasEmail\">Tu email (opcional)</label>\n            <input type=\"email\" id=\"idea-email\" class=\"form-input\" autocomplete=\"email\">\n          </div>\n          <input type=\"text\" class=\"hp-field\" id=\"idea-website\" name=\"website\" tabindex=\"-1\" autocomplete=\"off\" aria-hidden=\"true\">\n          <div class=\"settings-actions\">\n            <button type=\"button\" id=\"idea-send-btn\" class=\"topbar-action-btn primary\" data-i18n=\"ideasSend\">Enviar a Owner</button>\n          </div>\n          <p class=\"settings-hint\" id=\"idea-status\"></p>\n        </div>\n\n        <div id=\"pane-skills\" class=\"settings-pane\">\n          <div class=\"settings-section-title\">技能</div>\n          <p class=\"settings-section-desc\">技能是一段固定指示，由伺服器在對話時加入。可設定每次都用、訊息含關鍵字時用，或在輸入框旁手動選用。</p>\n          <p class=\"settings-hint\" id=\"skills-offline\" style=\"display:none\">技能需要伺服器資料庫（DATABASE_URL）。</p>\n          <div id=\"skills-online\">\n            <label class=\"toggle-row\"><span>在對話中使用技能</span><input type=\"checkbox\" id=\"set-use-skills\" checked></label>\n            <div id=\"skills-list\" style=\"margin:10px 0\"></div>\n            <div class=\"settings-card\">\n              <div class=\"form-label\" id=\"skill-f-title\" style=\"margin-bottom:8px\">新增技能</div>\n              <div class=\"form-group\"><label class=\"form-label\" for=\"skill-f-name\">名稱</label><input id=\"skill-f-name\" class=\"form-input\" type=\"text\" maxlength=\"200\" placeholder=\"例：翻譯助手\"></div>\n              <div class=\"form-group\"><label class=\"form-label\" for=\"skill-f-desc\">說明（選填）</label><input id=\"skill-f-desc\" class=\"form-input\" type=\"text\" maxlength=\"2000\" placeholder=\"一句話說明用途\"></div>\n              <div class=\"form-group\"><label class=\"form-label\" for=\"skill-f-instr\">指示</label><textarea id=\"skill-f-instr\" class=\"form-textarea\" rows=\"5\" maxlength=\"50000\" placeholder=\"例：翻成英文，保留原文段落，專有名詞附原文。\"></textarea></div>\n              <div class=\"form-group\"><label class=\"form-label\" for=\"skill-f-trigger\">何時使用</label>\n                <select id=\"skill-f-trigger\" class=\"form-input\"><option value=\"manual\">手動選用</option><option value=\"keyword\">訊息含關鍵字時</option><option value=\"always\">每次對話</option></select></div>\n              <div class=\"form-group\" id=\"skill-f-keywords-row\" style=\"display:none\"><label class=\"form-label\" for=\"skill-f-keywords\">關鍵字（逗號分隔）</label><input id=\"skill-f-keywords\" class=\"form-input\" type=\"text\" placeholder=\"翻譯, translate\"></div>\n              <div style=\"display:flex;gap:6px;justify-content:flex-end\">\n                <button type=\"button\" id=\"skill-f-cancel\" class=\"topbar-action-btn\">清除</button>\n                <button type=\"button\" id=\"skill-f-save\" class=\"topbar-action-btn primary\">儲存技能</button>\n              </div>\n            </div>\n            <p class=\"settings-hint\" id=\"skills-status\" style=\"min-height:18px\"></p>\n          </div>\n        </div>\n        <div id=\"pane-memory\" class=\"settings-pane\">\n          <div class=\"settings-section-title\">記憶</div>\n          <p class=\"settings-section-desc\">記憶是關於你的事實與偏好，伺服器會挑相關的加入對話。只有你按「記住」或自己新增的內容才會保存。</p>\n          <p class=\"settings-hint\" id=\"memory-offline\" style=\"display:none\">記憶需要伺服器資料庫（DATABASE_URL）。</p>\n          <div id=\"memory-online\">\n            <label class=\"toggle-row\"><span>在對話中使用記憶</span><input type=\"checkbox\" id=\"set-use-memory\" checked></label>\n            <label class=\"toggle-row\"><span>回覆後建議可記住的事（會多呼叫一次模型）</span><input type=\"checkbox\" id=\"set-mem-suggest\" checked></label>\n            <div class=\"settings-card\" style=\"margin-top:10px\">\n              <div class=\"form-group\"><label class=\"form-label\" for=\"mem-f-content\">新增記憶</label><textarea id=\"mem-f-content\" class=\"form-textarea\" rows=\"2\" maxlength=\"4000\" placeholder=\"例：使用者偏好條列式回答\"></textarea></div>\n              <div style=\"display:flex;gap:6px;flex-wrap:wrap\">\n                <select id=\"mem-f-kind\" class=\"form-input\" style=\"flex:1;min-width:110px\"><option value=\"fact\">事實</option><option value=\"preference\">偏好</option><option value=\"instruction\">指示</option><option value=\"note\">備註</option></select>\n                <select id=\"mem-f-scope\" class=\"form-input\" style=\"flex:2;min-width:150px\"></select>\n                <button type=\"button\" id=\"mem-f-save\" class=\"topbar-action-btn primary\">記住</button>\n              </div>\n            </div>\n            <div class=\"form-label\" style=\"margin:12px 0 8px\">已保存（<span id=\"memory-count\">0</span>）</div>\n            <div id=\"memory-list\"></div>\n            <p class=\"settings-hint\" id=\"memory-status\" style=\"min-height:18px\"></p>\n          </div>\n        </div>\n        <div id=\"pane-data\" class=\"settings-pane\">\n          <div class=\"settings-section-title\" data-i18n=\"tabData\">Controles de datos</div>\n          <p class=\"settings-section-desc\" data-i18n=\"dataDesc\">Exportar, vaciar o no persistir el workspace en este navegador.</p>\n          <div class=\"settings-card\">\n            <label class=\"toggle-row\"><span data-i18n=\"sessionOnly\">No guardar chats al cerrar</span><input type=\"checkbox\" id=\"set-ephemeral\"></label>\n          </div>\n          <p class=\"settings-hint\" data-i18n=\"sessionOnlyHint\">Si está activo, el historial no se escribe en localStorage.</p>\n          <div class=\"settings-card\">\n            <div class=\"settings-actions\">\n              <button type=\"button\" id=\"btn-export-all\" class=\"topbar-action-btn\" data-i18n=\"exportAll\">Exportar chats y documentos</button>\n            </div>\n            <div class=\"settings-actions\">\n              <button type=\"button\" id=\"btn-clear-chats\" class=\"topbar-action-btn\" data-i18n=\"clearChats\">Vaciar historial de chats</button>\n            </div>\n            <div class=\"settings-actions\">\n              <button type=\"button\" id=\"btn-clear-docs\" class=\"topbar-action-btn\" data-i18n=\"empty\">Vaciar documentos</button>\n            </div>\n          </div>\n          <div class=\"settings-card\" id=\"backup-card\">\n            <div class=\"form-label\" style=\"margin-bottom:6px\">伺服器完整備份</div>\n            <p class=\"settings-hint\" style=\"margin-top:0\">包含對話、專案、知識庫、技能、記憶、設定與供應商（不含 API Key 與上傳檔案本體）。</p>\n            <div class=\"settings-actions\" style=\"display:flex;gap:6px;flex-wrap:wrap\">\n              <button type=\"button\" id=\"backup-download-btn\" class=\"topbar-action-btn\">下載備份</button>\n              <button type=\"button\" id=\"backup-restore-btn\" class=\"topbar-action-btn\">從備份還原</button>\n              <input type=\"file\" id=\"backup-restore-input\" accept=\"application/json,.json\" style=\"display:none\">\n            </div>\n            <p id=\"backup-status\" class=\"settings-hint\" style=\"min-height:18px\"></p>\n          </div>\n          <div class=\"settings-card\" id=\"keys-card\">\n            <div class=\"form-label\" style=\"margin-bottom:6px\">API Key 加密金鑰</div>\n            <p class=\"settings-hint\" style=\"margin-top:0\">輪替時把新金鑰設為 ENCRYPTION_KEY、舊的設為 ENCRYPTION_KEY_PREVIOUS，部署後在這裡重新加密。</p>\n            <div class=\"settings-actions\"><button type=\"button\" id=\"rekey-btn\" class=\"topbar-action-btn\" style=\"display:none\">重新加密</button></div>\n            <p id=\"keys-status\" class=\"settings-hint\" style=\"min-height:18px\"></p>\n          </div>\n          <div class=\"settings-card\">\n            <div class=\"settings-actions\" style=\"display:flex;gap:6px;flex-wrap:wrap\">\n              <button type=\"button\" id=\"sync-now-btn\" class=\"topbar-action-btn\">與伺服器同步</button>\n              <button type=\"button\" id=\"settings-logout-btn\" class=\"topbar-action-btn\">登出</button>\n            </div>\n            <p id=\"sync-status\" class=\"settings-hint\" style=\"min-height:18px\">尚未連線伺服器</p>\n          </div>\n        </div>\n      </div>\n    </div>\n    <div class=\"modal-footer\">\n      <span id=\"settings-status\" class=\"settings-status\"></span>\n      <button class=\"settings-foot-btn\" data-modal=\"modal-settings\" type=\"button\" data-i18n=\"cancel\">Cancelar</button>\n      <button id=\"save-settings-btn\" class=\"settings-foot-btn primary\" type=\"button\" data-i18n=\"save\">Guardar</button>\n    </div>\n  </div>\n</div>\n\n<div class=\"modal-backdrop\" id=\"modal-profile\">\n  <div class=\"modal-card\">\n    <div class=\"modal-header\"><div class=\"modal-title\">Cuenta</div><button class=\"modal-close-btn\" data-modal=\"modal-profile\" type=\"button\">✕</button></div>\n    <div class=\"modal-body\" id=\"profile-modal-body\"></div>\n  </div>\n</div>\n\n<div class=\"modal-backdrop\" id=\"modal-knowledge\">\n  <div class=\"modal-card\">\n    <div class=\"modal-header\"><div class=\"modal-title\">Nuevo documento</div><button class=\"modal-close-btn\" data-modal=\"modal-knowledge\" type=\"button\">✕</button></div>\n    <div class=\"modal-body\">\n      <div class=\"form-group\">\n        <label class=\"form-label\">Título</label>\n        <input type=\"text\" id=\"train-title\" class=\"form-input\" placeholder=\"Especificación, notas, reglas…\">\n      </div>\n      <div class=\"form-group\">\n        <label class=\"form-label\">專案（資料夾）</label>\n        <select id=\"train-project\" class=\"form-input\"><option value=\"\">未分類</option></select>\n      </div>\n      <div class=\"form-group\">\n        <label class=\"form-label\">Contenido</label>\n        <textarea id=\"train-content\" class=\"form-textarea\" placeholder=\"Pega el texto…\"></textarea>\n      </div>\n      <div style=\"display:flex;justify-content:space-between;align-items:center\">\n        <input type=\"file\" id=\"import-rag-file\" style=\"display:none\" multiple accept=\".pdf,.docx,.txt,.md,.markdown,.json,.csv,.tsv,.log,.html,.htm,.xml,.yaml,.yml,.js,.ts,.py,.css,.sql,.srt\">\n        <button type=\"button\" id=\"import-docs-btn\" class=\"topbar-action-btn\">Importar archivos</button>\n        <button id=\"save-knowledge-btn\" class=\"topbar-action-btn primary\" type=\"button\">Guardar</button>\n      </div>\n      <div>\n        <div style=\"display:flex;justify-content:space-between;margin-bottom:8px\">\n          <span class=\"form-label\">Activos (<span id=\"knowledge-count\">0</span>/20)</span>\n          <button id=\"clear-rag-btn\" type=\"button\" style=\"background:none;border:none;color:var(--red);font-size:0.72rem;cursor:pointer\">Vaciar</button>\n        </div>\n        <div id=\"knowledge-list-box\"></div>\n      </div>\n      <div id=\"server-files-wrap\" style=\"display:none\">\n        <div style=\"display:flex;justify-content:space-between;margin:12px 0 8px\">\n          <span class=\"form-label\" id=\"server-files-title\">已上傳檔案</span>\n        </div>\n        <div id=\"server-files-box\"></div>\n        <p class=\"settings-hint\" id=\"files-status\" style=\"min-height:18px\"></p>\n        <p class=\"settings-hint\">PDF、DOCX、純文字會在瀏覽器抽出文字後加入知識庫；掃描型 PDF 沒有文字層，只保存檔案。</p>\n      </div>\n    </div>\n  </div>\n</div>\n\n<div class=\"cmd-overlay\" id=\"cmd-overlay\" role=\"dialog\" aria-label=\"Paleta de comandos\">\n  <div class=\"cmd-box\">\n    <input id=\"cmd-input\" type=\"search\" autocomplete=\"off\" placeholder=\"Ir a un comando…\" data-i18n=\"palettePh\" data-i18n-attr=\"placeholder\">\n    <div id=\"cmd-list\"></div>\n  </div>\n</div>\n\n</div>";
 
 
   var currentChatId = Date.now().toString();
@@ -154,10 +154,17 @@
     String(text || '').split(/[,\n]/).forEach(function(s) { s = s.trim(); if (s && !seen[s] && s.length <= 200) { seen[s] = true; out.push(s); } });
     return out.slice(0, 200);
   }
+  // ── 供應商面板：上方列出全部供應商（卡片），點選後在下方編輯連線與管理模型 ─────────────
+  // provEditingId：'' ＝沒有打開編輯；'__new' ＝新增中；其他＝編輯中的供應商 id
+  var provEditingId = '';
+  // 模型管理器狀態：chat／embed 為已加入的模型 {model_id, display_name, enabled, caps}；available 為「抓取模型」結果
+  var MM = { pid: '', chat: [], embed: [], available: [], checked: {}, fetched: false };
+  var CAP_LABEL = { vision: '👁 視覺', tools: '🛠 工具', reasoning: '🧠 推理' };
+  var CAP_SRC = { meta: '供應商資料', heuristic: '名稱推測', probe: '已測試', manual: '手動' };
   function providerFormValues() {
     var get = function(id) { var el = document.getElementById(id); return el ? el.value.trim() : ''; };
     var clr = document.getElementById('provider-clear-key');
-    return { name: get('provider-name'), baseUrl: get('provider-base'), apiKey: get('provider-key'), model: get('provider-model'), embedModels: get('provider-embed-models'), clearKey: !!(clr && clr.checked) };
+    return { name: get('provider-name'), baseUrl: get('provider-base'), apiKey: get('provider-key'), clearKey: !!(clr && clr.checked) };
   }
   function setProviderStatus(text, bad) {
     var el = document.getElementById('provider-status');
@@ -166,53 +173,114 @@
     el.style.color = bad ? 'var(--red)' : 'var(--green)';
   }
   function editingProviderId() {
-    var sel = document.getElementById('provider-active-select');
-    return sel && sel.value !== '__new' ? sel.value : '';
+    return provEditingId && provEditingId !== '__new' ? provEditingId : '';
+  }
+  function serverProviderRaw(id) {
+    for (var i = 0; i < SERVER_PROVIDERS.length; i++) if (SERVER_PROVIDERS[i].id === id) return SERVER_PROVIDERS[i];
+    return null;
+  }
+  function providerHost(url) { try { return new URL(url).host; } catch(e) { return String(url || ''); } }
+  function renderProviderList() {
+    var box = document.getElementById('provider-list');
+    if (!box) return;
+    var list = readProviders();
+    if (!list.length) { box.innerHTML = '<p class="settings-hint" style="margin:4px 0">尚未新增任何供應商。按「＋ 新增供應商」開始。</p>'; return; }
+    var dbCount = list.filter(function(p) { return !p.readonly; }).length;
+    var dbIdx = 0;
+    box.innerHTML = list.map(function(p) {
+      var raw = serverMode() ? serverProviderRaw(p.id) : null;
+      var enabled = !raw || raw.enabled !== false;
+      var nChat = serverMode() ? ((raw && raw.models) || []).length : (p.models && p.models.length ? p.models.length : (p.model ? 1 : 0));
+      var nEmbed = serverMode() ? ((raw && raw.embed_models) || []).length : 0;
+      var key = p.readonly ? (p.hasKey ? 'Key：環境變數' : '無 Key') : serverMode() ? (p.hasKey ? 'Key ' + (p.keyHint || '已設定') : '無 Key') : (p.apiKey ? 'Key 已設定' : '無 Key');
+      var tags = (p.readonly ? '<span class="prov-tag">環境變數</span>' : '') + (serverMode() && p.id === selectedProviderId ? '<span class="prov-tag">使用中</span>' : '');
+      var actions = '';
+      if (!p.readonly && serverMode()) {
+        var i = dbIdx++;
+        actions = '<label class="settings-hint" title="停用後不會出現在模型選單" style="display:flex;align-items:center;gap:4px;margin:0"><input type="checkbox" data-prov-toggle="' + escapeHtml(p.id) + '"' + (enabled ? ' checked' : '') + '>啟用</label>' +
+          '<button type="button" class="topbar-action-btn" data-prov-move="' + escapeHtml(p.id) + '" data-dir="-1" title="往前移"' + (i === 0 ? ' disabled' : '') + '>↑</button>' +
+          '<button type="button" class="topbar-action-btn" data-prov-move="' + escapeHtml(p.id) + '" data-dir="1" title="往後移"' + (i === dbCount - 1 ? ' disabled' : '') + '>↓</button>';
+      }
+      return '<div class="prov-card' + (p.id === provEditingId ? ' active' : '') + (enabled ? '' : ' off') + '" role="listitem" data-provider-id="' + escapeHtml(p.id) + '" tabindex="0">' +
+        '<div class="prov-card-main"><div class="prov-card-name">' + escapeHtml(p.name || providerHost(p.baseUrl)) + ' ' + tags + '</div>' +
+        '<div class="prov-card-sub">' + escapeHtml(providerHost(p.baseUrl)) + '　·　' + escapeHtml(key) + '　·　' + nChat + ' 個聊天模型' + (nEmbed ? '、' + nEmbed + ' 個嵌入模型' : '') + '</div></div>' +
+        '<div class="prov-card-actions">' + actions + '</div></div>';
+    }).join('');
+  }
+  function capsOf(m) { return m && m.caps ? m.caps : { vision: false, tools: true, reasoning: true, effort: '', source: 'heuristic' }; }
+  function mmLoadFrom(p, keepAvailable) {
+    if (!keepAvailable) {
+      MM.available = []; MM.checked = {}; MM.fetched = false;
+      var av = document.getElementById('mm-available'); if (av) av.hidden = true;
+    }
+    MM.pid = p ? p.id : '';
+    if (!p) { MM.chat = []; MM.embed = []; return; }
+    if (serverMode()) {
+      var raw = serverProviderRaw(p.id) || {};
+      MM.chat = (raw.models || []).map(function(m) { return { model_id: m.model_id, display_name: m.display_name || '', enabled: m.enabled !== false, caps: m.caps || null }; });
+      MM.embed = (raw.embed_models || []).map(function(m) { return { model_id: m.model_id, display_name: m.display_name || '', enabled: m.enabled !== false }; });
+    } else {
+      var ids = p.models && p.models.length ? p.models : (p.model ? [p.model] : []);
+      MM.chat = ids.map(function(id) { return { model_id: id, display_name: '', enabled: true }; });
+      MM.embed = [];
+    }
   }
   function loadProviderForm(id) {
-    var p = id ? providerById(id) : null;
+    var p = id && id !== '__new' ? providerById(id) : null;
+    var detail = document.getElementById('provider-detail');
+    if (detail) detail.hidden = !id;
     var set = function(elId, value) { var el = document.getElementById(elId); if (el) el.value = value || ''; };
     set('provider-name', p ? p.name : '');
     set('provider-base', p ? p.baseUrl : '');
     set('provider-key', serverMode() ? '' : (p ? p.apiKey : ''));
-    set('provider-model', p ? (serverMode() ? (p.models || []).join(', ') : p.model) : '');
-    set('provider-embed-models', p && serverMode() ? (p.embedModels || []).join(', ') : '');
     var ro = !!(p && p.readonly);
-    ['provider-name', 'provider-base', 'provider-key', 'provider-model', 'provider-embed-models'].forEach(function(elId) {
-      var el = document.getElementById(elId); if (el) el.readOnly = ro;
-    });
-    ['provider-save-btn', 'provider-delete-btn'].forEach(function(elId) { var el = document.getElementById(elId); if (el) el.disabled = ro; });
+    ['provider-name', 'provider-base', 'provider-key'].forEach(function(elId) { var el = document.getElementById(elId); if (el) el.readOnly = ro; });
+    ['provider-save-btn', 'provider-delete-btn', 'mm-manual-add', 'mm-manual-id', 'mm-add-selected', 'mm-add-selected-embed'].forEach(function(elId) { var el = document.getElementById(elId); if (el) el.disabled = ro; });
+    var del = document.getElementById('provider-delete-btn'); if (del) del.hidden = !p;
+    ['provider-up-btn', 'provider-down-btn'].forEach(function(elId) { var el = document.getElementById(elId); if (el) el.hidden = !p || ro || !serverMode(); });
     var note = document.getElementById('provider-env-note');
-    if (note) { note.style.display = ro ? '' : 'none'; note.textContent = ro ? (p.note || '由環境變數管理') + '：要修改請到部署平台的 PROVIDER_N_* 環境變數，Key 不會傳到瀏覽器。' : ''; }
+    if (note) { note.style.display = ro ? '' : 'none'; note.textContent = ro ? (p.note || '由環境變數管理') + '：要修改連線或模型清單請到部署平台的 PROVIDER_N_* 環境變數，Key 不會傳到瀏覽器；模型能力（👁／🛠／🧠）仍可在下方調整。' : ''; }
     var keyEl = document.getElementById('provider-key');
     if (keyEl) keyEl.placeholder = ro ? (p.hasKey ? '由環境變數提供' : '未設定 Key') : serverMode() && p ? (p.hasKey ? ('已加密保存（' + p.keyHint + '），留空表示不變') : '未設定 Key（可留空）') : 'sk-…（自建模型可留空）';
     var clr = document.getElementById('provider-clear-key');
     if (clr) { clr.checked = false; clr.disabled = ro || !(serverMode() && p && p.hasKey); }
-    setProviderStatus(ro ? ('由環境變數管理：' + (p.name || p.baseUrl)) : p ? ('編輯中：' + (p.name || p.baseUrl)) : '新增供應商', false);
+    var title = document.getElementById('provider-detail-title');
+    if (title) title.textContent = p ? (p.name || p.baseUrl) : '新增供應商';
+    var embedOpt = document.querySelector('#mm-manual-kind option[value="embed"]'); if (embedOpt) embedOpt.disabled = !serverMode();
+    mmLoadFrom(p);
+    renderModelManager();
+    setProviderStatus(ro ? ('由環境變數管理：' + (p.name || p.baseUrl)) : p ? ('編輯中：' + (p.name || p.baseUrl)) : (id ? '新增供應商：填好連線資料、加入模型後按「儲存」' : ''), false);
     var errEl = document.getElementById('provider-env-errors');
     if (errEl) {
       errEl.style.display = ENV_PROVIDER_ERRORS.length ? '' : 'none';
       errEl.textContent = ENV_PROVIDER_ERRORS.length ? '環境變數供應商設定有誤（已略過）：' + ENV_PROVIDER_ERRORS.map(function(e) { return e.error; }).join('；') : '';
     }
   }
+  function openProvider(id) {
+    provEditingId = id || '';
+    renderProviderList();
+    loadProviderForm(provEditingId);
+    var d = document.getElementById('provider-detail');
+    if (d && provEditingId && d.scrollIntoView) { try { d.scrollIntoView({ block: 'nearest' }); } catch(e) {} }
+  }
+  // 舊名稱保留：其他程式（loadServerProviders 等）在資料更新後呼叫
   function refreshProviderSelect() {
-    var sel = document.getElementById('provider-active-select');
-    if (!sel) return;
     var list = readProviders();
-    var keep = sel.value;
-    var active = serverMode() ? selectedProviderId : (localStorage.getItem(PROVIDER_ACTIVE_KEY) || (list[0] && list[0].id) || '');
-    sel.innerHTML = list.map(function(p) {
-      return '<option value="' + escapeHtml(p.id) + '">' + escapeHtml(p.name || p.baseUrl) + (p.readonly ? '（環境變數）' : '') + '</option>';
-    }).join('') + '<option value="__new">＋ 新增供應商</option>';
-    var want = list.some(function(p) { return p.id === keep; }) ? keep : active;
-    sel.value = list.some(function(p) { return p.id === want; }) ? want : (list[0] ? list[0].id : '__new');
-    loadProviderForm(sel.value === '__new' ? '' : sel.value);
+    if (provEditingId && provEditingId !== '__new' && !list.some(function(p) { return p.id === provEditingId; })) provEditingId = '';
+    renderProviderList();
+    var id = editingProviderId();
+    if (id && MM.pid === id) {
+      // 同一個供應商的資料更新（例如加入模型、改能力）：只更新模型清單，保留表單輸入與抓取結果
+      mmLoadFrom(providerById(id), true);
+      renderModelManager();
+      return;
+    }
+    loadProviderForm(provEditingId);
   }
   // 供應商排序：只調整資料庫中的供應商（環境變數供應商唯讀），把 sort_order 依新順序重寫
-  async function moveProvider(delta) {
-    var sel = document.getElementById('provider-active-select');
-    var id = sel ? sel.value : '';
-    if (!serverMode() || !id || id === '__new') return;
+  async function moveProvider(delta, pid) {
+    var id = pid || editingProviderId();
+    if (!serverMode() || !id) return;
     var db = SERVER_PROVIDERS.filter(function(p) { return !p.readonly && p.source !== 'env'; });
     var i = -1;
     for (var k = 0; k < db.length; k++) if (db[k].id === id) i = k;
@@ -225,25 +293,250 @@
         if (db[n].sort_order !== n) await storeFetch('PATCH', '/api/providers/' + encodeURIComponent(db[n].id), { sort_order: n });
       }
       await loadServerProviders();
-      if (sel) { sel.value = id; loadProviderForm(id); }
       setProviderStatus('已調整順序', false);
     } catch (e) { setProviderStatus(e.message || '排序失敗', true); }
   }
+  async function toggleProviderEnabled(id, on) {
+    try {
+      await storeFetch('PATCH', '/api/providers/' + encodeURIComponent(id), { enabled: !!on });
+      await loadServerProviders();
+      setProviderStatus(on ? '已啟用' : '已停用（不會出現在模型選單）', false);
+    } catch(e) { setProviderStatus(e.message || '儲存失敗', true); renderProviderList(); }
+  }
+  function mmModelsBody() {
+    var pack = function(list) { return list.map(function(m) { return { model_id: m.model_id, display_name: m.display_name || null, enabled: m.enabled !== false }; }); };
+    return { models: pack(MM.chat), embed_models: pack(MM.embed) };
+  }
+  // 已存在的資料庫供應商：模型變更立即寫回；新增中：等按「儲存」一起送出
+  async function mmPersist(msg) {
+    renderModelManager();
+    var id = editingProviderId();
+    var p = id ? providerById(id) : null;
+    if (!p || p.readonly) { if (!p) setProviderStatus('記得按「儲存」建立供應商。', false); return; }
+    if (!serverMode()) {
+      var list = readProviders();
+      for (var i = 0; i < list.length; i++) if (list[i].id === id) { list[i].models = MM.chat.map(function(m) { return m.model_id; }); list[i].model = list[i].models[0] || ''; ensureModel(list[i].model); }
+      writeProviders(list);
+      renderProviderList();
+      setProviderStatus(msg || '已更新模型清單', false);
+      return;
+    }
+    try {
+      await storeFetch('PUT', '/api/providers/' + encodeURIComponent(id) + '/models', mmModelsBody());
+      await loadServerProviders();
+      setProviderStatus(msg || '已更新模型清單', false);
+    } catch(e) { setProviderStatus(e.message || '儲存模型失敗', true); }
+  }
+  function capBadges(m, kindChat, editable) {
+    if (!kindChat || !serverMode()) return '';
+    var c = capsOf(m);
+    return ['vision', 'tools', 'reasoning'].map(function(k) {
+      var on = k === 'vision' ? !!c.vision : c[k] !== false;
+      return '<button type="button" class="cap-badge' + (on ? ' on' : '') + (editable ? '' : ' static') + '"' + (editable ? ' data-cap="' + k + '" data-model-id="' + escapeHtml(m.model_id) + '"' : ' tabindex="-1"') + ' title="' + (on ? '支援' : '不支援') + '（' + (CAP_SRC[c.source] || c.source || '') + '）' + (editable ? '，點一下切換' : '') + '">' + CAP_LABEL[k] + (on ? '' : ' ✕') + '</button>';
+    }).join('');
+  }
+  function renderModelManager() {
+    var box = document.getElementById('mm-added');
+    if (!box) return;
+    var id = editingProviderId();
+    var p = id ? providerById(id) : null;
+    var ro = !!(p && p.readonly);
+    var canCaps = serverMode() && !!p; // 能力存在伺服器：新增中的供應商先儲存才能調整
+    var cnt = document.getElementById('mm-count');
+    if (cnt) cnt.textContent = '（聊天 ' + MM.chat.length + (serverMode() ? '、嵌入 ' + MM.embed.length : '') + '）';
+    var rows = [];
+    MM.chat.forEach(function(m) { rows.push(mmAddedRow(m, 'chat', ro, canCaps)); });
+    MM.embed.forEach(function(m) { rows.push(mmAddedRow(m, 'embed', ro, canCaps)); });
+    box.innerHTML = rows.length ? rows.join('') : '<p class="settings-hint" style="margin:2px 0">還沒有模型：按「抓取模型」從供應商取得清單，或在下方手動輸入模型 ID。</p>';
+    renderAvailableModels();
+  }
+  function mmAddedRow(m, kind, ro, canCaps) {
+    var c = capsOf(m);
+    var mid = escapeHtml(m.model_id);
+    var tools = '';
+    if (kind === 'chat' && serverMode()) {
+      tools += capBadges(m, true, canCaps);
+      if (canCaps) {
+        tools += '<select class="form-input" data-mm-effort="' + mid + '" title="推理強度（只在模型支援推理時送出）">' +
+          [['', '推理：預設'], ['off', '推理：關'], ['low', '推理：低'], ['medium', '推理：中'], ['high', '推理：高']].map(function(o) { return '<option value="' + o[0] + '"' + ((c.effort || '') === o[0] ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select>' +
+          '<button type="button" class="topbar-action-btn" data-mm-probe="vision" data-model-id="' + mid + '" title="送一張紅色小圖給模型，看它能否認出顏色">測試視覺</button>' +
+          '<button type="button" class="topbar-action-btn" data-mm-probe="tools" data-model-id="' + mid + '" title="送一個測試工具，看模型是否回傳工具呼叫">測試工具</button>';
+        tools += '<span class="cap-src">' + escapeHtml(CAP_SRC[c.source] || '') + '</span>';
+      }
+    }
+    if (!ro) {
+      tools += '<label class="settings-hint" style="display:flex;align-items:center;gap:3px;margin:0"><input type="checkbox" data-mm-enable="' + mid + '" data-kind="' + kind + '"' + (m.enabled !== false ? ' checked' : '') + '>啟用</label>' +
+        '<button type="button" class="topbar-action-btn" data-mm-remove="' + mid + '" data-kind="' + kind + '" title="移除這個模型">移除</button>';
+    }
+    return '<div class="mm-row' + (m.enabled === false ? ' off' : '') + '" data-mm-row="' + mid + '">' +
+      '<div class="mm-row-main">' + (ro ? '<div class="mm-row-name">' + escapeHtml(m.display_name || m.model_id) + '</div>'
+        : '<input class="mm-row-name" data-mm-name="' + mid + '" data-kind="' + kind + '" value="' + escapeHtml(m.display_name || '') + '" placeholder="' + mid + '" title="顯示名稱（留空＝用模型 ID）" maxlength="200">') +
+      '<div class="mm-row-id">' + mid + '　<span class="prov-tag">' + (kind === 'embed' ? '嵌入' : '聊天') + '</span></div></div>' +
+      '<div class="mm-row-tools">' + tools + '</div></div>';
+  }
+  function mmHas(id, kind) {
+    var list = kind === 'embed' ? MM.embed : MM.chat;
+    for (var i = 0; i < list.length; i++) if (list[i].model_id === id) return true;
+    return false;
+  }
+  function availableFiltered() {
+    var q = ((document.getElementById('mm-filter') || {}).value || '').trim().toLowerCase();
+    var cap = (document.getElementById('mm-cap-filter') || {}).value || '';
+    var st = (document.getElementById('mm-state-filter') || {}).value || '';
+    return MM.available.filter(function(it) {
+      if (q && (it.id + ' ' + (it.name || '')).toLowerCase().indexOf(q) < 0) return false;
+      var c = it.caps || {};
+      if (cap === 'vision' && !c.vision) return false;
+      if (cap === 'tools' && c.tools === false) return false;
+      if (cap === 'reasoning' && c.reasoning === false) return false;
+      if (cap === 'embed' && !it.embed) return false;
+      var added = mmHas(it.id, 'chat') || mmHas(it.id, 'embed');
+      if (st === 'new' && added) return false;
+      if (st === 'added' && !added) return false;
+      return true;
+    });
+  }
+  function renderAvailableModels() {
+    var wrap = document.getElementById('mm-available');
+    var box = document.getElementById('mm-avail-list');
+    if (!wrap || !box) return;
+    wrap.hidden = !MM.fetched;
+    if (!MM.fetched) return;
+    var id = editingProviderId();
+    var p = id ? providerById(id) : null;
+    var ro = !!(p && p.readonly);
+    var list = availableFiltered();
+    var cnt = document.getElementById('mm-avail-count');
+    if (cnt) cnt.textContent = '供應商共 ' + MM.available.length + ' 個模型，顯示 ' + Math.min(list.length, 300) + ' 個';
+    box.innerHTML = list.length ? list.slice(0, 300).map(function(it) {
+      var mid = escapeHtml(it.id);
+      var inChat = mmHas(it.id, 'chat'), inEmbed = mmHas(it.id, 'embed');
+      var c = it.caps || {};
+      var badges = it.embed ? '<span class="cap-badge static on">嵌入</span>' : ['vision', 'tools', 'reasoning'].map(function(k) {
+        var on = k === 'vision' ? !!c.vision : c[k] !== false;
+        return on ? '<span class="cap-badge static on" title="' + escapeHtml(CAP_SRC[c.source] || '') + '">' + CAP_LABEL[k] + '</span>' : '';
+      }).join('');
+      var btns = ro ? '' : (inChat ? '<span class="prov-tag">已加入聊天</span>' : '<button type="button" class="topbar-action-btn" data-mm-add="chat" data-model-id="' + mid + '">加入聊天</button>') +
+        (serverMode() ? (inEmbed ? '<span class="prov-tag">已加入嵌入</span>' : '<button type="button" class="topbar-action-btn" data-mm-add="embed" data-model-id="' + mid + '">加入嵌入</button>') : '');
+      return '<div class="mm-row">' + (ro ? '' : '<input type="checkbox" data-mm-check="' + mid + '"' + (MM.checked[it.id] ? ' checked' : '') + ' aria-label="勾選 ' + mid + '">') +
+        '<div class="mm-row-main"><div class="mm-row-name">' + escapeHtml(it.name || it.id) + '</div>' + (it.name ? '<div class="mm-row-id">' + mid + '</div>' : '') + '</div>' +
+        '<div class="mm-row-tools">' + badges + btns + '</div></div>';
+    }).join('') : '<p class="settings-hint">沒有符合條件的模型。</p>';
+  }
+  function mmAdd(ids, kind) {
+    var added = 0;
+    ids.forEach(function(id) {
+      id = String(id || '').trim();
+      if (!id || id.length > 200 || mmHas(id, kind)) return;
+      var it = null;
+      for (var i = 0; i < MM.available.length; i++) if (MM.available[i].id === id) it = MM.available[i];
+      var row = { model_id: id, display_name: it && it.name ? it.name : '', enabled: true };
+      if (kind === 'chat') { row.caps = it && it.caps ? { vision: !!it.caps.vision, tools: it.caps.tools !== false, reasoning: it.caps.reasoning !== false, effort: '', source: it.caps.source } : null; MM.chat.push(row); }
+      else MM.embed.push(row);
+      added++;
+    });
+    return added;
+  }
+  async function mmProbe(btn, modelId, kind) {
+    var id = editingProviderId();
+    if (!id || !serverMode()) return;
+    btn.disabled = true;
+    var orig = btn.textContent;
+    btn.textContent = '測試中…';
+    try {
+      var r = await storeFetch('POST', '/api/providers/' + encodeURIComponent(id) + '/models/probe', { model_id: modelId, kind: kind });
+      var label = kind === 'vision' ? '視覺' : '工具呼叫';
+      if (r.supported === true) setProviderStatus(modelId + '：支援' + label + '。' + (r.detail ? '（' + r.detail + '）' : ''), false);
+      else if (r.supported === false) setProviderStatus(modelId + '：不支援' + label + '。' + (r.detail ? '（' + r.detail + '）' : ''), true);
+      else setProviderStatus(modelId + '：無法判斷' + label + '支援（' + (r.detail || '') + '），可手動切換徽章。', true);
+      await loadServerProviders();
+    } catch(e) { setProviderStatus('測試失敗：' + (e.message || ''), true); }
+    finally { btn.disabled = false; btn.textContent = orig; }
+  }
+  async function mmSetCaps(modelId, patch, msg) {
+    var id = editingProviderId();
+    if (!id || !serverMode()) return;
+    try {
+      await storeFetch('PUT', '/api/providers/' + encodeURIComponent(id) + '/models/caps', Object.assign({ model_id: modelId }, patch));
+      await loadServerProviders();
+      setProviderStatus(msg || '已更新模型能力', false);
+    } catch(e) { setProviderStatus(e.message || '儲存失敗', true); }
+  }
+  async function modelManagerClick(ev) {
+    var t = ev.target.closest ? ev.target.closest('button,input') : ev.target;
+    if (!t) return;
+    var mid = t.getAttribute('data-model-id');
+    if (t.hasAttribute('data-cap') && mid) {
+      var k = t.getAttribute('data-cap');
+      var m = null;
+      for (var i = 0; i < MM.chat.length; i++) if (MM.chat[i].model_id === mid) m = MM.chat[i];
+      var c = capsOf(m);
+      var on = k === 'vision' ? !!c.vision : c[k] !== false;
+      var patch = {}; patch[k] = !on;
+      await mmSetCaps(mid, patch, mid + '：' + CAP_LABEL[k] + (on ? ' 已設為不支援' : ' 已設為支援'));
+    } else if (t.hasAttribute('data-mm-probe') && mid) {
+      await mmProbe(t, mid, t.getAttribute('data-mm-probe'));
+    } else if (t.hasAttribute('data-mm-remove')) {
+      var rid = t.getAttribute('data-mm-remove'), kind = t.getAttribute('data-kind');
+      if (kind === 'embed') MM.embed = MM.embed.filter(function(x) { return x.model_id !== rid; });
+      else MM.chat = MM.chat.filter(function(x) { return x.model_id !== rid; });
+      await mmPersist('已移除：' + rid);
+    } else if (t.hasAttribute('data-mm-add') && mid) {
+      if (mmAdd([mid], t.getAttribute('data-mm-add'))) await mmPersist('已加入：' + mid);
+    }
+  }
+  async function modelManagerChange(ev) {
+    var t = ev.target;
+    var id;
+    if ((id = t.getAttribute('data-mm-enable'))) {
+      var list = t.getAttribute('data-kind') === 'embed' ? MM.embed : MM.chat;
+      list.forEach(function(m) { if (m.model_id === id) m.enabled = !!t.checked; });
+      await mmPersist(t.checked ? '已啟用：' + id : '已停用：' + id);
+    } else if ((id = t.getAttribute('data-mm-name'))) {
+      var l2 = t.getAttribute('data-kind') === 'embed' ? MM.embed : MM.chat;
+      l2.forEach(function(m) { if (m.model_id === id) m.display_name = t.value.trim().slice(0, 200); });
+      await mmPersist('已更新顯示名稱');
+    } else if ((id = t.getAttribute('data-mm-effort'))) {
+      await mmSetCaps(id, { effort: t.value }, '已設定推理強度');
+    } else if ((id = t.getAttribute('data-mm-check'))) {
+      if (t.checked) MM.checked[id] = true; else delete MM.checked[id];
+    }
+  }
+  async function addCheckedModels(kind) {
+    var ids = Object.keys(MM.checked);
+    if (!ids.length) { setProviderStatus('請先勾選要加入的模型', true); return; }
+    var n = mmAdd(ids, kind);
+    MM.checked = {};
+    if (n) await mmPersist('已加入 ' + n + ' 個' + (kind === 'embed' ? '嵌入' : '聊天') + '模型');
+    else { renderModelManager(); setProviderStatus('勾選的模型都已加入', false); }
+  }
+  async function addManualModel() {
+    var el = document.getElementById('mm-manual-id');
+    var kindEl = document.getElementById('mm-manual-kind');
+    var ids = parseModelList(el ? el.value : '');
+    if (!ids.length) { setProviderStatus('請輸入模型 ID', true); return; }
+    var kind = kindEl && kindEl.value === 'embed' && serverMode() ? 'embed' : 'chat';
+    var n = mmAdd(ids, kind);
+    if (el) el.value = '';
+    if (n) await mmPersist('已加入：' + ids.join('、'));
+    else setProviderStatus('這些模型已在清單中', false);
+  }
   async function saveProvider() {
     var v = providerFormValues();
-    var editing = editingProviderId() ? providerById(editingProviderId()) : null;
+    var currentId = editingProviderId();
+    var editing = currentId ? providerById(currentId) : null;
     if (editing && editing.readonly) { setProviderStatus('此供應商由環境變數管理，無法在這裡修改', true); return; }
     if (!v.name) v.name = '供應商';
     if (!/^https:\/\//i.test(v.baseUrl)) { setProviderStatus('Base URL 必須是 HTTPS', true); return; }
     try { new URL(v.baseUrl); } catch(e) { setProviderStatus('Base URL 格式不正確', true); return; }
-    var models = parseModelList(v.model);
-    var embedModels = serverMode() ? parseModelList(v.embedModels) : [];
-    if (!models.length && !embedModels.length) { setProviderStatus('請填寫至少一個聊天模型或嵌入模型 ID（多個以逗號分隔）', true); return; }
-    if (!serverMode() && !models.length) { setProviderStatus('請填寫至少一個模型 ID（多個以逗號分隔）', true); return; }
+    // 輸入框還有沒按「加入」的模型 ID：一起加入
+    var pendingEl = document.getElementById('mm-manual-id');
+    if (pendingEl && pendingEl.value.trim()) { mmAdd(parseModelList(pendingEl.value), (document.getElementById('mm-manual-kind') || {}).value === 'embed' && serverMode() ? 'embed' : 'chat'); pendingEl.value = ''; renderModelManager(); }
+    if (!serverMode() && !MM.chat.length) { setProviderStatus('請加入至少一個模型（按「抓取模型」或手動輸入）', true); return; }
     // API Key 可以留空：自建模型或不需驗證的相容閘道。
     if (serverMode()) {
-      var currentId = editingProviderId();
-      var body = { name: v.name, base_url: v.baseUrl.replace(/\/+$/, ''), models: models, embed_models: embedModels };
+      var body = { name: v.name, base_url: v.baseUrl.replace(/\/+$/, '') };
+      if (!currentId) Object.assign(body, mmModelsBody());
       if (v.apiKey) body.api_key = v.apiKey;
       else if (currentId && v.clearKey) { body.api_key = ''; body.clear_key = true; }
       setProviderStatus('儲存中…', false);
@@ -251,28 +544,27 @@
         var r = currentId ? await storeFetch('PATCH', '/api/providers/' + encodeURIComponent(currentId), body)
                           : await storeFetch('POST', '/api/providers', body);
         var saved = r.provider;
-        var sel = document.getElementById('provider-active-select');
-        if (sel && saved) { sel.innerHTML += '<option value="' + escapeHtml(saved.id) + '"></option>'; sel.value = saved.id; }
+        if (saved) provEditingId = saved.id;
         await loadServerProviders();
-        if (saved && models.length) setModel(saved.id + '|' + models[0]);
+        if (saved && !currentId && saved.models && saved.models.length && !selectedModel) setModel(saved.id + '|' + saved.models[0].model_id);
         var keyEl = document.getElementById('provider-key'); if (keyEl) keyEl.value = '';
-        setProviderStatus('已儲存：' + v.name + (saved && saved.has_key ? '（Key 已加密）' : '（無 Key）'), false);
+        setProviderStatus('已儲存：' + v.name + (saved && saved.has_key ? '（Key 已加密）' : '（無 Key）') + (saved && !saved.models.length && !saved.embed_models.length ? '。接著按「抓取模型」加入模型。' : ''), false);
       } catch(e) { setProviderStatus(e && e.message ? e.message : '儲存失敗', true); }
       return;
     }
     var list = readProviders();
-    var lid = editingProviderId();
-    var existing = lid ? providerById(lid) : null;
-    var item = { id: existing ? existing.id : ('p' + Date.now()), name: v.name, baseUrl: v.baseUrl.replace(/\/+$/, ''), apiKey: v.apiKey, model: models[0] };
+    var existing = currentId ? providerById(currentId) : null;
+    var ids = MM.chat.map(function(m) { return m.model_id; });
+    var item = { id: existing ? existing.id : ('p' + Date.now()), name: v.name, baseUrl: v.baseUrl.replace(/\/+$/, ''), apiKey: v.apiKey, model: ids[0], models: ids };
     if (existing) {
       for (var i = 0; i < list.length; i++) if (list[i].id === existing.id) list[i] = item;
     } else list.push(item);
     writeProviders(list);
     localStorage.setItem(PROVIDER_ACTIVE_KEY, item.id);
-    ensureModel(item.model);
-    var lsel = document.getElementById('provider-active-select');
-    if (lsel) lsel.value = item.id;
+    ids.forEach(ensureModel);
+    provEditingId = item.id;
     setModel(item.model);
+    renderProviderList();
     setProviderStatus('已儲存：' + item.name, false);
   }
   async function deleteProvider() {
@@ -283,6 +575,7 @@
     if (!confirm('刪除這個供應商設定？')) return;
     if (serverMode()) {
       try { await storeFetch('DELETE', '/api/providers/' + encodeURIComponent(id)); } catch(e) { setProviderStatus(e.message || '刪除失敗', true); return; }
+      provEditingId = '';
       await loadServerProviders();
       setProviderStatus('已刪除', false);
       return;
@@ -290,9 +583,11 @@
     var list = readProviders().filter(function(p) { return p.id !== id; });
     writeProviders(list);
     localStorage.setItem(PROVIDER_ACTIVE_KEY, list[0] ? list[0].id : '');
+    provEditingId = '';
     refreshProviderSelect();
     setProviderStatus('已刪除', false);
   }
+  // 測試連線（apply=false）或抓取模型清單（apply=true，顯示在可搜尋的清單中供勾選加入）
   async function fetchProviderModels(apply) {
     var v = providerFormValues();
     var currentId = editingProviderId();
@@ -310,32 +605,62 @@
         data = await res.json().catch(function() { return {}; });
         if (!res.ok) throw new Error(data.message || data.error || ('HTTP ' + res.status));
       }
-      var models = Array.isArray(data.models) ? data.models : [];
-      var list = document.getElementById('provider-model-list');
-      if (list) list.innerHTML = models.map(function(m) { return '<option value="' + escapeHtml(m) + '"></option>'; }).join('');
-      if (apply && models.length && !ro) {
-        var input = document.getElementById('provider-model');
-        if (input) input.value = serverMode() ? models.slice(0, 50).join(', ') : models[0];
+      var items = Array.isArray(data.items) ? data.items : (Array.isArray(data.models) ? data.models : []).map(function(id) { return { id: id, name: '', caps: null, embed: /embed/i.test(id) }; });
+      if (apply) {
+        MM.available = items; MM.checked = {}; MM.fetched = true;
+        renderModelManager();
+        // 中繼資料能力已由伺服器記下：重新整理已加入模型的徽章
+        if (serverMode() && currentId) { try { await loadServerProviders(); } catch(e) {} }
       }
-      setProviderStatus('連線成功，取得 ' + models.length + ' 個模型' + (ro ? '（環境變數供應商的模型清單請改 PROVIDER_N_MODELS / PROVIDER_N_EMBED_MODELS）' : apply && serverMode() && models.length ? '，可刪掉不需要的再儲存' : ''), false);
+      setProviderStatus('連線成功，取得 ' + items.length + ' 個模型' + (apply ? (ro ? '（環境變數供應商的模型清單請改 PROVIDER_N_MODELS / PROVIDER_N_EMBED_MODELS）' : '，在下方搜尋、篩選並勾選要加入的模型') : ''), false);
     } catch(e) {
       setProviderStatus(e && e.message ? e.message : '連線失敗', true);
     }
   }
   function initProviderUI() {
     refreshProviderSelect();
-    var sel = document.getElementById('provider-active-select');
-    if (sel) sel.addEventListener('change', function() { loadProviderForm(this.value === '__new' ? '' : this.value); });
     var bind = function(id, fn) { var el = document.getElementById(id); if (el) el.addEventListener('click', fn); };
+    var list = document.getElementById('provider-list');
+    if (list) {
+      list.addEventListener('click', function(ev) {
+        var t = ev.target;
+        var mv = t.closest && t.closest('[data-prov-move]');
+        if (mv) { ev.stopPropagation(); moveProvider(Number(mv.getAttribute('data-dir')) || 0, mv.getAttribute('data-prov-move')); return; }
+        if (t.hasAttribute && (t.hasAttribute('data-prov-toggle') || (t.closest && t.closest('label')))) return;
+        var card = t.closest && t.closest('[data-provider-id]');
+        if (card) openProvider(card.getAttribute('data-provider-id'));
+      });
+      list.addEventListener('change', function(ev) {
+        var id = ev.target.getAttribute && ev.target.getAttribute('data-prov-toggle');
+        if (id) toggleProviderEnabled(id, ev.target.checked);
+      });
+      list.addEventListener('keydown', function(ev) {
+        if (ev.key !== 'Enter' && ev.key !== ' ') return;
+        var card = ev.target.getAttribute && ev.target.getAttribute('data-provider-id');
+        if (card) { ev.preventDefault(); openProvider(card); }
+      });
+    }
     bind('provider-up-btn', function() { moveProvider(-1); });
     bind('provider-down-btn', function() { moveProvider(1); });
-    bind('provider-new-btn', function() { var sel = document.getElementById('provider-active-select'); if (sel) sel.value = '__new'; loadProviderForm(''); });
+    bind('provider-new-btn', function() { openProvider('__new'); var n = document.getElementById('provider-name'); if (n && n.focus) n.focus(); });
+    bind('provider-back-btn', function() { openProvider(''); });
     bind('provider-save-btn', saveProvider);
     bind('provider-delete-btn', deleteProvider);
     bind('provider-test-btn', function() { fetchProviderModels(false); });
     bind('provider-models-btn', function() { fetchProviderModels(true); });
+    bind('mm-manual-add', addManualModel);
+    bind('mm-add-selected', function() { addCheckedModels('chat'); });
+    bind('mm-add-selected-embed', function() { addCheckedModels('embed'); });
+    var manual = document.getElementById('mm-manual-id');
+    if (manual) manual.addEventListener('keydown', function(ev) { if (ev.key === 'Enter') { ev.preventDefault(); addManualModel(); } });
+    var mmBox = document.getElementById('model-manager');
+    if (mmBox) { mmBox.addEventListener('click', modelManagerClick); mmBox.addEventListener('change', modelManagerChange); }
+    ['mm-filter', 'mm-cap-filter', 'mm-state-filter'].forEach(function(id) {
+      var el = document.getElementById(id);
+      if (el) el.addEventListener(id === 'mm-filter' ? 'input' : 'change', renderAvailableModels);
+    });
     var active = activeProvider();
-    if (active) { ensureModel(active.model); if (active.model) setModel(active.model); }
+    if (active) { ensureModel(active.model); (active.models || []).forEach(ensureModel); if (active.model) setModel(active.model); }
   }
   // ── 伺服器儲存（Netlify + Neon）─────────────────────────────────
   // 取代舊 D1 同步：伺服器為主，localStorage 只當快取。
@@ -397,7 +722,9 @@
   function chatToServer(id, c) {
     return { id: id, title: String(c.title || '').slice(0, 300), project_id: c.projectId || null, pinned: !!c.pinned, archived: !!c.archived,
       messages: (c.messages || []).map(function(m) {
-        return { role: m.role === 'ai' ? 'assistant' : m.role, content: m.content || '', sources: m.sources || [], at: m.at, image: m.image && String(m.image).length <= 2000 ? m.image : undefined, mid: m.mid || undefined };
+        var big = m.image && String(m.image).length > 2000;
+        return { role: m.role === 'ai' ? 'assistant' : m.role, content: m.content || '', sources: m.sources || [], at: m.at, image: m.image && !big ? m.image : undefined,
+          attachments: big ? [{ type: 'image', placeholder: true, mime: 'image/jpeg' }] : undefined, mid: m.mid || undefined };
       }) };
   }
   function chatFromServer(sc) {
@@ -679,7 +1006,7 @@
       var pid = /^[A-Za-z0-9_-]{1,64}$/.test(String(p.id || '')) ? String(p.id) : undefined;
       if (pid && existing[pid]) continue;
       try {
-        await storeFetch('POST', '/api/providers', { id: pid, name: p.name || '供應商', base_url: p.baseUrl, api_key: p.apiKey || '', models: p.model ? [p.model] : [] });
+        await storeFetch('POST', '/api/providers', { id: pid, name: p.name || '供應商', base_url: p.baseUrl, api_key: p.apiKey || '', models: Array.isArray(p.models) && p.models.length ? p.models : (p.model ? [p.model] : []) });
         n++;
       } catch(e) { failed++; }
     }
@@ -698,6 +1025,7 @@
       await loadServerProviders();
       if (await importLocalProviders()) await loadServerProviders();
     } catch(e) { setProviderStatus('讀取供應商失敗：' + (e && e.message ? e.message : ''), true); }
+    await loadAgentsForComposer();
     await pushSync();
     if (serverFilesEnabled) refreshServerFiles();
     loadSkills();
@@ -706,7 +1034,7 @@
   function syncNow() {
     if (!syncMeta.enabled) { setSyncStatus('此部署未設定伺服器儲存', true); return; }
     setSyncStatus('同步中…', false);
-    pullSync().then(function() { return loadServerProviders(); }).then(function() { return pushSync(); });
+    pullSync().then(function() { return loadServerProviders(); }).then(function() { return loadAgentsForComposer(); }).then(function() { return pushSync(); });
   }
 
   // ── 檔案上傳（第三階段）──────────────────────────────────────
@@ -1355,6 +1683,328 @@
         mcpReplace(r2.server);
       }
     } catch(e) { p5Status('mcp-status', '儲存失敗：' + (e.message || ''), true); }
+  }
+  // ── Agent／角色（settings.agents、active_agent；權限由伺服器執行）──────────────────────
+  var AGENTS = [];                         // /api/agents 的合併清單（內建＋覆寫、自訂）
+  var AGENTS_SETTING = { overrides: {}, custom: [] }; // 原始設定（儲存時整份送回）
+  var AGENT_TOOLS = { tools: [], servers: [] };       // 工具與 MCP 伺服器（個別權限用）
+  var agentEditingId = '';                 // '' 未編輯；其他＝編輯中的 Agent id（新增時先建立自訂 Agent）
+  var PERM_GROUP_LABEL = { web: '網路搜尋（web__search）', fetch: '讀取網頁（fetch 類工具）', docs_read: '文件工具：讀取', docs_write: '文件工具：寫入（新增／修改／刪除／建立資料夾）', mcp: '其他 MCP 工具' };
+  var PERM_LABEL = { auto: '自動執行', ask: '每次詢問', deny: '禁止' };
+  function agentLang() { try { return (window.TA && TA.lang) ? TA.lang() : 'zh-TW'; } catch(e) { return 'zh-TW'; } }
+  function agentById(id) { for (var i = 0; i < AGENTS.length; i++) if (AGENTS[i].id === id) return AGENTS[i]; return null; }
+  // 舊版本機「自訂角色」文字：第一次載入伺服器 Agent 時轉成自訂 Agent（只做一次）
+  async function migrateLegacyCustomRole() {
+    var text = '', role = '';
+    try { role = localStorage.getItem('ta_prompt_role') || ''; text = (localStorage.getItem('ta_prompt_role_custom') || '').trim(); } catch(e) {}
+    if (!text || localStorage.getItem('ta_custom_role_migrated') === '1') return false;
+    var id = 'legacy-custom';
+    if (!AGENTS_SETTING.custom.some(function(c) { return c.id === id; })) {
+      AGENTS_SETTING.custom.push({ id: id, name: '自訂角色', icon: '✨', prompt: text.slice(0, 8000), permissions: {} });
+      try {
+        var r = await storeFetch('PUT', '/api/agents', { custom: AGENTS_SETTING.custom, lang: agentLang(), active_agent: role === 'custom' ? id : undefined });
+        try { localStorage.setItem('ta_custom_role_migrated', '1'); if (role === 'custom') localStorage.setItem('ta_prompt_role', id); } catch(e) {}
+        applyAgentsPayload(r, true);
+        return true;
+      } catch(e) { return false; }
+    }
+    return false;
+  }
+  function applyAgentsPayload(r, skipMigrate) {
+    AGENTS = Array.isArray(r.agents) ? r.agents : [];
+    AGENTS_SETTING = r.setting && typeof r.setting === 'object' ? r.setting : { overrides: {}, custom: [] };
+    if (!AGENTS_SETTING.overrides) AGENTS_SETTING.overrides = {};
+    if (!Array.isArray(AGENTS_SETTING.custom)) AGENTS_SETTING.custom = [];
+    // 輸入框角色選單與專案預設角色改用伺服器清單
+    if (window.TAP && TAP.setAgents) TAP.setAgents(AGENTS, r.active_agent);
+    else window.TA_PENDING_AGENTS = { agents: AGENTS, active: r.active_agent };
+    if (!skipMigrate) migrateLegacyCustomRole();
+  }
+  async function loadAgentsForComposer() {
+    if (!serverMode()) return;
+    try { applyAgentsPayload(await storeFetch('GET', '/api/agents?lang=' + encodeURIComponent(agentLang()))); } catch(e) {}
+  }
+  // 輸入框切換角色：記到伺服器（跨裝置），有預設模型就切換過去
+  window.TA_AGENT_CHANGED = function(id) {
+    if (!serverMode()) return;
+    storeFetch('PUT', '/api/agents', { active_agent: id }).catch(function() {});
+    var a = agentById(id);
+    if (a && a.model && findModel(a.model.provider_id, a.model.model_id)) setModel(a.model.provider_id + '|' + a.model.model_id);
+    renderAgentList();
+  };
+  window.TA_OPEN_AGENTS = function() { openSettingsModal('pane-agents'); };
+  function setAgentStatus(text, bad) { p5Status('agent-status', text, !!bad); }
+  function permSummary(a) {
+    var g = (a.permissions && a.permissions.groups) || {};
+    var deny = Object.keys(g).filter(function(k) { return g[k] === 'deny'; }).map(function(k) { return PERM_GROUP_LABEL[k].split('（')[0]; });
+    var auto = Object.keys(g).filter(function(k) { return g[k] === 'auto' && (k === 'docs_write' || k === 'mcp' || k === 'fetch'); }).map(function(k) { return PERM_GROUP_LABEL[k].split('（')[0]; });
+    var out = [];
+    if (deny.length) out.push('禁止：' + deny.join('、'));
+    if (auto.length) out.push('自動：' + auto.join('、'));
+    return out.join('　');
+  }
+  function renderAgentList() {
+    var box = document.getElementById('agent-list');
+    if (!box) return;
+    if (!serverMode()) { box.innerHTML = '<p class="settings-hint">需要伺服器儲存（DATABASE_URL）才能管理 Agent 與權限。</p>'; return; }
+    var active = window.TAP && TAP._ && TAP._.currentRoleId ? TAP._.currentRoleId() : '';
+    box.innerHTML = AGENTS.map(function(a) {
+      var tags = '<span class="prov-tag">' + (a.builtin ? '內建' : '自訂') + '</span>' + (a.builtin && a.customized ? '<span class="prov-tag">已修改</span>' : '') +
+        (a.id === active ? '<span class="prov-tag">使用中</span>' : '') + (a.hidden ? '<span class="prov-tag">已隱藏</span>' : '');
+      var sub = [String(a.prompt || '（不加系統提示）').replace(/\s+/g, ' ').slice(0, 60), permSummary(a)].filter(Boolean).join('　·　');
+      return '<div class="prov-card' + (a.id === agentEditingId ? ' active' : '') + (a.hidden ? ' off' : '') + '" role="listitem" tabindex="0" data-agent-id="' + escapeHtml(a.id) + '">' +
+        '<div style="font-size:1.2rem;width:28px;text-align:center">' + escapeHtml(a.icon || '🤖') + '</div>' +
+        '<div class="prov-card-main"><div class="prov-card-name">' + escapeHtml(a.name) + ' ' + tags + '</div><div class="prov-card-sub">' + escapeHtml(sub) + '</div></div></div>';
+    }).join('');
+  }
+  function agentModelOptions(sel, current) {
+    if (!sel) return;
+    var cur = current ? current.provider_id + '|' + current.model_id : '';
+    var html = '<option value="">不指定（沿用目前選的模型）</option>';
+    var found = !cur;
+    MODEL_GROUPS.forEach(function(g) {
+      if (!g.models.length) return;
+      html += '<optgroup label="' + escapeHtml(g.provider.name) + '">' + g.models.map(function(m) {
+        var v = g.provider.id + '|' + m.id;
+        if (v === cur) found = true;
+        return '<option value="' + escapeHtml(v) + '"' + (v === cur ? ' selected' : '') + '>' + escapeHtml(m.name) + (m.caps && m.caps.vision ? ' 👁' : '') + '</option>';
+      }).join('') + '</optgroup>';
+    });
+    if (!found) html += '<option value="' + escapeHtml(cur) + '" selected>' + escapeHtml(current.model_id) + '（已不在清單）</option>';
+    sel.innerHTML = html;
+  }
+  function permSelect(attr, key, value, allowInherit) {
+    var opts = (allowInherit ? [['', '依群組設定']] : []).concat([['auto', PERM_LABEL.auto], ['ask', PERM_LABEL.ask], ['deny', PERM_LABEL.deny]]);
+    return '<select class="form-input" ' + attr + '="' + escapeHtml(key) + '">' + opts.map(function(o) { return '<option value="' + o[0] + '"' + ((value || '') === o[0] ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select>';
+  }
+  function openAgentEditor(id) {
+    agentEditingId = id || '';
+    renderAgentList();
+    var ed = document.getElementById('agent-editor');
+    if (ed) ed.hidden = !agentEditingId;
+    var a = agentById(agentEditingId);
+    if (!a) return;
+    var set = function(elId, v) { var el = document.getElementById(elId); if (el) el.value = v == null ? '' : v; };
+    set('agent-icon', a.icon || '');
+    set('agent-name', a.name || '');
+    set('agent-prompt', a.prompt || '');
+    set('agent-temp', a.temperature == null ? '' : a.temperature);
+    set('agent-effort', a.effort || '');
+    set('agent-tool-rule', a.tool_rule || '');
+    agentModelOptions(document.getElementById('agent-model'), a.model);
+    var title = document.getElementById('agent-editor-title');
+    if (title) title.textContent = (a.builtin ? '內建角色：' : '自訂 Agent：') + a.name;
+    var reset = document.getElementById('agent-reset-btn'); if (reset) reset.hidden = !a.builtin;
+    var del = document.getElementById('agent-delete-btn'); if (del) del.hidden = !!a.builtin;
+    var perms = a.permissions || { groups: {}, mcp: {}, tools: {} };
+    var pBox = document.getElementById('agent-perms');
+    if (pBox) {
+      pBox.innerHTML = ['web', 'fetch', 'docs_read', 'docs_write', 'mcp'].map(function(g) {
+        return '<div class="agent-perm-row"><span>' + escapeHtml(PERM_GROUP_LABEL[g]) + '</span>' + permSelect('data-perm-group', g, (perms.groups || {})[g] || 'ask', false) + '</div>';
+      }).join('') + (AGENT_TOOLS.servers || []).map(function(sv) {
+        return '<div class="agent-perm-row"><span>MCP：' + escapeHtml(sv.name) + '</span>' + permSelect('data-perm-mcp', sv.id, (perms.mcp || {})[sv.id] || '', true) + '</div>';
+      }).join('');
+    }
+    var tBox = document.getElementById('agent-tool-perms');
+    if (tBox) {
+      var tools = AGENT_TOOLS.tools || [];
+      tBox.innerHTML = tools.length ? tools.map(function(t) {
+        return '<div class="agent-perm-row"><span title="' + escapeHtml(t.description || '') + '">' + escapeHtml(t.name) + '　<small class="settings-hint">' + escapeHtml(t.server_name || '') + '</small></span>' + permSelect('data-perm-tool', t.name, (perms.tools || {})[t.name] || '', true) + '</div>';
+      }).join('') : '<p class="settings-hint">目前沒有可用的工具。</p>';
+    }
+    setAgentStatus('', false);
+  }
+  function agentEditorValues() {
+    var get = function(id) { var el = document.getElementById(id); return el ? el.value : ''; };
+    var groups = {}, mcp = {}, tools = {};
+    document.querySelectorAll('#agent-perms [data-perm-group]').forEach(function(s) { groups[s.getAttribute('data-perm-group')] = s.value; });
+    document.querySelectorAll('#agent-perms [data-perm-mcp]').forEach(function(s) { if (s.value) mcp[s.getAttribute('data-perm-mcp')] = s.value; });
+    document.querySelectorAll('#agent-tool-perms [data-perm-tool]').forEach(function(s) { if (s.value) tools[s.getAttribute('data-perm-tool')] = s.value; });
+    var mv = get('agent-model');
+    var bar = mv.indexOf('|');
+    var temp = get('agent-temp').trim();
+    return {
+      name: get('agent-name').trim().slice(0, 60), icon: get('agent-icon').trim().slice(0, 8), prompt: get('agent-prompt'),
+      model: bar > 0 ? { provider_id: mv.slice(0, bar), model_id: mv.slice(bar + 1) } : null,
+      temperature: temp === '' ? null : Math.min(2, Math.max(0, Number(temp) || 0)),
+      effort: get('agent-effort'), tool_rule: get('agent-tool-rule'),
+      permissions: { groups: groups, mcp: mcp, tools: tools }
+    };
+  }
+  async function putAgents(extra, msg) {
+    try {
+      var r = await storeFetch('PUT', '/api/agents', Object.assign({ overrides: AGENTS_SETTING.overrides, custom: AGENTS_SETTING.custom, lang: agentLang() }, extra || {}));
+      applyAgentsPayload(r);
+      renderAgentList();
+      if (agentEditingId && agentById(agentEditingId)) openAgentEditor(agentEditingId); else openAgentEditor('');
+      setAgentStatus(msg || '已儲存', false);
+    } catch(e) { setAgentStatus('儲存失敗：' + (e.message || ''), true); }
+  }
+  async function saveAgent() {
+    var a = agentById(agentEditingId);
+    if (!a) return;
+    var v = agentEditorValues();
+    if (a.builtin) {
+      var o = { permissions: v.permissions, model: v.model, temperature: v.temperature, effort: v.effort, tool_rule: v.tool_rule };
+      if (v.name && v.name !== a.default_name) o.name = v.name;
+      if (v.icon) o.icon = v.icon;
+      if (v.prompt !== a.default_prompt) o.prompt = v.prompt;
+      AGENTS_SETTING.overrides[a.id] = o;
+    } else {
+      if (!v.name) { setAgentStatus('請輸入名稱', true); return; }
+      AGENTS_SETTING.custom = AGENTS_SETTING.custom.map(function(c) { return c.id === a.id ? Object.assign({ id: a.id }, v) : c; });
+    }
+    await putAgents(null, '已儲存：' + (v.name || a.name));
+  }
+  function newAgentId() { return 'a' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5); }
+  async function createAgent(from) {
+    var base = from || { name: '新 Agent', icon: '🤖', prompt: '', model: null, temperature: null, effort: '', tool_rule: '', permissions: {} };
+    var id = newAgentId();
+    AGENTS_SETTING.custom.push(Object.assign({}, base, { id: id }));
+    agentEditingId = id;
+    await putAgents(null, from ? '已複製，可以開始修改。' : '已新增 Agent，填好名稱與系統提示後按「儲存」。');
+  }
+  async function agentButtons(ev) {
+    var id = ev.target && ev.target.id;
+    var a = agentById(agentEditingId);
+    if (id === 'agent-new-btn') return createAgent(null);
+    if (id === 'agent-back-btn') return openAgentEditor('');
+    if (!a) return;
+    if (id === 'agent-save-btn') return saveAgent();
+    if (id === 'agent-dup-btn') { var v = agentEditorValues(); v.name = (v.name || a.name) + '（副本）'; return createAgent(v); }
+    if (id === 'agent-reset-btn' && a.builtin) {
+      if (!window.confirm('把「' + a.name + '」還原成預設？')) return;
+      delete AGENTS_SETTING.overrides[a.id];
+      return putAgents(null, '已還原預設');
+    }
+    if (id === 'agent-delete-btn' && !a.builtin) {
+      if (!window.confirm('刪除 Agent「' + a.name + '」？')) return;
+      AGENTS_SETTING.custom = AGENTS_SETTING.custom.filter(function(c) { return c.id !== a.id; });
+      agentEditingId = '';
+      return putAgents(null, '已刪除');
+    }
+  }
+  async function loadAgentsPane() {
+    var box = document.getElementById('agent-list');
+    if (!box) return;
+    var nb = document.getElementById('agent-new-btn'); if (nb) nb.disabled = !serverMode();
+    if (!serverMode()) { renderAgentList(); return; }
+    try {
+      var r = await storeFetch('GET', '/api/agents?lang=' + encodeURIComponent(agentLang()));
+      applyAgentsPayload(r);
+      try { var tp = await storeFetch('GET', '/api/tool-policy'); AGENT_TOOLS = { tools: tp.tools || [], servers: tp.servers || [] }; } catch(e2) {}
+      renderAgentList();
+      if (agentEditingId && agentById(agentEditingId)) openAgentEditor(agentEditingId);
+    } catch(e) { setAgentStatus('讀取失敗：' + (e.message || ''), true); }
+  }
+  function initAgentsUI() {
+    var list = document.getElementById('agent-list');
+    if (list && !list._bound) {
+      list._bound = true;
+      list.addEventListener('click', function(ev) { var c = ev.target.closest && ev.target.closest('[data-agent-id]'); if (c) openAgentEditor(c.getAttribute('data-agent-id')); });
+      list.addEventListener('keydown', function(ev) { if ((ev.key === 'Enter' || ev.key === ' ') && ev.target.getAttribute('data-agent-id')) { ev.preventDefault(); openAgentEditor(ev.target.getAttribute('data-agent-id')); } });
+    }
+    ['agent-new-btn', 'agent-back-btn', 'agent-save-btn', 'agent-dup-btn', 'agent-reset-btn', 'agent-delete-btn'].forEach(function(id) {
+      var el = document.getElementById(id); if (el) el.addEventListener('click', agentButtons);
+    });
+  }
+
+  // ── 工具規則（settings.tool_policy）─────────────────────────
+  var TP = null; // {policy, default_rule, tools, servers}
+  var TP_ORDER = [];
+  var TP_ROLE_LABEL = { '': '自動', search: '搜尋', fetch: '讀取網頁', code: '執行程式', docs: '文件', other: '其他' };
+  function tpRoleSelect(key, value, autoRole) {
+    return '<select class="form-input" data-tp-role="' + escapeHtml(key) + '" title="分類">' + ['', 'search', 'fetch', 'code', 'docs', 'other'].map(function(r) {
+      var label = r ? TP_ROLE_LABEL[r] : '自動' + (autoRole ? '（' + (TP_ROLE_LABEL[autoRole] || '其他') + '）' : '');
+      return '<option value="' + r + '"' + ((value || '') === r ? ' selected' : '') + '>' + escapeHtml(label) + '</option>';
+    }).join('') + '</select>';
+  }
+  function renderToolRules() {
+    var box = document.getElementById('tp-tools');
+    if (!box || !TP) return;
+    var ov = (TP.policy && TP.policy.role_overrides) || {};
+    var byName = {};
+    (TP.tools || []).forEach(function(t) { byName[t.name] = t; });
+    var servers = (TP.servers || []).map(function(sv) {
+      return '<div class="tp-row"><div class="tp-row-main"><b>MCP 伺服器：' + escapeHtml(sv.name) + '</b><small>套用到這個伺服器的全部工具</small></div>' + tpRoleSelect(sv.id, ov[sv.id] || '', '') + '</div>';
+    }).join('');
+    var rows = TP_ORDER.filter(function(n) { return byName[n]; }).map(function(n, i, arr) {
+      var t = byName[n];
+      return '<div class="tp-row" data-tp-row="' + escapeHtml(n) + '"><div class="tp-row-main">' + escapeHtml(n) + '<small>' + escapeHtml((t.server_name ? t.server_name + '・' : '') + (t.description || '')) + '</small></div>' +
+        tpRoleSelect(n, ov[n] || '', t.auto_role === 'other' ? '' : t.auto_role) +
+        '<button type="button" class="topbar-action-btn" data-tp-move="' + escapeHtml(n) + '" data-dir="-1" title="提高優先"' + (i === 0 ? ' disabled' : '') + '>↑</button>' +
+        '<button type="button" class="topbar-action-btn" data-tp-move="' + escapeHtml(n) + '" data-dir="1" title="降低優先"' + (i === arr.length - 1 ? ' disabled' : '') + '>↓</button></div>';
+    }).join('');
+    box.innerHTML = servers + (rows || '<p class="settings-hint">目前沒有可用的工具（文件工具、網路搜尋或 MCP 都未開啟）。</p>');
+  }
+  async function loadToolRulesPane() {
+    if (!document.getElementById('tp-tools')) return;
+    var save = document.getElementById('tp-save-btn'); if (save) save.disabled = !serverMode();
+    if (!serverMode()) { p5Status('tp-status', '需要伺服器儲存（DATABASE_URL）才能設定工具規則。', true); return; }
+    try {
+      TP = await storeFetch('GET', '/api/tool-policy');
+      var p = TP.policy || {};
+      var set = function(id, v) { var el = document.getElementById(id); if (el) el.value = v; };
+      set('tp-mode', p.mode || 'auto');
+      set('tp-max-rounds', p.max_rounds || 8);
+      var par = document.getElementById('tp-parallel'); if (par) par.checked = p.parallel !== false;
+      set('tp-rule', p.rule_text || TP.default_rule || '');
+      var ruleEl = document.getElementById('tp-rule');
+      if (ruleEl) ruleEl.placeholder = TP.default_rule ? '' : '目前的工具組合不需要額外規則；可自行輸入，例如「抓網頁優先用 X」。';
+      var pri = Array.isArray(p.priority) ? p.priority : [];
+      var names = (TP.tools || []).map(function(t) { return t.name; });
+      TP_ORDER = pri.filter(function(n) { return names.indexOf(n) >= 0; }).concat(names.filter(function(n) { return pri.indexOf(n) < 0; }));
+      renderToolRules();
+      p5Status('tp-status', '', false);
+    } catch(e) { p5Status('tp-status', '讀取失敗：' + (e.message || ''), true); }
+  }
+  async function saveToolRules() {
+    if (!TP) return;
+    var get = function(id) { var el = document.getElementById(id); return el ? el.value : ''; };
+    var ov = {};
+    document.querySelectorAll('#tp-tools [data-tp-role]').forEach(function(s) { if (s.value) ov[s.getAttribute('data-tp-role')] = s.value; });
+    var rule = get('tp-rule');
+    var body = {
+      mode: get('tp-mode') || 'auto',
+      max_rounds: Math.min(20, Math.max(1, Math.floor(Number(get('tp-max-rounds')) || 8))),
+      parallel: !!(document.getElementById('tp-parallel') || {}).checked,
+      // 與預設規則相同就存空字串：之後會隨可用工具自動更新
+      rule_text: rule.trim() === String(TP.default_rule || '').trim() ? '' : rule,
+      role_overrides: ov,
+      priority: TP_ORDER.slice(0, 100)
+    };
+    try {
+      TP = await storeFetch('PUT', '/api/tool-policy', body);
+      var set = function(id, v) { var el = document.getElementById(id); if (el) el.value = v; };
+      set('tp-rule', TP.policy.rule_text || TP.default_rule || '');
+      renderToolRules();
+      p5Status('tp-status', '已儲存工具規則。', false);
+    } catch(e) { p5Status('tp-status', '儲存失敗：' + (e.message || ''), true); }
+  }
+  function initToolRulesUI() {
+    var box = document.getElementById('tp-tools');
+    if (box && !box._bound) {
+      box._bound = true;
+      box.addEventListener('click', function(ev) {
+        var b = ev.target.closest && ev.target.closest('[data-tp-move]');
+        if (!b) return;
+        var n = b.getAttribute('data-tp-move'), d = Number(b.getAttribute('data-dir')) || 0;
+        var i = TP_ORDER.indexOf(n), j = i + d;
+        if (i < 0 || j < 0 || j >= TP_ORDER.length) return;
+        TP_ORDER[i] = TP_ORDER[j]; TP_ORDER[j] = n;
+        // 保留畫面上尚未儲存的分類選擇
+        if (TP && TP.policy) {
+          var ov = {};
+          document.querySelectorAll('#tp-tools [data-tp-role]').forEach(function(s) { if (s.value) ov[s.getAttribute('data-tp-role')] = s.value; });
+          TP.policy.role_overrides = ov;
+        }
+        renderToolRules();
+      });
+    }
+    var reset = document.getElementById('tp-rule-reset');
+    if (reset) reset.addEventListener('click', function() { var el = document.getElementById('tp-rule'); if (el && TP) el.value = TP.default_rule || ''; p5Status('tp-status', '已填入預設規則，按「儲存工具規則」生效。', false); });
+    var save = document.getElementById('tp-save-btn');
+    if (save) save.addEventListener('click', saveToolRules);
   }
   async function loadEmbeddingPane() {
     var card = document.getElementById('embed-card');
@@ -2175,6 +2825,21 @@
   var DOC_READ_TOOLS = { docs__list: 1, docs__search: 1, docs__read: 1, web__search: 1, docs__create_folder: 1 };
   var DOC_WRITE_TOOLS = { docs__save: 1, docs__edit: 1, docs__delete: 1 };
   function isAutoTool(name) { return !!DOC_READ_TOOLS[name]; }
+  // 伺服器依目前 Agent 權限回報每個工具的核准方式（X-Tool-Policies：auto＝自動執行、ask＝每次詢問；禁止的工具不會提供給模型）
+  var toolRun = { policies: null, maxRounds: 8, parallel: true };
+  function readToolHeaders(resp) {
+    if (!resp || !resp.headers) return;
+    var pol = resp.headers.get('x-tool-policies');
+    if (pol) { try { toolRun.policies = JSON.parse(decodeURIComponent(pol)) || null; } catch(e) {} }
+    var mr = Number(resp.headers.get('x-tool-max-rounds'));
+    if (mr >= 1 && mr <= 20) toolRun.maxRounds = Math.floor(mr);
+    var par = resp.headers.get('x-tool-parallel');
+    if (par === '0' || par === '1') toolRun.parallel = par === '1';
+  }
+  function toolPolicy(name) {
+    if (toolRun.policies && (toolRun.policies[name] === 'auto' || toolRun.policies[name] === 'ask')) return toolRun.policies[name];
+    return isAutoTool(name) ? 'auto' : 'ask';
+  }
   function docSaveConfirmHtml(call) {
     var a = {};
     try { a = JSON.parse(call.arguments || '{}') || {}; } catch(e) { a = {}; }
@@ -2323,6 +2988,7 @@
   function newMid() { return 'm' + Date.now().toString(36) + Math.random().toString(36).slice(2, 10); }
   // 工具回合上限：第 MAX_TOOL_ROUNDS 回合的後續請求不再送工具（tools_exhausted），強制模型根據已取得的結果回答
   var MAX_TOOL_ROUNDS = 8;
+  var MAX_TOOL_ROUNDS_CAP = 20; // 「工具規則」可調整回合上限（伺服器以 X-Tool-Max-Rounds 告知）
   var DUP_TOOL_NOTE = '（與先前相同的呼叫，結果同上，請直接使用先前結果）';
   // 參數 JSON 正規化（鍵排序、去空白）；不是 JSON 時用原字串
   function canonJson(v) {
@@ -2407,7 +3073,7 @@
   function searchStatusNote(status) {
     var st = String(status || '');
     if (!st || st === 'off' || st === 'ok' || st === 'cached' || st === 'reused') return '';
-    if (st === 'no_key') return '網路搜尋未執行：未設定搜尋 Key（設定 → 供應商 →「網頁搜尋」）';
+    if (st === 'no_key') return '網路搜尋未執行：未設定搜尋 Key（設定 →「網路搜尋」）';
     if (st === 'skipped') return '網路搜尋未執行：訊息太短或不需要搜尋';
     if (st === 'timeout') return '網路搜尋失敗：逾時';
     var m = /^search_http_(\d+)$/.exec(st);
@@ -2426,14 +3092,18 @@
     var turns = [], roundMid = '';
     var seen = {}; // 同一輪問答的工具呼叫去重：key → 先前結果
     var text = firstText, calls = firstCalls, col = contentCol, tc = textContainer, resp = null, srcs = null;
+    var agentId = basePayload.agent_id || undefined;
     for (var round = 0; calls.length; round++) {
       var results = [];
       for (var i = 0; i < calls.length; i++) {
         var c = calls[i];
         if (!c.id) c.id = 'call_' + round + '_' + i;
+        // 工具規則：不允許一次呼叫多個工具時，只執行第一個
+        if (i > 0 && !toolRun.parallel) { results.push({ id: c.id, content: '一次只能執行一個工具；請根據第一個工具的結果再決定下一步。' }); continue; }
         var key = toolCallKey(c.name, c.arguments);
-        var dedupe = isAutoTool(c.name) || !!DOC_WRITE_TOOLS[c.name];
-        if (isAutoTool(c.name)) {
+        var pol = toolPolicy(c.name);
+        var dedupe = pol === 'auto' || isAutoTool(c.name) || !!DOC_WRITE_TOOLS[c.name];
+        if (pol === 'auto') {
           // 唯讀文件工具：不顯示確認卡，只留一行小字（工具名＋重點參數）
           var label = toolCallLabel(c.name, c.arguments);
           var line = document.createElement('div');
@@ -2446,11 +3116,14 @@
             continue;
           }
           try {
-            var ra = await storeFetch('POST', '/api/tools/call', { name: c.name, arguments: c.arguments });
+            var ra = await storeFetch('POST', '/api/tools/call', { name: c.name, arguments: c.arguments, agent_id: agentId });
             results.push({ id: c.id, content: (ra.result.is_error ? '工具回報錯誤：' : '') + ra.result.content });
             line.textContent = label + ' → ' + (ra.result.summary || (ra.result.is_error ? '工具回報錯誤。' : '完成'));
             if (!ra.result.is_error) seen[key] = 1;
             if (!ra.result.is_error && ra.result.project) applyServerProject(ra.result.project);
+            // Agent 設為「自動執行」的寫入工具：同樣更新本機文件快取
+            if (!ra.result.is_error && ra.result.item) applyServerDoc(ra.result.item);
+            if (!ra.result.is_error && ra.result.deleted_id) removeLocalDoc(ra.result.deleted_id);
             // 網路搜尋結果的來源：併入回答下方的來源框（之後只顯示回答中實際引用的）
             if (!ra.result.is_error && Array.isArray(ra.result.sources)) srcs = mergeSources(srcs, ra.result.sources);
           } catch(e) {
@@ -2480,7 +3153,7 @@
           note.textContent = '執行中…';
           ans.box.appendChild(note);
           try {
-            var r = await storeFetch('POST', '/api/tools/call', { name: c.name, arguments: c.arguments });
+            var r = await storeFetch('POST', '/api/tools/call', { name: c.name, arguments: c.arguments, agent_id: agentId });
             results.push({ id: c.id, content: (r.result.is_error ? '工具回報錯誤：' : '') + r.result.content });
             note.textContent = r.result.is_error ? ('工具回報錯誤' + (r.result.content ? '：' + String(r.result.content).slice(0, 200) : '。')) : (r.result.summary || '已執行。');
             if (!r.result.is_error && r.result.item) applyServerDoc(r.result.item);
@@ -2495,7 +3168,7 @@
       }
       turns.push({ content: text || '', tool_calls: calls.map(function(c) { return { id: c.id, name: c.name, arguments: c.arguments || '{}' }; }), results: results });
       // 已用完回合：最後這次請求不送工具，伺服器把工具結果轉成文字並要求直接回答
-      var lastRound = round >= MAX_TOOL_ROUNDS - 1;
+      var lastRound = round >= Math.min(MAX_TOOL_ROUNDS_CAP, toolRun.maxRounds || MAX_TOOL_ROUNDS) - 1;
       roundMid = newMid();
       // 沿用首輪的 search_web；首輪搜尋結果（search_context）一起送回，伺服器不重新搜尋（不重複計費）
       var payload2 = Object.assign({}, basePayload, { tool_turns: turns, search_web: !!basePayload.search_web });
@@ -2508,6 +3181,7 @@
       if (tc) tc.innerHTML = '<span class="pulse-cursor"></span>';
       var out = await streamToolRound(payload2, tc);
       resp = out.resp; text = out.text; calls = out.calls;
+      readToolHeaders(resp);
       if (lastRound) {
         calls = [];
         if (!text.trim()) {
@@ -3174,9 +3848,11 @@
     var nl = String.fromCharCode(10);
     var fullPrompt = promptText;
     var pendingImage = null;
+    var pendingImageName = '';
     if (attachedFile) {
       if (attachedFile.kind === 'image') {
         pendingImage = attachedFile.dataUrl;
+        pendingImageName = attachedFile.name || '';
         fullPrompt = promptText || t('imageAttached');
       } else {
         fullPrompt = '[DOCUMENTO ADJUNTO: ' + attachedFile.name + ']:' + nl + attachedFile.content + nl + nl + (promptText || 'Analiza este documento.');
@@ -3225,6 +3901,8 @@
       var provider = activeProvider();
       var useServerProvider = serverMode() && !!selectedProviderId;
       if (serverMode() ? (!useServerProvider || !selectedModel || (MODEL_GROUPS.length && !findModel(selectedProviderId, selectedModel))) : !provider) throw new Error(NO_MODEL_MSG);
+      // 圖片只送給支援視覺（👁）的模型；伺服器也會再檢查
+      if (pendingImage && !currentModelVision()) throw new Error(NO_VISION_MSG);
       var headers = { 'Content-Type': 'application/json' };
       var snippets = [];
       if (localStorage.getItem('ta_use_docs') !== '0' && serverMode() && documents.length) {
@@ -3253,11 +3931,13 @@
           prompt: fullPrompt,
           model: resolvedModel,
           temperature: temperature,
-          custom_prompt: [projectContext(), (window.TAP ? TAP.roleContext() : ''), langInstr, toneInstr, customPrompt].filter(Boolean).join('\n'),
+          // Agent／角色：伺服器模式送 agent_id，由伺服器從設定載入系統提示與權限；本機模式沿用前端角色文字
+          custom_prompt: [projectContext(), (window.TAP && !currentAgentId() ? TAP.roleContext() : ''), langInstr, toneInstr, customPrompt].filter(Boolean).join('\n'),
           knowledge_snippets: snippets,
           search_web: isWebSearch && !pendingImage,
+          // 歷史訊息不重送圖片：伺服器會把有圖片的訊息標成「[圖片]」
           chat_history: chats[currentChatId].messages.slice(-8).map(function(m) {
-            return { role: m.role, content: m.content };
+            return m.image ? { role: m.role, content: m.content, image: true } : { role: m.role, content: m.content };
           }),
           length_mode: currentLength,
           locale: (window.TA && TA.lang) ? TA.lang() : 'es',
@@ -3268,14 +3948,17 @@
         };
       serverContextPayload(payload);
       if (useServerProvider) payload.provider_id = selectedProviderId;
+      if (currentAgentId()) payload.agent_id = currentAgentId();
       // 伺服器端保存回答：關掉或重新整理頁面，回答仍會寫進對話（以 mid 去重）
       if (serverMode() && localStorage.getItem('ta_ephemeral') !== '1' && !chats[currentChatId].ephemeral && /^[A-Za-z0-9_-]{1,100}$/.test(String(currentChatId))) {
         payload.persist = { conversation_id: String(currentChatId), title: chats[currentChatId].title || '', project_id: chats[currentChatId].projectId || null,
-          user: pendingImage ? null : { mid: userMid, content: userLabel, at: userAt }, assistant_mid: aiMid };
+          user: { mid: userMid, content: userLabel, at: userAt, attachments: pendingImage ? [{ type: 'image', name: pendingImageName || 'image.jpg', mime: 'image/jpeg' }] : undefined }, assistant_mid: aiMid };
       }
       else if (provider) payload.provider = { baseUrl: provider.baseUrl, apiKey: provider.apiKey, model: provider.model || selectedModel };
       if (window.TAP) { var tapPreset = TAP.rolePreset(); if (tapPreset) payload.role_preset = tapPreset; }
-      if (pendingImage) payload.image = { dataUrl: pendingImage };
+      // 圖片只放在本輪（OpenAI content parts，由伺服器組裝）；資料庫只存「有圖片」的標記，不存 base64
+      if (pendingImage) payload.images = [pendingImage];
+      toolRun.policies = null; toolRun.maxRounds = MAX_TOOL_ROUNDS; toolRun.parallel = true;
       var response = await fetch('/api/chat', {
         method: 'POST',
         headers: headers,
@@ -3286,6 +3969,7 @@
         var errJson = await response.json().catch(function() { return {}; });
         throw new Error(errJson.message || errJson.error || ('HTTP ' + response.status));
       }
+      readToolHeaders(response);
       var reader = response.body.getReader();
       var decoder = new TextDecoder();
       var buffer = '';
@@ -3410,6 +4094,41 @@
   function abortGeneration() {
     if (abortCtl) abortCtl.abort();
   }
+  var NO_VISION_MSG = '目前模型不支援圖片，請改選有 👁 的模型';
+  // 目前模型是否支援影像輸入（模型能力 caps.vision；本機模式交給伺服器判斷）
+  function currentModelVision() {
+    if (!serverMode() || !MODEL_GROUPS.length) return true;
+    var f = findModel(selectedProviderId, selectedModel);
+    return !!(f && f.model.caps && f.model.caps.vision);
+  }
+  // 目前 Agent（伺服器模式且角色清單來自伺服器時才送 agent_id）
+  function currentAgentId() {
+    try { return serverMode() && window.TAP && TAP.agentId ? (TAP.agentId() || '') : ''; } catch(e) { return ''; }
+  }
+  function modelCapsHtml(m) {
+    var c = m && m.caps;
+    if (!c) return '';
+    var out = '';
+    if (c.vision) out += '<span class="model-cap" title="支援圖片輸入">👁 視覺</span>';
+    if (c.tools === false) out += '<span class="model-cap" title="不支援工具呼叫">🛠✕</span>';
+    if (c.reasoning === false) out += '<span class="model-cap" title="不送推理參數">🧠✕</span>';
+    return out;
+  }
+  // 已附加圖片但換成不支援視覺的模型：提示使用者
+  function paintVisionNotice() {
+    var host = document.getElementById('attached-badge');
+    var note = document.getElementById('vision-notice');
+    var need = !!(attachedFile && attachedFile.kind === 'image' && !currentModelVision());
+    if (!need) { if (note) note.remove(); return; }
+    if (!note && host && host.parentNode) {
+      note = document.createElement('div');
+      note.id = 'vision-notice';
+      note.className = 'vision-notice';
+      note.setAttribute('role', 'alert');
+      host.parentNode.insertBefore(note, host.nextSibling);
+    }
+    if (note) note.textContent = NO_VISION_MSG;
+  }
   function currentModelMeta() {
     if (MODEL_GROUPS.length) {
       var f = findModel(selectedProviderId, selectedModel);
@@ -3434,7 +4153,7 @@
           var active = g.provider.id === selectedProviderId && m.id === selectedModel;
           var desc = m.name !== m.id ? m.id : '';
           return '<button type="button" class="model-option' + (active ? ' active' : '') + '" data-model="' + escapeHtml(g.provider.id + '|' + m.id) + '" role="option">' +
-            '<div class="model-option-name">' + escapeHtml(m.name) + '</div>' + (desc ? '<div class="model-option-desc">' + escapeHtml(desc) + '</div>' : '') + '</button>';
+            '<div class="model-option-name">' + escapeHtml(m.name) + modelCapsHtml(m) + '</div>' + (desc ? '<div class="model-option-desc">' + escapeHtml(desc) + '</div>' : '') + '</button>';
         }).join('');
       }).join('');
       return;
@@ -3458,6 +4177,7 @@
     try { localStorage.setItem('ta_model', id); } catch(e) {}
     scheduleSync();
     renderModelPicker();
+    try { paintVisionNotice(); } catch(e) {}
     var picker = document.getElementById('model-picker');
     if (picker) picker.classList.remove('open');
     var btn = document.getElementById('model-picker-btn');
@@ -4428,7 +5148,9 @@
     if (!f) return;
     if (/^image\//.test(f.type)) {
       if (f.size > 8 * 1024 * 1024) return alert(t('maxImage'));
-      compressImageFile(f, 1280, 0.72).then(function(dataUrl) {
+      // 只有支援視覺（👁）的模型能附加圖片
+      if (!currentModelVision()) { showComposerNotice(NO_VISION_MSG); return; }
+      compressImageFile(f, 1568, 0.85).then(function(dataUrl) {
         attachedFile = { name: f.name, kind: 'image', dataUrl: dataUrl, mime: 'image/jpeg' };
         paintAttachedBadge(attachedFile);
       }).catch(function() { alert(t('error')); });
@@ -4446,7 +5168,24 @@
     var f = e.target.files[0];
     attachDroppedFile(f);
   }
+  function showComposerNotice(text) {
+    var host = document.getElementById('attached-badge') || document.getElementById('prompt-input');
+    var note = document.getElementById('vision-notice');
+    if (!note && host && host.parentNode) {
+      note = document.createElement('div');
+      note.id = 'vision-notice';
+      note.className = 'vision-notice';
+      note.setAttribute('role', 'alert');
+      host.parentNode.insertBefore(note, host.nextSibling);
+    }
+    if (note) {
+      note.textContent = text;
+      clearTimeout(note._t);
+      note._t = setTimeout(function() { if (note.parentNode && !(attachedFile && attachedFile.kind === 'image' && !currentModelVision())) note.remove(); }, 6000);
+    }
+  }
   function removeAttachedFile() {
+    var vn = document.getElementById('vision-notice'); if (vn) vn.remove();
     attachedFile = null;
     var badge = document.getElementById('attached-badge');
     if (badge) badge.classList.remove('active');
@@ -4564,7 +5303,12 @@
   function showSettingsPane(id) {
     if (id === 'pane-skills') loadSkills();
     if (id === 'pane-memory') loadMemories();
-    if (id === 'pane-providers') { loadEmbeddingPane(); loadKeywordPane(); loadWebSearchPane(); loadMcpPane(); loadDocToolsSetting(); }
+    if (id === 'pane-providers') { if (serverMode()) loadServerProviders().catch(function() {}); else refreshProviderSelect(); }
+    if (id === 'pane-search') { loadWebSearchPane(); loadDocToolsSetting(); }
+    if (id === 'pane-mcp') loadMcpPane();
+    if (id === 'pane-kb') { loadEmbeddingPane(); loadKeywordPane(); loadDocToolsSetting(); }
+    if (id === 'pane-agents') loadAgentsPane();
+    if (id === 'pane-tool-rules') loadToolRulesPane();
     if (id === 'pane-data') { loadKeyStatus(); var bc = document.getElementById('backup-card'); if (bc) bc.style.display = serverMode() ? '' : 'none'; }
     document.querySelectorAll('.settings-pane').forEach(function(p) { p.classList.toggle('active', p.id === id); });
     document.querySelectorAll('.settings-nav-btn').forEach(function(b) { b.classList.toggle('active', b.getAttribute('data-pane') === id); });
@@ -4985,6 +5729,8 @@
       fillLangSelect();
       renderModelPicker();
       initProviderUI();
+      initAgentsUI();
+      initToolRulesUI();
       applyI18n();
       var syncBtn = document.getElementById('sync-now-btn');
       if (syncBtn) syncBtn.addEventListener('click', syncNow);

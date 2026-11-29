@@ -12,6 +12,10 @@ import {
   upstreamHeaders,
 } from './providers.js'
 import { tagToolDescriptions, toolChoiceRule } from './tool_roles.js'
+import { isBlockedHost } from './providers.js'
+import { capsFromName, reasoningEffort } from './model_caps.js'
+import { agentSystemPrompt, applyAgentPermissions } from './agents.js'
+import { DEFAULT_TOOL_POLICY, buildToolRule } from './tool_policy.js'
 import { formatSearchContext, limitSearchResults, searchLimits, searchWeb } from './tools/search.js'
 import { bodyErrorMessage, readJsonBody } from './body.js'
 
@@ -26,10 +30,58 @@ function cleanMessages(history) {
     .map((m) => {
       if (!m || typeof m !== 'object') return null
       const role = m.role === 'assistant' || m.role === 'ai' ? 'assistant' : m.role === 'system' ? 'system' : 'user'
-      const content = clampText(m.content, MAX_MESSAGE_CHARS).trim()
+      let content = clampText(m.content, MAX_MESSAGE_CHARS).trim()
+      // 歷史訊息不重送圖片：只留文字標記（圖片本體不進資料庫，也不重複計費）
+      if (role === 'user' && hasImageMarker(m) && !content.startsWith(IMAGE_PLACEHOLDER)) content = (IMAGE_PLACEHOLDER + ' ' + content).trim()
       return content ? { role, content } : null
     })
     .filter(Boolean)
+}
+
+export const IMAGE_PLACEHOLDER = '[圖片]'
+export const MAX_IMAGES = 4
+export const MAX_IMAGE_CHARS = 2_000_000 // data URL 長度上限（約 1.5 MB 圖片）
+export const NO_VISION_MESSAGE = '目前模型不支援圖片，請改選有 👁 的模型'
+
+function hasImageMarker(m) {
+  if (m.image) return true
+  return Array.isArray(m.attachments) && m.attachments.some((a) => a && (a.type === 'image' || /^image\//.test(String(a.mime || ''))))
+}
+
+/**
+ * 本輪的圖片附件：body.images = [dataUrl | https URL]（舊前端：body.image = {dataUrl}）。
+ * 只接受 data:image/(png|jpeg|webp|gif);base64 或公開 HTTPS 網址；超過數量或大小丟錯。
+ */
+export function cleanImages(body) {
+  const raw = Array.isArray(body && body.images) ? body.images
+    : body && body.image ? [typeof body.image === 'string' ? body.image : (body.image.dataUrl || body.image.url || '')] : []
+  if (!raw.length) return []
+  if (raw.length > MAX_IMAGES) throw new Error(`一次最多附加 ${MAX_IMAGES} 張圖片`)
+  return raw.map((v) => {
+    const url = typeof v === 'string' ? v.trim() : String((v && (v.url || v.dataUrl)) || '').trim()
+    if (url.startsWith('data:')) {
+      if (url.length > MAX_IMAGE_CHARS) throw new Error('圖片太大，請縮小後再試（上限約 1.5 MB）')
+      if (!/^data:image\/(png|jpeg|jpg|webp|gif);base64,[A-Za-z0-9+/]+=*$/.test(url)) throw new Error('圖片格式不正確（只接受 PNG、JPEG、WebP、GIF）')
+      return url
+    }
+    let u
+    try { u = new URL(url) } catch { throw new Error('圖片網址格式不正確') }
+    if (u.protocol !== 'https:' || u.username || u.password || isBlockedHost(u.hostname) || url.length > 2000) throw new Error('圖片網址必須是公開的 HTTPS 位址')
+    return u.toString()
+  })
+}
+
+/** 把圖片放進最後一則使用者訊息（OpenAI content parts）。 */
+export function attachImages(messages, images) {
+  if (!images || !images.length) return messages
+  for (let i = messages.length - 1; i >= 0; i--) {
+    const m = messages[i]
+    if (m.role !== 'user') continue
+    const text = typeof m.content === 'string' ? m.content : ''
+    messages[i] = { role: 'user', content: [{ type: 'text', text: text || '請看這張圖片。' }, ...images.map((url) => ({ type: 'image_url', image_url: { url } }))] }
+    break
+  }
+  return messages
 }
 
 function docsContext(snippets) {
@@ -102,6 +154,8 @@ function systemPrompt(body, searchResults) {
   const parts = []
   const custom = clampText(body.custom_prompt || body.system, 8000).trim()
   if (custom) parts.push(custom)
+  // Agent／角色的系統提示：只能由伺服器設定（從 settings 載入），前端送來的同名欄位會被刪除
+  if (typeof body.__agentPrompt === 'string' && body.__agentPrompt) parts.push(body.__agentPrompt)
   parts.push(
     '你是 Personal AI，一個私人工作區助理。使用繁體中文回覆，除非使用者明確要求其他語言。' +
     '回答要直接、準確；不確定時要說明。不要聲稱執行過你沒有執行的動作。',
@@ -154,7 +208,7 @@ export function normalizeRoles(messages) {
 }
 
 function messagesForProvider(body, searchResults) {
-  const base = normalizeRoles(rawMessagesForProvider(body, searchResults))
+  const base = attachImages(normalizeRoles(rawMessagesForProvider(body, searchResults)), body.__images)
   return body.__toolTurnsAsText ? base : [...base, ...toolTurnMessages(body.tool_turns)]
 }
 
@@ -192,7 +246,6 @@ function rawMessagesForProvider(body, searchResults) {
   }
   const prompt = clampText(body.prompt, MAX_PROMPT_CHARS).trim()
   if (!prompt) throw new Error('請輸入訊息')
-  if (body.image) throw new Error('這個版本尚未支援圖片附件')
   const history = cleanMessages(body.chat_history)
   return [
     { role: 'system', content: systemPrompt(body, searchResults) },
@@ -277,7 +330,11 @@ function cleanPersist(p) {
   const id = String(p.conversation_id || '')
   if (!/^[A-Za-z0-9_-]{1,100}$/.test(id)) return null
   const mid = (v) => (v != null && /^[A-Za-z0-9_.:-]{1,64}$/.test(String(v)) ? String(v) : '')
-  const user = p.user && mid(p.user.mid) ? { mid: mid(p.user.mid), role: 'user', content: clampText(p.user.content, 200000), at: Number(p.user.at) || Date.now() } : null
+  // 使用者訊息的附件只存標記（例如 {type:'image'}），圖片本體不進資料庫
+  const attachments = p.user && Array.isArray(p.user.attachments)
+    ? p.user.attachments.slice(0, MAX_IMAGES).filter((x) => x && typeof x === 'object').map((x) => ({ type: x.type === 'image' ? 'image' : 'file', name: clampText(x.name, 200), mime: clampText(x.mime, 100), placeholder: true }))
+    : []
+  const user = p.user && mid(p.user.mid) ? { mid: mid(p.user.mid), role: 'user', content: clampText(p.user.content, 200000), at: Number(p.user.at) || Date.now(), ...(attachments.length ? { attachments } : {}) } : null
   const assistantMid = mid(p.assistant_mid)
   if (!assistantMid) return null
   return { conversation_id: id, title: clampText(p.title, 300), project_id: p.project_id ? String(p.project_id).slice(0, 100) : null, user, assistant_mid: assistantMid }
@@ -370,7 +427,7 @@ function withSearchContext(stream, results, toolRound) {
   })
 }
 
-export async function handleChat(request, env, { resolveProvider, loadContext, resolveSearch, resolveTools, saveReply, waitUntil } = {}) {
+export async function handleChat(request, env, { resolveProvider, loadContext, resolveSearch, resolveTools, resolveChatConfig, saveReply, waitUntil } = {}) {
   let body
   try {
     body = await readJsonBody(request)
@@ -388,6 +445,23 @@ export async function handleChat(request, env, { resolveProvider, loadContext, r
   } catch (err) {
     return errorJson(err.message || '供應商設定不正確', 400, 'provider_config')
   }
+
+  // 伺服器端設定：Agent（權限、系統提示）、工具規則、模型能力。前端只送 agent_id，權限一律從設定載入。
+  for (const k of ['__agentPrompt', '__images', '__toolPolicies']) delete body[k]
+  let config = null
+  if (resolveChatConfig) {
+    try { config = await resolveChatConfig(body, env, provider) } catch (err) { console.error('chat config failed', err && err.message) }
+  }
+  const caps = (config && config.caps) || { ...capsFromName(provider.model), effort: '' }
+  const agent = (config && config.agent) || null
+  const toolPolicy = (config && config.toolPolicy) || DEFAULT_TOOL_POLICY
+  const roleOverrides = toolPolicy.role_overrides || {}
+
+  let images
+  try { images = cleanImages(body) } catch (err) { return errorJson(err.message || '圖片格式不正確', 400, 'invalid_image') }
+  if (images.length && caps.vision === false) return errorJson(NO_VISION_MESSAGE, 400, 'model_no_vision')
+  body.__images = images
+  if (agent) body.__agentPrompt = agentSystemPrompt(agent)
 
   let searchResults = []
   let searchStatus = ''
@@ -435,13 +509,24 @@ export async function handleChat(request, env, { resolveProvider, loadContext, r
   delete body.__toolTurnsAsText
   // tools_exhausted：前端工具回合已用完 → 這次不送工具，要求模型只根據已取得的結果回答
   if (body.tools_exhausted === true) { body.use_tools = false; body.__toolsExhausted = true }
+  // 工具回合上限（工具規則 max_rounds）：伺服器也檢查，不只靠前端
+  if (Array.isArray(body.tool_turns) && body.tool_turns.length >= (toolPolicy.max_rounds || MAX_TOOL_TURNS)) { body.use_tools = false; body.__toolsExhausted = true }
+  // 模型不支援工具、或工具規則設為「禁止工具」→ 不送 tools
+  const toolsAllowed = caps.tools !== false && toolPolicy.mode !== 'none'
   let tools = []
-  if (resolveTools && body.use_tools !== false) {
-    try { tools = (await resolveTools(env)) || [] } catch (err) { console.error('tools load failed', err && err.message) }
+  if (resolveTools && body.use_tools !== false && toolsAllowed) {
+    try { tools = (await resolveTools(env, body)) || [] } catch (err) { console.error('tools load failed', err && err.message) }
   }
-  // 工具用途標記與選工具規則：避免拿沙盒（執行程式碼）抓網頁等繞路行為（src/tool_roles.js）
-  tools = tagToolDescriptions(tools)
-  body.__toolChoice = toolChoiceRule(tools)
+  // Agent 權限：禁止的工具不交給模型；其餘回報核准方式（auto／ask）給前端
+  let toolPolicies = {}
+  if (agent) {
+    const filtered = applyAgentPermissions(tools, agent, roleOverrides)
+    tools = filtered.tools
+    toolPolicies = filtered.policies
+  }
+  // 工具用途標記與選工具規則：避免拿沙盒（執行程式碼）抓網頁等繞路行為（src/tool_roles.js、src/tool_policy.js）
+  tools = tagToolDescriptions(tools, { overrides: roleOverrides })
+  body.__toolChoice = config ? buildToolRule(tools, toolPolicy, agent) : toolChoiceRule(tools)
   body.__toolNames = tools.map((t) => t && t.function && t.function.name).filter(Boolean)
   body.__toolTurnsAsText = !tools.length && Array.isArray(body.tool_turns) && body.tool_turns.length > 0
 
@@ -456,15 +541,20 @@ export async function handleChat(request, env, { resolveProvider, loadContext, r
     model: provider.model,
     messages,
     stream: true,
-    temperature: Math.min(2, Math.max(0, Number(body.temperature ?? 0.7))),
+    temperature: Math.min(2, Math.max(0, Number((agent && agent.temperature != null ? agent.temperature : body.temperature) ?? 0.7) || 0)),
     max_tokens: chatMaxTokens(body, env),
   }
-  const effort = String((env && env.CHAT_REASONING_EFFORT) || '').trim().toLowerCase()
-  if (['low', 'medium', 'high'].includes(effort)) upstreamBody.reasoning_effort = effort
+  // 推理強度：只在模型支援推理時送；Agent 設定 > 模型設定 > CHAT_REASONING_EFFORT
+  const effort = reasoningEffort(caps, env, agent ? agent.effort : '')
+  if (effort) upstreamBody.reasoning_effort = effort
 
   const persist = saveReply ? cleanPersist(body.persist) : null
 
-  if (tools.length) { upstreamBody.tools = tools; upstreamBody.tool_choice = 'auto' }
+  if (tools.length) {
+    upstreamBody.tools = tools
+    upstreamBody.tool_choice = 'auto'
+    if (toolPolicy.parallel === false) upstreamBody.parallel_tool_calls = false
+  }
   const toolCount = tools.length
 
   const callUpstream = () => fetchWithTimeout(
@@ -519,6 +609,12 @@ export async function handleChat(request, env, { resolveProvider, loadContext, r
     'X-Skills': encodeURIComponent(JSON.stringify((injected.skills || []).map((x) => x.name))),
     'X-Memory-Count': String((injected.memories || []).length),
     'X-Tool-Count': String(toolCount),
+    'X-Tool-Max-Rounds': String(toolPolicy.max_rounds || MAX_TOOL_TURNS),
+    'X-Tool-Parallel': toolPolicy.parallel === false ? '0' : '1',
+  }
+  if (agent) {
+    headers['X-Agent'] = encodeURIComponent(agent.id)
+    headers['X-Tool-Policies'] = encodeURIComponent(JSON.stringify(toolPolicies))
   }
 
   if (type.includes('application/json')) {

@@ -251,7 +251,7 @@ export async function resolveChatProvider(db, body, env, ownerId = OWNER) {
   }
   if (!providerId || !model) throw new Error(NO_PROVIDER_MESSAGE)
   const cred = await providerCredentials(db, env, String(providerId), ownerId)
-  return { ...cred, model }
+  return { ...cred, model, providerId: String(providerId) }
 }
 
 // ── 金鑰輪替（第五階段）──────────────────────────────────────

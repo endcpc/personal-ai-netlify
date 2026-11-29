@@ -128,11 +128,19 @@ test('frontend: server-first store, provider import, grouped models, provider_id
   await waitFor(() => w.document.body.textContent.includes('請先在設定中新增供應商並選擇模型'))
   assert.equal(chatBodies.length, 0)
   // 環境變數供應商在面板唯讀顯示，Key 不會出現在瀏覽器
-  const psel = w.document.getElementById('provider-active-select')
-  assert.ok([...psel.options].some((o) => o.value === 'env-1' && /環境變數/.test(o.textContent)))
-  psel.value = 'env-1'
-  psel.dispatchEvent(new w.Event('change'))
+  // 供應商清單（卡片）：全部供應商列在最上方，環境變數供應商標示唯讀
+  const cards = [...w.document.querySelectorAll('#provider-list [data-provider-id]')]
+  assert.deepEqual(cards.map((c) => c.getAttribute('data-provider-id')).slice(0, 2), ['env-1', 'env-3'])
+  assert.ok(cards.some((c) => c.getAttribute('data-provider-id') === 'p171' && /llm\.example\.com/.test(c.textContent) && /1 個聊天模型/.test(c.textContent)))
+  assert.match(cards[0].textContent, /環境變數/)
+  assert.equal(cards[0].querySelector('[data-prov-toggle]'), null)
+  assert.ok(w.document.querySelector('#provider-list [data-prov-toggle="p171"]'))
+  assert.equal(w.document.getElementById('provider-detail').hidden, true)
+  cards[0].click()
+  assert.equal(w.document.getElementById('provider-detail').hidden, false)
   assert.equal(w.document.getElementById('provider-name').readOnly, true)
+  assert.ok(w.document.querySelector('#mm-added [data-mm-row="openai/gpt-oss-120b"]'))
+  assert.equal(w.document.querySelector('#mm-added [data-mm-remove]'), null)
   assert.equal(w.document.getElementById('provider-save-btn').disabled, true)
   assert.equal(w.document.getElementById('provider-delete-btn').disabled, true)
   assert.match(w.document.getElementById('provider-env-note').textContent, /由環境變數管理/)
@@ -156,15 +164,28 @@ test('frontend: server-first store, provider import, grouped models, provider_id
   // 回覆存檔到伺服器
   await waitFor(async () => (await db.query(`SELECT count(*)::int n FROM messages WHERE content = '回覆'`))[0].n === 1)
 
-  // 4) 新增無 Key 供應商（表單）
+  // 4) 新增無 Key 供應商（表單＋模型管理：手動加入模型 ID，儲存時一起送出）
   w.document.getElementById('provider-new-btn').click()
   w.document.getElementById('provider-name').value = 'Ollama 閘道'
   w.document.getElementById('provider-base').value = 'https://ollama.example.com/v1'
   w.document.getElementById('provider-key').value = ''
-  w.document.getElementById('provider-model').value = 'llama3, mistral'
+  w.document.getElementById('mm-manual-id').value = 'llama3, mistral'
+  w.document.getElementById('mm-manual-add').click()
+  await waitFor(() => w.document.querySelectorAll('#mm-added [data-mm-row]').length === 2)
   w.document.getElementById('provider-save-btn').click()
   await waitFor(async () => (await db.query(`SELECT count(*)::int n FROM provider_models pm JOIN providers p ON p.id = pm.provider_id WHERE p.name = 'Ollama 閘道'`))[0].n === 2)
   await waitFor(() => w.document.querySelectorAll('#model-menu .model-group-label').length === 4)
+  // 已存在的供應商：移除模型立即寫回伺服器
+  await waitFor(() => w.document.querySelector('#mm-added [data-mm-remove="mistral"]'))
+  w.document.querySelector('#mm-added [data-mm-remove="mistral"]').click()
+  await waitFor(async () => (await db.query(`SELECT count(*)::int n FROM provider_models pm JOIN providers p ON p.id = pm.provider_id WHERE p.name = 'Ollama 閘道'`))[0].n === 1)
+  // 停用供應商：從模型選單消失
+  const oid = (await db.query(`SELECT id FROM providers WHERE name = 'Ollama 閘道'`))[0].id
+  const tog = w.document.querySelector(`#provider-list [data-prov-toggle="${oid}"]`)
+  tog.checked = false
+  tog.dispatchEvent(new w.Event('change', { bubbles: true }))
+  await waitFor(async () => (await db.query(`SELECT enabled FROM providers WHERE id = $1`, [oid]))[0].enabled === false)
+  await waitFor(() => w.document.querySelectorAll('#model-menu .model-group-label').length === 3)
 
   // 5) 釘選（本機修改）→ 伺服器更新；本機刪除 → 伺服器軟刪除
   w.confirm = () => true

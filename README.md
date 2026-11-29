@@ -28,16 +28,22 @@
 |---|---|
 | 登入 | 單一密碼登入；HMAC 簽章 session cookie（驗證不查資料庫）；登入失敗節流；改 `SESSION_VERSION` 即登出所有裝置 |
 | 聊天 | `/api/chat` 由 Edge Function 串流代理（不受 Functions 60 秒同步上限）。**回答由伺服器收齊後寫入對話**（串流分兩路：一路給瀏覽器、一路在 `context.waitUntil` 背景收集），關掉或重新整理頁面也不會遺失；訊息以 `mid` 去重。按「停止」時以前端保存的部分回答為準，但上游仍會生成到結束（消耗 token） |
+| 設定面板 | 「模型與工具」分成：**模型供應商**（供應商清單＋模型管理器）、**Agent／角色**、**網路搜尋**、**MCP 工具**、**知識庫檢索**、**工具規則**，搜尋／LLM／MCP 設定不再混在一起 |
+| 模型管理 | 供應商頁上方列出全部供應商（名稱、主機、Key 提示、啟用開關、模型數、↑↓ 排序；環境變數供應商唯讀）。點選後編輯連線，並在模型管理器「抓取模型」：可搜尋、依能力（👁 視覺／🛠 工具／🧠 推理／嵌入）與已加入／未加入篩選、勾選或逐一加入聊天／嵌入模型、手動輸入 ID、改顯示名稱、啟用／停用、移除 |
+| 模型能力 | 每個聊天模型預設支援工具與推理；**視覺需逐一判斷**：供應商中繼資料（OpenRouter `architecture.input_modalities`、`supported_parameters` 等）→ 名稱推測（gpt-4o／4.1／5、o3／o4、claude-3+、gemini、*-vl、qwen-vl、glm-4v、llava、pixtral、llama-4、grok-4、minicpm-v、internvl…）→「測試視覺」（送一張紅色小圖看模型能否答出顏色）／「測試工具」→ 手動切換。存在 `settings.model_caps`；模型選單顯示 👁 徽章。工具＝否時聊天不送 tools；推理強度可逐模型設定（關／低／中／高，預設 `CHAT_REASONING_EFFORT`），只在推理＝是時送出 |
+| 圖片附件 | 只有 👁 模型能附加圖片（貼上／拖放／選檔），前端縮到 ≤1568px JPEG，以 OpenAI content parts 送出；伺服器檢查大小（data URL ≤ 約 1.5 MB、最多 4 張）與來源（`data:image/*` 或公開 HTTPS），模型不支援視覺時拒絕。資料庫只存「有圖片」標記，歷史訊息以「[圖片]」代替 |
+| Agent／角色 | 12 個內建角色（繁中／英文，原 6 個另有西班牙文、加泰隆尼亞文）＋自訂 Agent（名稱、圖示、系統提示、預設模型、溫度、推理強度、選工具規則）。**權限**：網路搜尋、讀取網頁、文件讀取、文件寫入、其他 MCP、各 MCP 伺服器與個別工具，各自設 自動執行／每次詢問／禁止（預設唯讀自動、寫入與 MCP 詢問）。系統提示與權限都由伺服器從設定載入（前端只送 `agent_id`）：禁止的工具不提供給模型，`/api/tools/call`、`/api/mcp/call` 也拒絕 |
+| 工具規則 | 使用工具（自動／需要時才用／禁止）、工具回合上限、是否允許一次呼叫多個工具、注入系統提示的選工具規則（預設為自動產生，可「還原預設」）、每個工具／MCP 伺服器的分類（搜尋／讀取網頁／執行程式／文件／其他）與優先順序；各 Agent 可覆寫規則文字 |
 | 供應商與模型 | **沒有內建供應商**。來源只有兩種：設定面板新增（Key 加密存資料庫）與 `PROVIDER_N_*` 環境變數（唯讀，Key 不進資料庫也不到瀏覽器）。任何 OpenAI 相容服務皆可，**允許空 API Key**（自架模型）；聊天模型與嵌入模型分開設定；模型選單**依供應商分組**；預設模型在面板選；可從供應商自動探索模型 |
 | 資料 | 個人資料、設定、介面偏好、對話、專案、Prompt、知識庫文件全部存 Neon |
-| 文件工具 | 內建 `docs__list`／`docs__search`／`docs__read`（免確認）與 `docs__save`（確認卡，按「允許」才寫入）；設定 → 供應商可關閉 |
-| 網路搜尋工具 | 內建 `web__search`（免確認）：有設定 Jina／Tavily 時模型可自行搜尋並附來源，與輸入框的搜尋開關無關；設定 → 供應商可關閉 |
+| 文件工具 | 內建 `docs__list`／`docs__search`／`docs__read`（免確認）與 `docs__save`（確認卡，按「允許」才寫入；可依 Agent 權限改為自動執行或禁止）；設定 →「知識庫檢索」可關閉 |
+| 網路搜尋工具 | 內建 `web__search`（免確認）：有設定 Jina／Tavily 時模型可自行搜尋並附來源，與輸入框的搜尋開關無關；設定 →「網路搜尋」可關閉 |
 | 檔案 | 瀏覽器以 presigned URL 直傳物件儲存（不經 Function）；PDF（pdf.js）與 DOCX（mammoth）在瀏覽器端抽文字，伺服器切塊（約 1200 字、重疊 150）寫入知識庫 |
 | 檢索 | 關鍵字＋語意向量，以 RRF（k=60）合併；嵌入失敗自動退回關鍵字。關鍵字預設用 Neon 中文斷詞＋BM25（0004），未啟用、沒結果或出錯時退回二字組（英數詞＋中文二字組＋全文分數），可在面板切換 |
 | 語意嵌入 | **預設關閉**（只用關鍵字）；在面板選任一供應商的嵌入模型即開啟（例如 Cloudflare Workers AI `@cf/baai/bge-m3`、Cohere `embed-v5.0-pro`、OpenAI `text-embedding-3-small`） |
 | 技能 | 自訂技能由伺服器注入系統提示（always／keyword／手動）；輸入框可選技能，前端無法偽造 |
 | 記憶 | 長期記憶由伺服器注入；對話後可產生「記憶建議」，**使用者確認後才寫入** |
-| MCP 工具 | 面板新增遠端 MCP 伺服器（Streamable HTTP）；Token 加密存 Neon；模型要呼叫工具時**先在對話中顯示確認卡，按「允許」才執行** ；伺服器可用 ↑↓ 排序（工具依此順序提供，總數上限 64） |
+| MCP 工具 | 面板新增遠端 MCP 伺服器（Streamable HTTP）；Token 加密存 Neon；模型要呼叫工具時**預設先在對話中顯示確認卡，按「允許」才執行**（可依 Agent 權限改為自動執行或禁止）；伺服器可用 ↑↓ 排序（工具依此順序提供，總數上限 64） |
 | 選工具規則 | 依工具名稱／說明判斷用途（讀取網頁、網路搜尋、執行程式碼），在工具說明加用途標記並在系統提示加入規則：有網址用讀取網頁工具，沙盒只用來執行程式（`src/tool_roles.js`） |
 | 供應商排序 | 供應商頁 ↑↓ 調整順序（寫入 `sort_order`），模型選單依此排序；環境變數供應商不可排序 |
 | 溫度 | 設定「一般」可調 0–2（存在瀏覽器 `ta_temperature`），隨每次請求送出 |
@@ -98,11 +104,28 @@ test/                                  node:test；資料庫測試以 PGlite 實
 | `/api/files`、`/:id/complete`、`/:id/download` | 上傳（presign）、完成、下載 |
 | `/api/memories`、`/api/memories/suggest` | 記憶、記憶建議 |
 | `/api/embeddings/status`、`/config`、`/backfill` | 嵌入狀態（含各供應商嵌入模型 `options`）、設定 `{provider_id, model}` 或 `{reset:true}` 關閉、補建向量 |
-| `/api/tools/call` | 統一工具呼叫：`docs__*` 走內建文件工具、`web__*` 走內建網路搜尋，其餘轉 MCP（前端只呼叫這支） |
+| `/api/providers/:id/models/probe` | `{model_id, kind:'vision'|'tools'}` 實際測試模型能力並保存 |
+| `/api/providers/:id/models/caps` | `PUT {model_id, vision?, tools?, reasoning?, effort?, reset?}` 手動覆寫模型能力 |
+| `/api/agents` | `GET ?lang=` Agent 清單（內建＋覆寫、自訂，含權限）；`PUT {overrides?, custom?, active_agent?}` |
+| `/api/tool-policy` | `GET` 工具規則、預設規則與可用工具；`PUT {mode, max_rounds, parallel, rule_text, role_overrides, priority}` |
+| `/api/tools/call` | 統一工具呼叫（帶 `agent_id`；目前 Agent 禁止的工具回 403）：`docs__*` 走內建文件工具、`web__*` 走內建網路搜尋，其餘轉 MCP（前端只呼叫這支） |
 | `/api/mcp/servers`、`/:id`、`/:id/refresh`、`/api/mcp/call` | MCP 伺服器清單／新增／修改（啟用、停用個別工具、換 Token）／刪除／重新取得工具；執行工具（前端在使用者允許後才呼叫） |
 | `/api/backup`、`/api/backup/restore` | 匯出、還原 |
 | `/api/admin/keys`、`/api/admin/rekey` | 金鑰狀態、重新加密 |
 | `/api/image`、`/api/tool`、`/api/sync*` | 圖片代理、工具（search/fetch/calc/time/docs）、舊同步相容 |
+
+## 新的設定鍵（不需 migration）
+
+這些設定都存在既有的 `settings` 表（`owner_id, key, value jsonb`），沒有新增或修改資料表與欄位：
+
+| 鍵 | 內容 |
+|---|---|
+| `model_caps` | `{"<provider_id>::<model_id>": {vision, tools, reasoning, effort, source: meta|heuristic|probe|manual, checked_at}}` |
+| `agents` | `{overrides: {<內建角色 id>: {...}}, custom: [{id, name, icon, prompt, model, temperature, effort, permissions, tool_rule}]}`；`permissions = {groups: {web, fetch, docs_read, docs_write, mcp}, mcp: {<伺服器 id>: …}, tools: {<工具名>: …}}`，值為 `auto`／`ask`／`deny` |
+| `active_agent` | 輸入框目前選的 Agent id（沒送 `agent_id` 時伺服器用它） |
+| `tool_policy` | `{mode: auto|needed|none, max_rounds, parallel, rule_text, role_overrides, priority}` |
+
+`/api/chat` 的回應另帶 `X-Tool-Policies`（目前 Agent 下每個工具是自動執行或每次詢問）、`X-Tool-Max-Rounds`、`X-Tool-Parallel`、`X-Agent`。Netlify Function 與 Edge Function 共用 `src/chat_hooks.js`，兩條路徑行為一致。
 
 ## 環境變數
 
@@ -312,7 +335,7 @@ CHAT_MAX_TOKENS_CAP=65536
 
 - 格式：選填，`low`、`medium` 或 `high`；其他值視為未設定。
 - 預設：不送此參數，由供應商決定。
-- 設定後所有聊天請求都會帶 `reasoning_effort`。只對支援的模型設定（例如 Groq 的 gpt-oss）；不支援的模型可能回 400。`low` 思考較少、回答較快，也較不容易用光額度。
+- 設定後聊天請求會帶 `reasoning_effort`，但只送給模型能力「🧠 推理」為是的模型；可在 設定 →「模型供應商」逐模型關閉或改強度，Agent 也可指定（Agent ＞ 模型 ＞ 此變數）。不支援的模型可能回 400，請把該模型的推理關閉。`low` 思考較少、回答較快，也較不容易用光額度。
 
 ```
 CHAT_REASONING_EFFORT=low
@@ -458,7 +481,7 @@ KEYWORD_SEARCH=bigram
 
 輸入框的「搜尋」開啟時，伺服器先搜尋網路，把摘要放進系統提示再交給聊天模型。搜尋不是模型，也不在「供應商」裡加。
 
-設定位置：設定 → 供應商 → 「網頁搜尋」卡片。
+設定位置：設定 →「網路搜尋」→「搜尋服務」卡片。
 
 - 服務：Jina（`s.jina.ai`）或 Tavily；「自動」會用有 Key 的那個，Jina 優先；也可「關閉」。
 - Key：加密（AES-256-GCM，`ENCRYPTION_KEY`）存在 Neon `settings` 的 `secret.search.<服務>`，不經 `/api/settings` 回傳、不進備份；金鑰輪替時一併重新加密。額度用完時貼上新 Key 按「儲存」即可，不用重新部署。
@@ -481,7 +504,7 @@ KEYWORD_SEARCH=bigram
 
 - 參數：`query`（必填）、`max_results`（選填，預設 5，上限＝面板的「結果數」）；摘要字數依面板「每則字數／總字數」截斷，工具結果最多 12,000 字。
 - 確認：唯讀，**免確認**；對話中只顯示一行小字「網路搜尋：關鍵字 → 找到 N 筆結果」。同一輪問答中相同參數的呼叫不重打 API。引用到的網址會列在回答下方的來源框。
-- 開關：設定 → 供應商 →「網路搜尋工具」勾選，對應 `settings` 的 `tools.web`（未設定＝開啟；`false`／`0`／`"off"` 關閉）。關閉後不提供給模型，`/api/tools/call` 也回 403。
+- 開關：設定 →「網路搜尋」→「網路搜尋工具」勾選，對應 `settings` 的 `tools.web`（未設定＝開啟；`false`／`0`／`"off"` 關閉）。關閉後不提供給模型，`/api/tools/call` 也回 403。
 - 沒有搜尋服務時不提供給模型；直接呼叫 `/api/tools/call` 會回 400，訊息說明到「網頁搜尋」設定 Key。
 - 系統提示：有 `web__search` 時告訴模型「需要即時或網路資訊時用 web__search，回答附來源網址，不要說你無法上網」。同一則訊息已帶開關的預搜結果時，工具仍會提供，兩者不衝突。
 - 需求：聊天模型要支援 tool calling。
@@ -512,7 +535,7 @@ TAVILY_API_KEY=tvly-xxxxxxxxxxxxxxxx
 
 ## MCP 工具
 
-設定位置：設定 → 供應商 → 「MCP 工具」卡片。填名稱與網址；伺服器需要認證時勾選「需要認證」再填 Token（預設送 `Authorization: Bearer <Token>`，少數伺服器要其他標頭名稱如 `X-API-Key`，在「進階」改）。不勾選就不送任何認證標頭。按「新增並連線」會立刻取得工具清單。
+設定位置：設定 →「MCP 工具」。填名稱與網址；伺服器需要認證時勾選「需要認證」再填 Token（預設送 `Authorization: Bearer <Token>`，少數伺服器要其他標頭名稱如 `X-API-Key`，在「進階」改）。不勾選就不送任何認證標頭。按「新增並連線」會立刻取得工具清單。
 
 - 傳輸：只支援 **Streamable HTTP**（MCP 規格 2025-06-18，https://modelcontextprotocol.io/specification/2025-06-18/basic/transports ），網址須 HTTPS、不可指向內網。Netlify Functions 不能啟動子行程，所以 stdio（本機指令）類 MCP 伺服器無法使用；舊版 HTTP+SSE（2024-11-05）傳輸也未支援。
 - Token：加密（AES-256-GCM）存在 `settings` 的 `secret.mcp.<id>`，不經 `/api/settings` 回傳、不進備份，金鑰輪替時一併重新加密。標頭為 `Authorization` 且 Token 沒寫 `Bearer` 時自動補上。
@@ -540,7 +563,7 @@ TAVILY_API_KEY=tvly-xxxxxxxxxxxxxxxx
 | `docs__read` | 依 id 讀全文；每次最多 20,000 字，回 `total_length`／`next_offset` 讓模型分段讀 | 免確認 |
 | `docs__save` | 不帶 id ＝新增筆記；帶 id ＝修改（`mode`：`replace` 取代全文、`append` 接在文末）；`project_id` 可填專案名稱，找不到時回錯誤並列出現有專案 | **每次都顯示確認卡**（動作、標題、專案、內容前 500 字），按「允許」才寫入 |
 
-- 開關：設定 → 供應商 →「文件工具」勾選「讓模型使用文件工具（讀取免確認，寫入需確認）」，對應 `settings` 的 `tools.docs`（預設開啟）。關閉後不提供給模型，伺服器也拒絕執行。
+- 開關：設定 →「知識庫檢索」→「文件工具」勾選「讓模型使用文件工具（讀取免確認，寫入需確認）」，對應 `settings` 的 `tools.docs`（預設開啟）。關閉後不提供給模型，伺服器也拒絕執行。
 - 寫入後立即重新切塊（可被關鍵字檢索），前端同步更新文件列表；有設定語意檢索時，向量在背景補齊。
 - 由上傳檔案抽出的文件不能用工具修改（避免與原檔不一致），模型可另存一份新文件。專案即資料夾：`project_id` 決定文件放在哪個資料夾。
 - 系統提示：有文件工具時明確告訴模型「可以存取使用者的文件、不要說無法存取、通常 1～3 次工具呼叫就夠、取得內容後立即回答」。

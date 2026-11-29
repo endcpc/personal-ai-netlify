@@ -241,6 +241,14 @@ Edge Functions（[limits](https://docs.netlify.com/build/edge-functions/limits/)
 - 前端提示：首輪 `X-Search-Status` 為 `no_key`／`skipped`／`timeout`／`search_http_*` 等時，回答下方加一行 `.search-status-note` 小字。設定同步改變 `ta_auto_search` 時立即更新 `isWebSearch`。同步時跳過正在產生回答的目前對話（不覆蓋、不重繪），避免工具小字與確認卡被清掉。
 - 測試：`test/web-tool.test.mjs`（注入條件、Jina／Tavily 模擬回應與上限、錯誤、路由 403/400、系統提示、工具回合不重查、前端免確認／去重／小字／來源、search_web 沿用、未設定 Key 的提示）。
 
+## 3.8.4 模型能力、Agent 權限與工具規則（settings，不需 migration）
+
+- **模型能力**（`src/model_caps.js`，`settings.model_caps`）：工具與推理預設為是，視覺依「供應商中繼資料 → 名稱推測 → 測試（probe）→ 手動」判斷，較高來源不會被較低來源覆蓋（重新抓取模型不會蓋掉手動或測試結果）。`POST /api/providers/:id/models/probe` 送 32×32 紅色 PNG（data URL）問顏色，或送一個假工具看是否回 `tool_calls`；401／429／5xx 視為無法判斷、不寫入。
+- **聊天套用**（`src/chat.js`）：`resolveChatConfig` 一次讀取 settings → `{agent, toolPolicy, caps}`。圖片只在 `caps.vision` 時接受（否則 400 `model_no_vision`）；`caps.tools === false` 或 `tool_policy.mode === 'none'` 不送 tools；`reasoning_effort` 只在 `caps.reasoning` 時送（Agent ＞ 模型 ＞ `CHAT_REASONING_EFFORT`）；Agent 系統提示由伺服器注入，前端送來的 `__agentPrompt` 一律刪除。
+- **Agent 權限**（`src/agents.js`）：工具依群組分類（`web__*`→web、docs 讀取→docs_read、其餘 docs→docs_write、分類為讀取網頁的 MCP 工具→fetch、其他 MCP→mcp），權限順序「個別工具 ＞ MCP 伺服器 ＞ 群組」。`deny` 的工具不交給模型，`/api/tools/call`、`/api/mcp/call` 也回 403；`auto`／`ask` 以 `X-Tool-Policies` 告訴前端是否顯示「允許」卡。
+- **工具規則**（`src/tool_policy.js`）：規則文字＝Agent `tool_rule` ＞ 全域 `rule_text` ＞ 自動產生（`toolChoiceRule`，套用分類覆寫與優先順序）；`needed` 加節制規則，`parallel:false` 送 `parallel_tool_calls:false` 且前端只執行第一個工具；`max_rounds` 伺服器也檢查。
+- **兩條路徑一致**：`src/app.js`（Function）與 `netlify/edge-functions/chat.js`（Edge）都用 `src/chat_hooks.js` 的 `chatHooks(db)`。
+
 ## 3.9 伺服器端保存回答
 
 - 前端每則訊息有 `mid`；`/api/chat` 帶 `persist {conversation_id, title, project_id, user{mid,content,at}, assistant_mid}`。
