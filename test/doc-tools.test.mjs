@@ -267,7 +267,7 @@ test('frontend: read-only doc tools run without a card, docs__save asks first an
     await waitFor(() => w.document.querySelector(`[data-model="${pid}|m1"]`))
 
     // 設定頁：文件工具勾選預設開啟
-    w.document.querySelector('[data-pane="pane-providers"]').click()
+    w.document.querySelector('[data-pane="pane-kb"]').click()
     await waitFor(() => $('doc-tools-toggle') && $('doc-tools-toggle').checked)
 
     w.document.querySelector(`[data-model="${pid}|m1"]`).click()

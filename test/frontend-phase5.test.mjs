@@ -88,7 +88,7 @@ test('frontend phase 5: embeddings UI, key status, backup round trip', async () 
     await sleep(300)
 
     // 1) 供應商頁：設定嵌入模型 → 自動補建索引
-    A.w.document.querySelector('[data-pane="pane-providers"]').click()
+    A.w.document.querySelector('[data-pane="pane-kb"]').click()
     await waitFor(() => A.$('embed-provider').options.length >= 2)
     assert.match(A.$('embed-status').textContent, /未使用/)
     A.$('embed-provider').value = prov.provider.id

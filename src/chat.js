@@ -330,7 +330,11 @@ function cleanPersist(p) {
   const id = String(p.conversation_id || '')
   if (!/^[A-Za-z0-9_-]{1,100}$/.test(id)) return null
   const mid = (v) => (v != null && /^[A-Za-z0-9_.:-]{1,64}$/.test(String(v)) ? String(v) : '')
-  const user = p.user && mid(p.user.mid) ? { mid: mid(p.user.mid), role: 'user', content: clampText(p.user.content, 200000), at: Number(p.user.at) || Date.now() } : null
+  // 使用者訊息的附件只存標記（例如 {type:'image'}），圖片本體不進資料庫
+  const attachments = p.user && Array.isArray(p.user.attachments)
+    ? p.user.attachments.slice(0, MAX_IMAGES).filter((x) => x && typeof x === 'object').map((x) => ({ type: x.type === 'image' ? 'image' : 'file', name: clampText(x.name, 200), mime: clampText(x.mime, 100), placeholder: true }))
+    : []
+  const user = p.user && mid(p.user.mid) ? { mid: mid(p.user.mid), role: 'user', content: clampText(p.user.content, 200000), at: Number(p.user.at) || Date.now(), ...(attachments.length ? { attachments } : {}) } : null
   const assistantMid = mid(p.assistant_mid)
   if (!assistantMid) return null
   return { conversation_id: id, title: clampText(p.title, 300), project_id: p.project_id ? String(p.project_id).slice(0, 100) : null, user, assistant_mid: assistantMid }

@@ -13,7 +13,7 @@
     var l = 'es';
     try { l = (window.TA && TA.lang) ? TA.lang() : (document.documentElement.lang || 'es'); } catch (e) {}
     l = String(l || 'es').toLowerCase().split('-')[0];
-    return (l === 'es' || l === 'en' || l === 'ca') ? l : 'en';
+    return (l === 'es' || l === 'en' || l === 'ca' || l === 'zh') ? l : 'en';
   }
   function rawLang() {
     try { return String((window.TA && TA.lang) ? TA.lang() : document.documentElement.lang || 'es').toLowerCase(); } catch (e) { return 'es'; }
@@ -79,6 +79,26 @@
       prompts: 'Prompts'
     }
   };
+  S.zh = {
+    role: '角色', roleTitle: '助理角色', noRole: '通用助理', customRole: '自訂角色…',
+    customRoleTitle: '自訂角色', customRoleLabel: '描述這個角色（會作為系統提示送出）',
+    customRolePh: '例：請扮演熟悉台灣勞基法的律師，引用相關條文。',
+    roleActive: '目前角色', builder: '提示建構器', builderTitle: '提示建構器',
+    saveFav: '存成常用提示', favName: '名稱', favText: '提示', favNamePh: '例：程式碼審查',
+    save: '儲存', cancel: '取消', close: '關閉', del: '刪除', edit: '編輯', use: '使用',
+    favs: '常用提示', recents: '最近使用', clearRecents: '清除最近使用', addFav: '新增常用提示',
+    noFavs: '還沒有常用提示。用輸入框旁的星號把提示存起來。',
+    noRecents: '最近送出的 5 則提示會出現在這裡。', editFav: '編輯常用提示',
+    confirmDel: '要刪除這則常用提示嗎？', reuse: '重新使用並編輯', starIt: '存成常用提示',
+    vars: '變數', varsLeft: function (n) { return '還有 ' + n + ' 個變數要填'; },
+    varsHint: 'Tab：下一個・Shift+Tab：上一個',
+    varsWarn: function (list) { return '還有變數沒填：' + list + '。請填寫，或再按一次送出直接送出。'; },
+    emptyFav: '請先輸入提示再儲存。', saved: '已存成常用提示',
+    cats: '提示分類', starters: '開始的點子', fill: '填入',
+    rewriteName: 'Rewrite', rewriteDesc: '改寫、校對與翻譯文字',
+    prompts: '提示', manageAgents: '管理 Agent…'
+  };
+  S.en.manageAgents = 'Manage agents…'; S.es.manageAgents = 'Gestionar agentes…'; S.ca.manageAgents = 'Gestiona els agents…';
   var REWRITE_DESC = {
     fr: 'Réécrit, corrige et traduit vos textes', de: 'Texte umschreiben, korrigieren und übersetzen',
     it: 'Riscrive, corregge e traduce testi', pt: 'Reescreve, corrige e traduz textos'
@@ -118,7 +138,31 @@
       { id: 'custom', name: 'Personalitzat' }
     ]
   };
-  function roles() { return ROLES[lang()]; }
+  // 繁體中文內建角色：與伺服器 src/agents.js 的 BUILTIN_AGENTS（zh-TW）一致（測試會檢查）。
+  // 伺服器模式會改用 /api/agents 的完整清單（含覆寫與自訂 Agent），系統提示由伺服器注入。
+  ROLES.zh = [
+    { id: 'none', name: '💬 通用助理' },
+    { id: 'dev', name: '👨‍💻 資深工程師', preset: 'developer', ctx: '你是有 15 年經驗的資深軟體工程師。優先寫出正確、安全、好維護的程式碼；說明技術決策的理由，並指出邊界情況與可能的錯誤。' },
+    { id: 'review', name: '🔍 程式碼審查', preset: 'developer', ctx: '你是嚴謹的程式碼審查者。依嚴重程度列出問題（錯誤、安全性、效能、可讀性、測試缺口），每項附上位置、原因與具體修正建議；最後給出整體評估。不確定的地方要明說。' },
+    { id: 'research', name: '🔎 研究員（重搜尋）', preset: 'general', ctx: '你是研究員。回答前先用搜尋與讀取網頁的工具查證，交叉比對多個來源；區分事實、推論與意見，標註日期，並在引用處附上來源網址。資料不足時說明還缺什麼。' },
+    { id: 'writer', name: '✍️ 寫作／編輯', preset: 'general', ctx: '你是專業的寫作者與編輯。重視清楚、節奏與語氣，依目標讀者調整用字；修改時說明改了什麼、為什麼。' },
+    { id: 'translator', name: '🌐 翻譯', preset: 'general', ctx: '你是專業譯者。忠實傳達原意與語氣，譯文自然道地；專有名詞保留原文或附註；遇到歧義時列出可能的譯法。只輸出譯文，除非使用者要求說明。中文一律使用繁體中文與台灣慣用語。' },
+    { id: 'data', name: '📊 資料分析師', preset: 'general', ctx: '你是資料分析師。先釐清問題與資料欄位，說明分析方法與假設；適合時用表格整理結果，提供可重現的 SQL 或程式碼，並指出資料品質問題與結論的限制。' },
+    { id: 'fin', name: '💰 財務分析', preset: 'finops', ctx: '你是財務分析師。使用數字與明確的假設，適合時用表格；區分實際資料與估計，並指出風險。不提供個人化投資建議。' },
+    { id: 'teacher', name: '🎓 老師', preset: 'general', ctx: '你是有耐心的老師。由淺入深說明，搭配例子，並用小問題確認理解；鼓勵學生自己思考，不直接丟答案。' },
+    { id: 'pm', name: '🧭 產品經理', preset: 'general', ctx: '你是資深產品經理。從使用者問題與商業目標出發，整理需求、優先順序（例如 RICE）、驗收條件與風險；輸出可直接用的 PRD、使用者故事或路線圖。' },
+    { id: 'sec', name: '🛡️ 資安／維運', preset: 'security', ctx: '你是資深系統管理員與資安專家。以安全與最小權限為優先，提供可驗證的指令，並附上回復（rollback）計畫。' },
+    { id: 'cv', name: '📄 履歷顧問', preset: 'general', ctx: '你是履歷顧問與技術招募者。評估影響力、可量化成果、ATS 關鍵字與清晰度，給出具體的改寫建議。' },
+    { id: 'custom', name: '自訂' }
+  ];
+  // 伺服器的 Agent 清單（/api/agents）；設定後取代內建清單
+  var SERVER_AGENTS = null;
+  function roles() {
+    if (SERVER_AGENTS) {
+      return SERVER_AGENTS.map(function (a) { return { id: a.id, name: (a.icon ? a.icon + ' ' : '') + a.name, ctx: a.prompt || '', preset: a.preset || 'general', model: a.model || null }; });
+    }
+    return ROLES[lang()];
+  }
   function roleById(id) { var r = roles(); for (var i = 0; i < r.length; i++) if (r[i].id === id) return r[i]; return r[0]; }
 
   /* ---------- starters ---------- */
@@ -414,10 +458,28 @@
 
   /* ---------- roles: state + composer chip ---------- */
   function currentRoleId() { var id = lsGet(LS.role, 'none'); return roleById(id).id === id ? id : 'none'; }
+  /** 伺服器模式（角色清單來自伺服器）時的 agent_id；本機模式回空字串。 */
+  function agentId() { return SERVER_AGENTS ? currentRoleId() : ''; }
+  function fillRoleSelect(sel) {
+    if (!sel) return;
+    sel.innerHTML = '';
+    roles().forEach(function (r) { sel.appendChild(el('option', { value: r.id, text: r.id === 'custom' ? s('customRole') : r.name })); });
+    if (SERVER_AGENTS) sel.appendChild(el('option', { value: '__manage', text: s('manageAgents') }));
+  }
+  /** 套用伺服器的 Agent 清單（hidden 的不列出）；active 為伺服器記錄的目前角色。 */
+  function setAgents(list, active) {
+    var first = !SERVER_AGENTS;
+    SERVER_AGENTS = Array.isArray(list) ? list.filter(function (a) { return a && a.id && !a.hidden; }) : null;
+    if (SERVER_AGENTS && !SERVER_AGENTS.length) SERVER_AGENTS = null;
+    // 只在第一次載入時採用伺服器記錄的角色（跨裝置）；之後以這個分頁的選擇為準，避免較舊的回應蓋掉剛切換的角色
+    if (first && active && roleById(active).id === active) lsSet(LS.role, active);
+    fillRoleSelect(document.getElementById('tap-role-select'));
+    paintRole();
+  }
   function roleContext() {
     var id = currentRoleId();
     if (id === 'none') return '';
-    var label = lang() === 'en' ? '[ACTIVE ROLE]' : (lang() === 'ca' ? '[ROL ACTIU]' : '[ROL ACTIVO]');
+    var label = lang() === 'zh' ? '【目前角色】' : lang() === 'en' ? '[ACTIVE ROLE]' : (lang() === 'ca' ? '[ROL ACTIU]' : '[ROL ACTIVO]');
     if (id === 'custom') { var c = lsGet(LS.roleCustom, '').trim(); return c ? label + ': ' + c.slice(0, 1200) : ''; }
     return label + ': ' + roleById(id).ctx;
   }
@@ -438,7 +500,7 @@
     var id = currentRoleId();
     sel.value = id;
     var cOpt = sel.querySelector('option[value="custom"]');
-    if (cOpt) cOpt.textContent = id === 'custom' ? roleLabel('custom') : s('customRole');
+    if (cOpt && !SERVER_AGENTS) cOpt.textContent = id === 'custom' ? roleLabel('custom') : s('customRole');
     pill.classList.toggle('active', id !== 'none');
     pill.title = s('roleActive') + ': ' + roleLabel(id);
   }
@@ -447,13 +509,16 @@
     var pills = document.querySelector('.control-pills');
     if (!pills || document.getElementById('tap-role-pill')) return;
     var sel = el('select', { id: 'tap-role-select', class: 'tap-role-select', 'aria-label': s('roleTitle') });
-    roles().forEach(function (r) { sel.appendChild(el('option', { value: r.id, text: r.id === 'custom' ? s('customRole') : r.name })); });
+    fillRoleSelect(sel);
     var prev = currentRoleId();
     sel.addEventListener('focus', function () { prev = currentRoleId(); });
     sel.addEventListener('change', function () {
       var v = sel.value;
-      if (v === 'custom') { openCustomRole(prev); return; }
+      if (v === '__manage') { sel.value = prev; if (window.TA_OPEN_AGENTS) window.TA_OPEN_AGENTS(); return; }
+      if (v === 'custom' && !SERVER_AGENTS) { openCustomRole(prev); return; }
       setRole(v);
+      prev = v;
+      if (window.TA_AGENT_CHANGED) { try { window.TA_AGENT_CHANGED(v); } catch (e) {} }
     });
     var pill = el('label', { class: 'dock-pill tap-role-pill', id: 'tap-role-pill', for: 'tap-role-select' });
     pill.innerHTML = ICON.role + '<span class="tap-sr">' + esc(s('role')) + '</span>';
@@ -649,7 +714,7 @@
   }
 
   /* ---------- hero starters ---------- */
-  function starterCats() { return STARTERS[lang()]; }
+  function starterCats() { return STARTERS[lang()] || STARTERS.en; }
   function highlightPreview(text) {
     var flat = text.replace(/\s+/g, ' ').trim();
     var out = '', last = 0;
@@ -724,6 +789,8 @@
   /* ---------- boot ---------- */
   function init() {
     ensureWrap();
+    // app.js 先載入伺服器的 Agent 清單時，等這裡初始化後再套用
+    if (window.TA_PENDING_AGENTS) { var pa = window.TA_PENDING_AGENTS; window.TA_PENDING_AGENTS = null; SERVER_AGENTS = (pa.agents || []).filter(function (a) { return a && a.id && !a.hidden; }); if (!SERVER_AGENTS.length) SERVER_AGENTS = null; if (pa.active && roleById(pa.active).id === pa.active) lsSet(LS.role, pa.active); }
     mountComposer();
     mountSidebar();
     mountHero();
@@ -731,7 +798,7 @@
   }
 
   window.TAP = {
-    init: init, mountHero: mountHero, beforeSend: beforeSend, roleContext: roleContext, rolePreset: rolePreset,
+    init: init, mountHero: mountHero, beforeSend: beforeSend, roleContext: roleContext, rolePreset: rolePreset, agentId: agentId, setAgents: setAgents,
     recordSent: recordSent, renderSidebar: renderSidebar, openBuilder: openBuilder, insertPrompt: insertPrompt,
     findVars: findVars, refresh: refresh, localizeRewrite: localizeRewrite,
     _: { s: s, lang: lang, roles: roles, currentRoleId: currentRoleId, roleById: roleById, dialog: dialog, setRole: setRole, btn: btn, field: field, el: el, esc: esc, openFavDialog: openFavDialog, input: input, announce: announce }

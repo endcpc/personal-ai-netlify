@@ -101,7 +101,7 @@ export async function callWebTool(db, env = {}, body = {}, ownerId = OWNER) {
   if (!webToolsEnabled(settings)) throw bad('網路搜尋工具已在設定中關閉', 403)
   const cfg = await resolveWebSearch(db, env || {}, ownerId)
   if (!cfg || !cfg.provider) {
-    throw bad('尚未設定網路搜尋服務：請在 設定 → 供應商 →「網頁搜尋」選擇 Jina 或 Tavily 並填入 API Key（或設定環境變數 JINA_API_KEY／TAVILY_API_KEY）。', 400)
+    throw bad('尚未設定網路搜尋服務：請在 設定 →「網路搜尋」選擇 Jina 或 Tavily 並填入 API Key（或設定環境變數 JINA_API_KEY／TAVILY_API_KEY）。', 400)
   }
   const a = parseArgs(body.arguments)
   const base = { server: '網路', tool: 'search' }

@@ -339,7 +339,7 @@ async function agentsPayload(db, lang) {
   const s = await getSettings(db)
   const agents = listAgents(s[AGENTS_SETTING], lang || 'zh-TW')
   const active = typeof s[ACTIVE_AGENT_SETTING] === 'string' && agents.some((a) => a.id === s[ACTIVE_AGENT_SETTING]) ? s[ACTIVE_AGENT_SETTING] : 'none'
-  return { agents, active_agent: active, groups: GROUPS, default_groups: DEFAULT_GROUPS }
+  return { agents, active_agent: active, setting: cleanAgentsSetting(s[AGENTS_SETTING]), groups: GROUPS, default_groups: DEFAULT_GROUPS }
 }
 
 /** 被目前 Agent 禁止的工具 → 403。沒送 agent_id 時用 settings.active_agent。 */

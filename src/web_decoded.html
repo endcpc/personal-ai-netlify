@@ -461,6 +461,53 @@
       letter-spacing: 0.04em; padding: 4px 8px; border-radius: 6px; border: 1px solid var(--line);
     }
     .settings-hint { font-size: 0.75rem; color: var(--dim); line-height: 1.45; }
+    .prov-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 12px 0 6px; }
+    .prov-list { display: flex; flex-direction: column; gap: 6px; }
+    .prov-card { display: flex; align-items: center; gap: 8px; padding: 9px 10px; border: 1px solid var(--line); border-radius: 12px; background: var(--elev); cursor: pointer; min-width: 0; }
+    .prov-card:hover { border-color: var(--line-2); }
+    .prov-card.active { border-color: var(--blue); box-shadow: 0 0 0 1px var(--blue); }
+    .prov-card.off { opacity: 0.6; }
+    .prov-card-main { flex: 1; min-width: 0; }
+    .prov-card-name { font-size: 0.86rem; font-weight: 650; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .prov-card-sub { font-size: 0.72rem; color: var(--dim); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .prov-card-actions { display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
+    .prov-card-actions .topbar-action-btn { padding: 4px 8px; min-height: 0; }
+    .prov-tag { font-size: 0.66rem; font-weight: 700; border: 1px solid var(--line); border-radius: 6px; padding: 1px 6px; color: var(--muted); white-space: nowrap; }
+    .prov-detail { margin-top: 10px; }
+    .prov-detail-head { display: flex; align-items: center; gap: 6px; margin-bottom: 8px; }
+    .mm { border-top: 1px solid var(--line); margin-top: 10px; padding-top: 10px; }
+    .mm-head, .mm-bulk { display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap; }
+    .mm-list { display: flex; flex-direction: column; gap: 4px; }
+    .mm-row { display: flex; align-items: center; gap: 6px; padding: 6px 8px; border: 1px solid var(--line); border-radius: 10px; flex-wrap: wrap; min-width: 0; }
+    .mm-row.off { opacity: 0.55; }
+    .mm-row-main { flex: 1 1 180px; min-width: 0; }
+    .mm-row-id { font-size: 0.72rem; color: var(--dim); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .mm-row-name { font-size: 0.82rem; font-weight: 600; border: 0; background: transparent; color: var(--text); width: 100%; padding: 0; outline: none; }
+    .mm-row-name:focus { border-bottom: 1px solid var(--blue); }
+    .mm-row-tools { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+    .mm-row-tools .topbar-action-btn, .mm-row-tools select { padding: 3px 7px; min-height: 0; font-size: 0.72rem; }
+    .cap-badge { font-size: 0.68rem; font-weight: 700; border: 1px solid var(--line); border-radius: 999px; padding: 2px 7px; background: transparent; color: var(--dim); cursor: pointer; white-space: nowrap; }
+    .cap-badge.on { color: var(--text); border-color: var(--blue); background: rgba(56,139,253,0.12); }
+    .cap-badge.static { cursor: default; }
+    .cap-src { font-size: 0.64rem; color: var(--dim); }
+    .mm-manual, .mm-filters { display: flex; gap: 6px; flex-wrap: wrap; margin: 8px 0; }
+    .mm-manual .form-input:first-child, .mm-filters .form-input:first-child { flex: 1 1 180px; min-width: 0; }
+    .mm-filters select.form-input { width: auto; flex: 0 1 auto; }
+    .mm-available { border-top: 1px dashed var(--line); margin-top: 8px; padding-top: 6px; }
+    .mm-avail-list { max-height: 360px; overflow-y: auto; }
+    .mm-row input[type="checkbox"] { flex-shrink: 0; }
+    .agent-perms { display: flex; flex-direction: column; gap: 4px; }
+    .agent-perm-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 4px 0; border-bottom: 1px solid var(--line); }
+    .agent-perm-row span { font-size: 0.8rem; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+    .agent-perm-row select { width: auto; flex-shrink: 0; }
+    .tp-tools { display: flex; flex-direction: column; gap: 4px; }
+    .tp-row { display: flex; align-items: center; gap: 6px; padding: 5px 6px; border: 1px solid var(--line); border-radius: 10px; flex-wrap: wrap; }
+    .tp-row-main { flex: 1 1 160px; min-width: 0; font-size: 0.8rem; }
+    .tp-row-main small { display: block; color: var(--dim); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .tp-row select { width: auto; }
+    .tp-row .topbar-action-btn { padding: 3px 8px; min-height: 0; }
+    .model-cap { font-size: 0.64rem; margin-left: 4px; color: var(--muted); }
+    .vision-notice { font-size: 0.75rem; color: var(--red); padding: 4px 10px; }
     .msg-time { font-size: 0.68rem; color: var(--dim); margin-top: 4px; }
     .msg-row.user .msg-time { text-align: right; }
     @media (max-width: 720px) {
@@ -475,6 +522,10 @@
       .settings-kv-control, .settings-kv-value { max-width: none; text-align: left; }
       .settings-actions { justify-content: stretch; }
       .settings-actions .topbar-action-btn { width: 100%; }
+      .prov-card { flex-wrap: wrap; }
+      .prov-card-actions { width: 100%; justify-content: flex-end; }
+      .mm-row-tools { width: 100%; }
+      .agent-perm-row { flex-wrap: wrap; }
     }
     .topbar-action-btn {
       display: inline-flex; align-items: center; justify-content: center;
@@ -1351,7 +1402,14 @@ body:has(.art-panel.open) .tap-builder-pill { width: 32px; padding: 0; justify-c
       <nav class="settings-nav" aria-label="設定">
         <div class="settings-nav-label">應用程式</div>
         <button type="button" class="settings-nav-btn active" data-pane="pane-general" data-i18n="tabGeneral">一般</button>
-        <button type="button" class="settings-nav-btn" data-pane="pane-providers">供應商</button>
+        <div class="settings-nav-label">模型與工具</div>
+        <button type="button" class="settings-nav-btn" data-pane="pane-providers">模型供應商</button>
+        <button type="button" class="settings-nav-btn" data-pane="pane-agents">Agent／角色</button>
+        <button type="button" class="settings-nav-btn" data-pane="pane-search">網路搜尋</button>
+        <button type="button" class="settings-nav-btn" data-pane="pane-mcp">MCP 工具</button>
+        <button type="button" class="settings-nav-btn" data-pane="pane-kb">知識庫檢索</button>
+        <button type="button" class="settings-nav-btn" data-pane="pane-tool-rules">工具規則</button>
+        <div class="settings-nav-label">個人</div>
         <button type="button" class="settings-nav-btn" data-pane="pane-appearance" data-i18n="tabAppearance">外觀</button>
         <button type="button" class="settings-nav-btn" data-pane="pane-behavior" data-i18n="tabBehavior">行為</button>
         <button type="button" class="settings-nav-btn" data-pane="pane-customize" data-i18n="tabCustomize">個人化</button>
@@ -1554,20 +1612,22 @@ body:has(.art-panel.open) .tap-builder-pill { width: 32px; padding: 0; justify-c
 
         
         <div id="pane-providers" class="settings-pane">
-          <div class="settings-section-title">供應商</div>
-          <p class="settings-section-desc">連線到任何 OpenAI 相容的 <code>/chat/completions</code> 服務。API Key 在伺服器端加密保存，不會回傳到瀏覽器；自建模型可以不填 Key。</p>
+          <div class="settings-section-title">模型供應商</div>
+          <p class="settings-section-desc">連線到任何 OpenAI 相容的 <code>/chat/completions</code> 服務。API Key 在伺服器端加密保存，不會回傳到瀏覽器；自建模型可以不填 Key。點選供應商可編輯連線與管理模型。</p>
           <p class="settings-hint" id="server-default-hint">沒有內建供應商：可在下方新增，或由部署者用 <code>PROVIDER_N_*</code> 環境變數設定（唯讀顯示）。新增後請到「一般」選擇預設模型。</p>
           <p class="settings-hint" id="provider-env-errors" style="display:none;color:var(--red)"></p>
-          <div class="form-group">
-            <label class="form-label">使用中的供應商</label>
-            <div style="display:flex;gap:6px">
-              <select id="provider-active-select" class="form-input" style="flex:1"></select>
+          <div class="prov-toolbar">
+            <span class="form-label" style="margin:0">已新增的供應商</span>
+            <button type="button" id="provider-new-btn" class="topbar-action-btn primary">＋ 新增供應商</button>
+          </div>
+          <div id="provider-list" class="prov-list" role="list"></div>
+          <div class="settings-card prov-detail" id="provider-detail" hidden>
+            <div class="prov-detail-head">
+              <button type="button" id="provider-back-btn" class="topbar-action-btn" title="回到供應商清單">← 清單</button>
+              <span id="provider-detail-title" class="form-label" style="margin:0;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"></span>
               <button type="button" id="provider-up-btn" class="topbar-action-btn" title="往前移（模型選單也依此排序）">↑</button>
               <button type="button" id="provider-down-btn" class="topbar-action-btn" title="往後移">↓</button>
-              <button type="button" id="provider-new-btn" class="topbar-action-btn">新增</button>
             </div>
-          </div>
-          <div class="settings-card">
             <div class="settings-kv">
               <div class="settings-kv-label">名稱</div>
               <div class="settings-kv-control"><input id="provider-name" class="form-input" type="text" maxlength="60" placeholder="例如 OpenAI"></div>
@@ -1580,24 +1640,154 @@ body:has(.art-panel.open) .tap-builder-pill { width: 32px; padding: 0; justify-c
               <div class="settings-kv-label">API Key</div>
               <div class="settings-kv-control"><input id="provider-key" class="form-input" type="password" placeholder="sk-…（自建模型可留空）" autocomplete="off"><label class="settings-hint" style="display:flex;gap:6px;align-items:center;margin-top:4px"><input type="checkbox" id="provider-clear-key" disabled> 清除已儲存的 Key</label></div>
             </div>
-            <div class="settings-kv">
-              <div class="settings-kv-label">聊天模型（多個以逗號分隔）</div>
-              <div class="settings-kv-control"><input id="provider-model" class="form-input" type="text" list="provider-model-list" placeholder="gpt-4o-mini" autocomplete="off"><datalist id="provider-model-list"></datalist></div>
-            </div>
-            <div class="settings-kv">
-              <div class="settings-kv-label">嵌入模型（選填，多個以逗號分隔）</div>
-              <div class="settings-kv-control"><input id="provider-embed-models" class="form-input" type="text" list="provider-model-list" placeholder="text-embedding-3-small" autocomplete="off"></div>
-            </div>
             <p id="provider-env-note" class="settings-hint" style="display:none"></p>
             <div class="settings-actions" style="display:flex;gap:6px;flex-wrap:wrap">
               <button type="button" id="provider-test-btn" class="topbar-action-btn">測試連線</button>
-              <button type="button" id="provider-models-btn" class="topbar-action-btn">抓取模型</button>
               <button type="button" id="provider-save-btn" class="topbar-action-btn primary">儲存</button>
               <button type="button" id="provider-delete-btn" class="topbar-action-btn btn-danger">刪除</button>
             </div>
             <p id="provider-status" class="settings-hint" style="min-height:18px"></p>
+            <div class="mm" id="model-manager">
+              <div class="mm-head">
+                <span class="form-label" style="margin:0">已加入的模型 <span id="mm-count" class="settings-hint"></span></span>
+                <button type="button" id="provider-models-btn" class="topbar-action-btn">抓取模型</button>
+              </div>
+              <p class="settings-hint" style="margin:2px 0 6px">預設每個模型都支援工具與推理；👁 視覺需逐一確認（供應商資料、名稱推測或按「測試視覺」）。點徽章可手動切換。</p>
+              <div id="mm-added" class="mm-list"></div>
+              <div class="mm-manual">
+                <input id="mm-manual-id" class="form-input" type="text" placeholder="手動加入模型 ID，例如 gpt-4o-mini" autocomplete="off">
+                <select id="mm-manual-kind" class="form-input" style="width:auto"><option value="chat">聊天</option><option value="embed">嵌入</option></select>
+                <button type="button" id="mm-manual-add" class="topbar-action-btn">加入</button>
+              </div>
+              <div id="mm-available" class="mm-available" hidden>
+                <div class="mm-filters">
+                  <input id="mm-filter" class="form-input" type="search" placeholder="搜尋模型…" autocomplete="off">
+                  <select id="mm-cap-filter" class="form-input"><option value="">全部能力</option><option value="vision">👁 視覺</option><option value="tools">🛠 工具</option><option value="reasoning">🧠 推理</option><option value="embed">嵌入</option></select>
+                  <select id="mm-state-filter" class="form-input"><option value="">全部</option><option value="new">未加入</option><option value="added">已加入</option></select>
+                </div>
+                <div class="mm-bulk">
+                  <span id="mm-avail-count" class="settings-hint"></span>
+                  <button type="button" id="mm-add-selected" class="topbar-action-btn">勾選的加入聊天</button>
+                  <button type="button" id="mm-add-selected-embed" class="topbar-action-btn">勾選的加入嵌入</button>
+                </div>
+                <div id="mm-avail-list" class="mm-list mm-avail-list"></div>
+              </div>
+            </div>
           </div>
           <p class="settings-hint">只允許公開 HTTPS 位址。localhost、私有 IP、<code>.local</code>、<code>.internal</code> 會被拒絕。</p>
+        </div>
+
+        <div id="pane-agents" class="settings-pane">
+          <div class="settings-section-title">Agent／角色</div>
+          <p class="settings-section-desc">輸入框的角色選單與專案的「預設角色」都使用這裡的清單。每個 Agent 有自己的系統提示、預設模型與工具權限；權限由伺服器執行，被禁止的工具不會提供給模型。</p>
+          <div class="prov-toolbar">
+            <span class="form-label" style="margin:0">全部 Agent</span>
+            <button type="button" id="agent-new-btn" class="topbar-action-btn primary">＋ 新增 Agent</button>
+          </div>
+          <div id="agent-list" class="prov-list" role="list"></div>
+          <div class="settings-card" id="agent-editor" hidden>
+            <div class="prov-detail-head">
+              <button type="button" id="agent-back-btn" class="topbar-action-btn">← 清單</button>
+              <span id="agent-editor-title" class="form-label" style="margin:0;flex:1"></span>
+            </div>
+            <div class="settings-kv"><div class="settings-kv-label">圖示／名稱</div><div class="settings-kv-control" style="display:flex;gap:6px"><input id="agent-icon" class="form-input" style="width:56px;text-align:center" maxlength="8" placeholder="🤖"><input id="agent-name" class="form-input" style="flex:1" maxlength="60" placeholder="例如：法規助理"></div></div>
+            <div class="form-group"><label class="form-label" for="agent-prompt">系統提示</label><textarea id="agent-prompt" class="form-textarea" rows="5" maxlength="8000" placeholder="描述這個 Agent 的身分、任務與回答方式"></textarea></div>
+            <div class="settings-kv"><div class="settings-kv-label">預設模型</div><div class="settings-kv-control"><select id="agent-model" class="form-input"></select></div></div>
+            <div class="settings-kv"><div class="settings-kv-label">溫度</div><div class="settings-kv-control"><input id="agent-temp" class="form-input" type="number" min="0" max="2" step="0.1" placeholder="不指定（用輸入框設定）"></div></div>
+            <div class="settings-kv"><div class="settings-kv-label">推理強度</div><div class="settings-kv-control"><select id="agent-effort" class="form-input"><option value="">依模型設定</option><option value="off">關閉</option><option value="low">低</option><option value="medium">中</option><option value="high">高</option></select></div></div>
+            <div class="form-label" style="margin:10px 0 4px">工具權限</div>
+            <p class="settings-hint" style="margin:0 0 6px">自動執行＝不詢問直接執行；每次詢問＝顯示「允許」卡片；禁止＝不提供給模型，伺服器也會拒絕。</p>
+            <div id="agent-perms" class="agent-perms"></div>
+            <details id="agent-tool-perms-box" style="margin-top:6px"><summary class="settings-hint" style="cursor:pointer">個別工具（覆寫上面的群組設定）</summary><div id="agent-tool-perms" class="agent-perms"></div></details>
+            <details style="margin-top:6px"><summary class="settings-hint" style="cursor:pointer">這個 Agent 的選工具規則（留空＝用「工具規則」的全域設定）</summary><textarea id="agent-tool-rule" class="form-textarea" rows="3" maxlength="4000" style="margin-top:4px"></textarea></details>
+            <div class="settings-actions" style="display:flex;gap:6px;flex-wrap:wrap;margin-top:10px">
+              <button type="button" id="agent-save-btn" class="topbar-action-btn primary">儲存</button>
+              <button type="button" id="agent-dup-btn" class="topbar-action-btn">複製</button>
+              <button type="button" id="agent-reset-btn" class="topbar-action-btn">還原預設</button>
+              <button type="button" id="agent-delete-btn" class="topbar-action-btn btn-danger">刪除</button>
+            </div>
+          </div>
+          <p id="agent-status" class="settings-hint" style="min-height:18px"></p>
+        </div>
+
+        <div id="pane-search" class="settings-pane">
+          <div class="settings-section-title">網路搜尋</div>
+          <p class="settings-section-desc">搜尋服務供輸入框的「網路搜尋」與模型的 web__search 工具共用。</p>
+          <div class="settings-card" id="ws-card" style="margin-top:10px">
+            <div class="form-label" style="margin-bottom:6px">搜尋服務</div>
+            <p class="settings-hint" style="margin-top:0">輸入框「搜尋」開啟時，伺服器先用這裡的服務搜尋，再把摘要交給模型。Key 加密存在資料庫；用完額度時貼上新 Key 儲存即可，不用重新部署。</p>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px">
+              <select id="ws-provider" class="form-input" style="flex:1;min-width:160px">
+                <option value="">自動（有 Key 的先用，Jina 優先）</option>
+                <option value="jina">Jina（s.jina.ai）</option>
+                <option value="tavily">Tavily</option>
+                <option value="off">關閉</option>
+              </select>
+            </div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px">
+              <select id="ws-key-provider" class="form-input" style="width:120px">
+                <option value="jina">Jina Key</option>
+                <option value="tavily">Tavily Key</option>
+              </select>
+              <input type="password" id="ws-key" class="form-input" style="flex:1;min-width:160px" placeholder="貼上新 Key（留空不變）" autocomplete="off">
+              <button type="button" id="ws-key-clear-btn" class="topbar-action-btn">刪除此 Key</button>
+            </div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+              <label class="settings-hint" style="margin:0">結果數 <input type="number" id="ws-max" class="form-input" style="width:64px" min="1" max="5"></label>
+              <label class="settings-hint" style="margin:0">每則字數 <input type="number" id="ws-snippet" class="form-input" style="width:80px" min="100" max="1200" step="50"></label>
+              <label class="settings-hint" style="margin:0">總字數 <input type="number" id="ws-context" class="form-input" style="width:84px" min="300" max="6000" step="100"></label>
+              <button type="button" id="ws-save-btn" class="topbar-action-btn primary">儲存</button>
+            </div>
+            <p id="ws-status" class="settings-hint" style="min-height:18px"></p>
+          </div>
+          <div class="settings-card" id="web-tools-card" style="margin-top:14px">
+            <div class="form-label" style="margin-bottom:6px">網路搜尋工具</div>
+            <label style="display:flex;align-items:center;gap:6px;cursor:pointer">
+              <input type="checkbox" id="web-tools-toggle"> 讓模型自行搜尋網路（web__search，免確認）
+            </label>
+            <p class="settings-hint" style="margin:4px 0 0">需先在上方「搜尋服務」設定 Jina 或 Tavily 的 Key。開啟後，即使輸入框的「網路搜尋」沒開，模型需要即時資訊時也能自己搜尋並附上來源。</p>
+            <p id="web-tools-status" class="settings-hint" style="min-height:18px"></p>
+          </div>
+        </div>
+
+        <div id="pane-mcp" class="settings-pane">
+          <div class="settings-section-title">MCP 工具</div>
+          <p class="settings-section-desc">遠端 MCP 伺服器與它們提供的工具。工具的分類與優先順序在「工具規則」設定，誰能用在「Agent／角色」設定。</p>
+          <div class="settings-card" id="mcp-card" style="margin-top:14px">
+            <div class="form-label" style="margin-bottom:6px">MCP 伺服器</div>
+            <p class="settings-hint" style="margin-top:0">連接遠端 MCP 伺服器（Streamable HTTP，需 HTTPS）。每個工具可單獨開關；是否需要你按「允許」才執行，由「Agent／角色」的權限決定（預設每次詢問）。Token 加密存在資料庫。本機（stdio）類 MCP 無法在 Netlify 上執行。</p>
+            <div id="mcp-list"></div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 6px">
+              <input type="text" id="mcp-name" class="form-input" style="width:140px" placeholder="名稱" autocomplete="off">
+              <input type="url" id="mcp-url" class="form-input" style="flex:1;min-width:200px" placeholder="https://example.com/mcp" autocomplete="off">
+            </div>
+            <label style="display:flex;align-items:center;gap:6px;margin:4px 0 6px;cursor:pointer">
+              <input type="checkbox" id="mcp-auth"> 需要認證（Authorization: Bearer Token）
+            </label>
+            <div id="mcp-auth-fields" style="display:none;margin-bottom:6px">
+              <input type="password" id="mcp-token" class="form-input" style="width:100%" placeholder="Token" autocomplete="off">
+              <details style="margin-top:4px"><summary class="settings-hint" style="cursor:pointer">進階：伺服器要求其他標頭名稱（例如 X-API-Key）</summary>
+                <input type="text" id="mcp-header" class="form-input" style="width:200px;margin-top:4px" placeholder="Authorization" autocomplete="off">
+              </details>
+            </div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap">
+              <button type="button" id="mcp-add-btn" class="topbar-action-btn primary">新增並連線</button>
+            </div>
+            <p id="mcp-status" class="settings-hint" style="min-height:18px"></p>
+          </div>
+        </div>
+
+        <div id="pane-kb" class="settings-pane">
+          <div class="settings-section-title">知識庫檢索</div>
+          <p class="settings-section-desc">知識庫（文件）的檢索方式，以及模型能否自行讀寫文件。</p>
+          <div class="settings-card" id="doc-tools-card" style="margin-top:14px">
+            <div class="form-label" style="margin-bottom:6px">文件工具</div>
+            <label style="display:flex;align-items:center;gap:6px;cursor:pointer">
+              <input type="checkbox" id="doc-tools-toggle"> 讓模型使用文件工具（讀取免確認，寫入需確認）
+            </label>
+            <p class="settings-hint" style="margin:4px 0 0">開啟後，模型可自行列出、搜尋、讀取知識庫文件；新增或修改文件前會先顯示確認卡，你按「允許」才會儲存。</p>
+            <p id="doc-tools-status" class="settings-hint" style="min-height:18px"></p>
+          </div>
           <div class="settings-card" id="embed-card" style="margin-top:14px">
             <div class="form-label" style="margin-bottom:6px">語意檢索（嵌入模型）</div>
             <p class="settings-hint" style="margin-top:0">選一個提供 <code>/embeddings</code> 的供應商（例如 OpenAI 的 text-embedding-3-small）。知識庫會同時用關鍵字與語意找段落。未設定時只用關鍵字檢索。</p>
@@ -1624,71 +1814,31 @@ body:has(.art-panel.open) .tap-builder-pill { width: 32px; padding: 0; justify-c
             </div>
             <p id="kw-status" class="settings-hint" style="min-height:18px"></p>
           </div>
-          <div class="settings-card" id="ws-card" style="margin-top:14px">
-            <div class="form-label" style="margin-bottom:6px">網頁搜尋</div>
-            <p class="settings-hint" style="margin-top:0">輸入框「搜尋」開啟時，伺服器先用這裡的服務搜尋，再把摘要交給模型。Key 加密存在資料庫；用完額度時貼上新 Key 儲存即可，不用重新部署。</p>
-            <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px">
-              <select id="ws-provider" class="form-input" style="flex:1;min-width:160px">
-                <option value="">自動（有 Key 的先用，Jina 優先）</option>
-                <option value="jina">Jina（s.jina.ai）</option>
-                <option value="tavily">Tavily</option>
-                <option value="off">關閉</option>
-              </select>
-            </div>
-            <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px">
-              <select id="ws-key-provider" class="form-input" style="width:120px">
-                <option value="jina">Jina Key</option>
-                <option value="tavily">Tavily Key</option>
-              </select>
-              <input type="password" id="ws-key" class="form-input" style="flex:1;min-width:160px" placeholder="貼上新 Key（留空不變）" autocomplete="off">
-              <button type="button" id="ws-key-clear-btn" class="topbar-action-btn">刪除此 Key</button>
-            </div>
-            <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
-              <label class="settings-hint" style="margin:0">結果數 <input type="number" id="ws-max" class="form-input" style="width:64px" min="1" max="5"></label>
-              <label class="settings-hint" style="margin:0">每則字數 <input type="number" id="ws-snippet" class="form-input" style="width:80px" min="100" max="1200" step="50"></label>
-              <label class="settings-hint" style="margin:0">總字數 <input type="number" id="ws-context" class="form-input" style="width:84px" min="300" max="6000" step="100"></label>
-              <button type="button" id="ws-save-btn" class="topbar-action-btn primary">儲存</button>
-            </div>
-            <p id="ws-status" class="settings-hint" style="min-height:18px"></p>
+        </div>
+
+        <div id="pane-tool-rules" class="settings-pane">
+          <div class="settings-section-title">工具規則</div>
+          <p class="settings-section-desc">決定模型何時、怎麼選擇工具。規則文字會放進系統提示；分類與優先順序會影響自動產生的規則（例如「抓網頁優先用 X」）。</p>
+          <div class="settings-card">
+            <div class="settings-kv"><div class="settings-kv-label">使用工具</div><div class="settings-kv-control"><select id="tp-mode" class="form-input"><option value="auto">自動（模型自行判斷）</option><option value="needed">需要時才用</option><option value="none">禁止工具</option></select></div></div>
+            <div class="settings-kv"><div class="settings-kv-label">工具回合上限</div><div class="settings-kv-control"><input id="tp-max-rounds" class="form-input" type="number" min="1" max="20" step="1"></div></div>
+            <div class="settings-kv"><div class="settings-kv-label">允許一次呼叫多個工具</div><div class="settings-kv-control"><input id="tp-parallel" type="checkbox"></div></div>
           </div>
-          <div class="settings-card" id="mcp-card" style="margin-top:14px">
-            <div class="form-label" style="margin-bottom:6px">MCP 工具</div>
-            <p class="settings-hint" style="margin-top:0">連接遠端 MCP 伺服器（Streamable HTTP，需 HTTPS）。模型想用工具時會先在對話中顯示工具與參數，你按「允許」才會執行。Token 加密存在資料庫。本機（stdio）類 MCP 無法在 Netlify 上執行。</p>
-            <div id="mcp-list"></div>
-            <div style="display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 6px">
-              <input type="text" id="mcp-name" class="form-input" style="width:140px" placeholder="名稱" autocomplete="off">
-              <input type="url" id="mcp-url" class="form-input" style="flex:1;min-width:200px" placeholder="https://example.com/mcp" autocomplete="off">
-            </div>
-            <label style="display:flex;align-items:center;gap:6px;margin:4px 0 6px;cursor:pointer">
-              <input type="checkbox" id="mcp-auth"> 需要認證（Authorization: Bearer Token）
-            </label>
-            <div id="mcp-auth-fields" style="display:none;margin-bottom:6px">
-              <input type="password" id="mcp-token" class="form-input" style="width:100%" placeholder="Token" autocomplete="off">
-              <details style="margin-top:4px"><summary class="settings-hint" style="cursor:pointer">進階：伺服器要求其他標頭名稱（例如 X-API-Key）</summary>
-                <input type="text" id="mcp-header" class="form-input" style="width:200px;margin-top:4px" placeholder="Authorization" autocomplete="off">
-              </details>
-            </div>
-            <div style="display:flex;gap:6px;flex-wrap:wrap">
-              <button type="button" id="mcp-add-btn" class="topbar-action-btn primary">新增並連線</button>
-            </div>
-            <p id="mcp-status" class="settings-hint" style="min-height:18px"></p>
+          <div class="settings-card" style="margin-top:10px">
+            <div class="form-label" style="margin-bottom:4px">選工具規則（注入系統提示）</div>
+            <textarea id="tp-rule" class="form-textarea" rows="5" maxlength="4000"></textarea>
+            <p class="settings-hint" style="margin:4px 0">與預設相同時會隨可用工具自動更新；修改後就固定使用你的文字。各 Agent 可另外覆寫。</p>
+            <button type="button" id="tp-rule-reset" class="topbar-action-btn">還原預設</button>
           </div>
-          <div class="settings-card" id="doc-tools-card" style="margin-top:14px">
-            <div class="form-label" style="margin-bottom:6px">文件工具</div>
-            <label style="display:flex;align-items:center;gap:6px;cursor:pointer">
-              <input type="checkbox" id="doc-tools-toggle"> 讓模型使用文件工具（讀取免確認，寫入需確認）
-            </label>
-            <p class="settings-hint" style="margin:4px 0 0">開啟後，模型可自行列出、搜尋、讀取知識庫文件；新增或修改文件前會先顯示確認卡，你按「允許」才會儲存。</p>
-            <p id="doc-tools-status" class="settings-hint" style="min-height:18px"></p>
+          <div class="settings-card" style="margin-top:10px">
+            <div class="form-label" style="margin-bottom:4px">工具分類與優先順序</div>
+            <p class="settings-hint" style="margin:0 0 6px">越上面越優先。分類選「自動」時依名稱與說明判斷。MCP 伺服器的分類會套用到它的所有工具（個別工具的設定優先）。</p>
+            <div id="tp-tools" class="tp-tools"></div>
           </div>
-          <div class="settings-card" id="web-tools-card" style="margin-top:14px">
-            <div class="form-label" style="margin-bottom:6px">網路搜尋工具</div>
-            <label style="display:flex;align-items:center;gap:6px;cursor:pointer">
-              <input type="checkbox" id="web-tools-toggle"> 讓模型自行搜尋網路（web__search，免確認）
-            </label>
-            <p class="settings-hint" style="margin:4px 0 0">需先在「網頁搜尋」設定 Jina 或 Tavily 的 Key。開啟後，即使輸入框的「網路搜尋」沒開，模型需要即時資訊時也能自己搜尋並附上來源。</p>
-            <p id="web-tools-status" class="settings-hint" style="min-height:18px"></p>
+          <div class="settings-actions" style="display:flex;gap:6px;flex-wrap:wrap;margin-top:10px">
+            <button type="button" id="tp-save-btn" class="topbar-action-btn primary">儲存工具規則</button>
           </div>
+          <p id="tp-status" class="settings-hint" style="min-height:18px"></p>
         </div>
 
         <div id="pane-plan" class="settings-pane">
@@ -2054,10 +2204,17 @@ body:has(.art-panel.open) .tap-builder-pill { width: 32px; padding: 0; justify-c
     String(text || '').split(/[,\n]/).forEach(function(s) { s = s.trim(); if (s && !seen[s] && s.length <= 200) { seen[s] = true; out.push(s); } });
     return out.slice(0, 200);
   }
+  // ── 供應商面板：上方列出全部供應商（卡片），點選後在下方編輯連線與管理模型 ─────────────
+  // provEditingId：'' ＝沒有打開編輯；'__new' ＝新增中；其他＝編輯中的供應商 id
+  var provEditingId = '';
+  // 模型管理器狀態：chat／embed 為已加入的模型 {model_id, display_name, enabled, caps}；available 為「抓取模型」結果
+  var MM = { pid: '', chat: [], embed: [], available: [], checked: {}, fetched: false };
+  var CAP_LABEL = { vision: '👁 視覺', tools: '🛠 工具', reasoning: '🧠 推理' };
+  var CAP_SRC = { meta: '供應商資料', heuristic: '名稱推測', probe: '已測試', manual: '手動' };
   function providerFormValues() {
     var get = function(id) { var el = document.getElementById(id); return el ? el.value.trim() : ''; };
     var clr = document.getElementById('provider-clear-key');
-    return { name: get('provider-name'), baseUrl: get('provider-base'), apiKey: get('provider-key'), model: get('provider-model'), embedModels: get('provider-embed-models'), clearKey: !!(clr && clr.checked) };
+    return { name: get('provider-name'), baseUrl: get('provider-base'), apiKey: get('provider-key'), clearKey: !!(clr && clr.checked) };
   }
   function setProviderStatus(text, bad) {
     var el = document.getElementById('provider-status');
@@ -2066,53 +2223,114 @@ body:has(.art-panel.open) .tap-builder-pill { width: 32px; padding: 0; justify-c
     el.style.color = bad ? 'var(--red)' : 'var(--green)';
   }
   function editingProviderId() {
-    var sel = document.getElementById('provider-active-select');
-    return sel && sel.value !== '__new' ? sel.value : '';
+    return provEditingId && provEditingId !== '__new' ? provEditingId : '';
+  }
+  function serverProviderRaw(id) {
+    for (var i = 0; i < SERVER_PROVIDERS.length; i++) if (SERVER_PROVIDERS[i].id === id) return SERVER_PROVIDERS[i];
+    return null;
+  }
+  function providerHost(url) { try { return new URL(url).host; } catch(e) { return String(url || ''); } }
+  function renderProviderList() {
+    var box = document.getElementById('provider-list');
+    if (!box) return;
+    var list = readProviders();
+    if (!list.length) { box.innerHTML = '<p class="settings-hint" style="margin:4px 0">尚未新增任何供應商。按「＋ 新增供應商」開始。</p>'; return; }
+    var dbCount = list.filter(function(p) { return !p.readonly; }).length;
+    var dbIdx = 0;
+    box.innerHTML = list.map(function(p) {
+      var raw = serverMode() ? serverProviderRaw(p.id) : null;
+      var enabled = !raw || raw.enabled !== false;
+      var nChat = serverMode() ? ((raw && raw.models) || []).length : (p.models && p.models.length ? p.models.length : (p.model ? 1 : 0));
+      var nEmbed = serverMode() ? ((raw && raw.embed_models) || []).length : 0;
+      var key = p.readonly ? (p.hasKey ? 'Key：環境變數' : '無 Key') : serverMode() ? (p.hasKey ? 'Key ' + (p.keyHint || '已設定') : '無 Key') : (p.apiKey ? 'Key 已設定' : '無 Key');
+      var tags = (p.readonly ? '<span class="prov-tag">環境變數</span>' : '') + (serverMode() && p.id === selectedProviderId ? '<span class="prov-tag">使用中</span>' : '');
+      var actions = '';
+      if (!p.readonly && serverMode()) {
+        var i = dbIdx++;
+        actions = '<label class="settings-hint" title="停用後不會出現在模型選單" style="display:flex;align-items:center;gap:4px;margin:0"><input type="checkbox" data-prov-toggle="' + escapeHtml(p.id) + '"' + (enabled ? ' checked' : '') + '>啟用</label>' +
+          '<button type="button" class="topbar-action-btn" data-prov-move="' + escapeHtml(p.id) + '" data-dir="-1" title="往前移"' + (i === 0 ? ' disabled' : '') + '>↑</button>' +
+          '<button type="button" class="topbar-action-btn" data-prov-move="' + escapeHtml(p.id) + '" data-dir="1" title="往後移"' + (i === dbCount - 1 ? ' disabled' : '') + '>↓</button>';
+      }
+      return '<div class="prov-card' + (p.id === provEditingId ? ' active' : '') + (enabled ? '' : ' off') + '" role="listitem" data-provider-id="' + escapeHtml(p.id) + '" tabindex="0">' +
+        '<div class="prov-card-main"><div class="prov-card-name">' + escapeHtml(p.name || providerHost(p.baseUrl)) + ' ' + tags + '</div>' +
+        '<div class="prov-card-sub">' + escapeHtml(providerHost(p.baseUrl)) + '　·　' + escapeHtml(key) + '　·　' + nChat + ' 個聊天模型' + (nEmbed ? '、' + nEmbed + ' 個嵌入模型' : '') + '</div></div>' +
+        '<div class="prov-card-actions">' + actions + '</div></div>';
+    }).join('');
+  }
+  function capsOf(m) { return m && m.caps ? m.caps : { vision: false, tools: true, reasoning: true, effort: '', source: 'heuristic' }; }
+  function mmLoadFrom(p, keepAvailable) {
+    if (!keepAvailable) {
+      MM.available = []; MM.checked = {}; MM.fetched = false;
+      var av = document.getElementById('mm-available'); if (av) av.hidden = true;
+    }
+    MM.pid = p ? p.id : '';
+    if (!p) { MM.chat = []; MM.embed = []; return; }
+    if (serverMode()) {
+      var raw = serverProviderRaw(p.id) || {};
+      MM.chat = (raw.models || []).map(function(m) { return { model_id: m.model_id, display_name: m.display_name || '', enabled: m.enabled !== false, caps: m.caps || null }; });
+      MM.embed = (raw.embed_models || []).map(function(m) { return { model_id: m.model_id, display_name: m.display_name || '', enabled: m.enabled !== false }; });
+    } else {
+      var ids = p.models && p.models.length ? p.models : (p.model ? [p.model] : []);
+      MM.chat = ids.map(function(id) { return { model_id: id, display_name: '', enabled: true }; });
+      MM.embed = [];
+    }
   }
   function loadProviderForm(id) {
-    var p = id ? providerById(id) : null;
+    var p = id && id !== '__new' ? providerById(id) : null;
+    var detail = document.getElementById('provider-detail');
+    if (detail) detail.hidden = !id;
     var set = function(elId, value) { var el = document.getElementById(elId); if (el) el.value = value || ''; };
     set('provider-name', p ? p.name : '');
     set('provider-base', p ? p.baseUrl : '');
     set('provider-key', serverMode() ? '' : (p ? p.apiKey : ''));
-    set('provider-model', p ? (serverMode() ? (p.models || []).join(', ') : p.model) : '');
-    set('provider-embed-models', p && serverMode() ? (p.embedModels || []).join(', ') : '');
     var ro = !!(p && p.readonly);
-    ['provider-name', 'provider-base', 'provider-key', 'provider-model', 'provider-embed-models'].forEach(function(elId) {
-      var el = document.getElementById(elId); if (el) el.readOnly = ro;
-    });
-    ['provider-save-btn', 'provider-delete-btn'].forEach(function(elId) { var el = document.getElementById(elId); if (el) el.disabled = ro; });
+    ['provider-name', 'provider-base', 'provider-key'].forEach(function(elId) { var el = document.getElementById(elId); if (el) el.readOnly = ro; });
+    ['provider-save-btn', 'provider-delete-btn', 'mm-manual-add', 'mm-manual-id', 'mm-add-selected', 'mm-add-selected-embed'].forEach(function(elId) { var el = document.getElementById(elId); if (el) el.disabled = ro; });
+    var del = document.getElementById('provider-delete-btn'); if (del) del.hidden = !p;
+    ['provider-up-btn', 'provider-down-btn'].forEach(function(elId) { var el = document.getElementById(elId); if (el) el.hidden = !p || ro || !serverMode(); });
     var note = document.getElementById('provider-env-note');
-    if (note) { note.style.display = ro ? '' : 'none'; note.textContent = ro ? (p.note || '由環境變數管理') + '：要修改請到部署平台的 PROVIDER_N_* 環境變數，Key 不會傳到瀏覽器。' : ''; }
+    if (note) { note.style.display = ro ? '' : 'none'; note.textContent = ro ? (p.note || '由環境變數管理') + '：要修改連線或模型清單請到部署平台的 PROVIDER_N_* 環境變數，Key 不會傳到瀏覽器；模型能力（👁／🛠／🧠）仍可在下方調整。' : ''; }
     var keyEl = document.getElementById('provider-key');
     if (keyEl) keyEl.placeholder = ro ? (p.hasKey ? '由環境變數提供' : '未設定 Key') : serverMode() && p ? (p.hasKey ? ('已加密保存（' + p.keyHint + '），留空表示不變') : '未設定 Key（可留空）') : 'sk-…（自建模型可留空）';
     var clr = document.getElementById('provider-clear-key');
     if (clr) { clr.checked = false; clr.disabled = ro || !(serverMode() && p && p.hasKey); }
-    setProviderStatus(ro ? ('由環境變數管理：' + (p.name || p.baseUrl)) : p ? ('編輯中：' + (p.name || p.baseUrl)) : '新增供應商', false);
+    var title = document.getElementById('provider-detail-title');
+    if (title) title.textContent = p ? (p.name || p.baseUrl) : '新增供應商';
+    var embedOpt = document.querySelector('#mm-manual-kind option[value="embed"]'); if (embedOpt) embedOpt.disabled = !serverMode();
+    mmLoadFrom(p);
+    renderModelManager();
+    setProviderStatus(ro ? ('由環境變數管理：' + (p.name || p.baseUrl)) : p ? ('編輯中：' + (p.name || p.baseUrl)) : (id ? '新增供應商：填好連線資料、加入模型後按「儲存」' : ''), false);
     var errEl = document.getElementById('provider-env-errors');
     if (errEl) {
       errEl.style.display = ENV_PROVIDER_ERRORS.length ? '' : 'none';
       errEl.textContent = ENV_PROVIDER_ERRORS.length ? '環境變數供應商設定有誤（已略過）：' + ENV_PROVIDER_ERRORS.map(function(e) { return e.error; }).join('；') : '';
     }
   }
+  function openProvider(id) {
+    provEditingId = id || '';
+    renderProviderList();
+    loadProviderForm(provEditingId);
+    var d = document.getElementById('provider-detail');
+    if (d && provEditingId && d.scrollIntoView) { try { d.scrollIntoView({ block: 'nearest' }); } catch(e) {} }
+  }
+  // 舊名稱保留：其他程式（loadServerProviders 等）在資料更新後呼叫
   function refreshProviderSelect() {
-    var sel = document.getElementById('provider-active-select');
-    if (!sel) return;
     var list = readProviders();
-    var keep = sel.value;
-    var active = serverMode() ? selectedProviderId : (localStorage.getItem(PROVIDER_ACTIVE_KEY) || (list[0] && list[0].id) || '');
-    sel.innerHTML = list.map(function(p) {
-      return '<option value="' + escapeHtml(p.id) + '">' + escapeHtml(p.name || p.baseUrl) + (p.readonly ? '（環境變數）' : '') + '</option>';
-    }).join('') + '<option value="__new">＋ 新增供應商</option>';
-    var want = list.some(function(p) { return p.id === keep; }) ? keep : active;
-    sel.value = list.some(function(p) { return p.id === want; }) ? want : (list[0] ? list[0].id : '__new');
-    loadProviderForm(sel.value === '__new' ? '' : sel.value);
+    if (provEditingId && provEditingId !== '__new' && !list.some(function(p) { return p.id === provEditingId; })) provEditingId = '';
+    renderProviderList();
+    var id = editingProviderId();
+    if (id && MM.pid === id) {
+      // 同一個供應商的資料更新（例如加入模型、改能力）：只更新模型清單，保留表單輸入與抓取結果
+      mmLoadFrom(providerById(id), true);
+      renderModelManager();
+      return;
+    }
+    loadProviderForm(provEditingId);
   }
   // 供應商排序：只調整資料庫中的供應商（環境變數供應商唯讀），把 sort_order 依新順序重寫
-  async function moveProvider(delta) {
-    var sel = document.getElementById('provider-active-select');
-    var id = sel ? sel.value : '';
-    if (!serverMode() || !id || id === '__new') return;
+  async function moveProvider(delta, pid) {
+    var id = pid || editingProviderId();
+    if (!serverMode() || !id) return;
     var db = SERVER_PROVIDERS.filter(function(p) { return !p.readonly && p.source !== 'env'; });
     var i = -1;
     for (var k = 0; k < db.length; k++) if (db[k].id === id) i = k;
@@ -2125,25 +2343,250 @@ body:has(.art-panel.open) .tap-builder-pill { width: 32px; padding: 0; justify-c
         if (db[n].sort_order !== n) await storeFetch('PATCH', '/api/providers/' + encodeURIComponent(db[n].id), { sort_order: n });
       }
       await loadServerProviders();
-      if (sel) { sel.value = id; loadProviderForm(id); }
       setProviderStatus('已調整順序', false);
     } catch (e) { setProviderStatus(e.message || '排序失敗', true); }
   }
+  async function toggleProviderEnabled(id, on) {
+    try {
+      await storeFetch('PATCH', '/api/providers/' + encodeURIComponent(id), { enabled: !!on });
+      await loadServerProviders();
+      setProviderStatus(on ? '已啟用' : '已停用（不會出現在模型選單）', false);
+    } catch(e) { setProviderStatus(e.message || '儲存失敗', true); renderProviderList(); }
+  }
+  function mmModelsBody() {
+    var pack = function(list) { return list.map(function(m) { return { model_id: m.model_id, display_name: m.display_name || null, enabled: m.enabled !== false }; }); };
+    return { models: pack(MM.chat), embed_models: pack(MM.embed) };
+  }
+  // 已存在的資料庫供應商：模型變更立即寫回；新增中：等按「儲存」一起送出
+  async function mmPersist(msg) {
+    renderModelManager();
+    var id = editingProviderId();
+    var p = id ? providerById(id) : null;
+    if (!p || p.readonly) { if (!p) setProviderStatus('記得按「儲存」建立供應商。', false); return; }
+    if (!serverMode()) {
+      var list = readProviders();
+      for (var i = 0; i < list.length; i++) if (list[i].id === id) { list[i].models = MM.chat.map(function(m) { return m.model_id; }); list[i].model = list[i].models[0] || ''; ensureModel(list[i].model); }
+      writeProviders(list);
+      renderProviderList();
+      setProviderStatus(msg || '已更新模型清單', false);
+      return;
+    }
+    try {
+      await storeFetch('PUT', '/api/providers/' + encodeURIComponent(id) + '/models', mmModelsBody());
+      await loadServerProviders();
+      setProviderStatus(msg || '已更新模型清單', false);
+    } catch(e) { setProviderStatus(e.message || '儲存模型失敗', true); }
+  }
+  function capBadges(m, kindChat, editable) {
+    if (!kindChat || !serverMode()) return '';
+    var c = capsOf(m);
+    return ['vision', 'tools', 'reasoning'].map(function(k) {
+      var on = k === 'vision' ? !!c.vision : c[k] !== false;
+      return '<button type="button" class="cap-badge' + (on ? ' on' : '') + (editable ? '' : ' static') + '"' + (editable ? ' data-cap="' + k + '" data-model-id="' + escapeHtml(m.model_id) + '"' : ' tabindex="-1"') + ' title="' + (on ? '支援' : '不支援') + '（' + (CAP_SRC[c.source] || c.source || '') + '）' + (editable ? '，點一下切換' : '') + '">' + CAP_LABEL[k] + (on ? '' : ' ✕') + '</button>';
+    }).join('');
+  }
+  function renderModelManager() {
+    var box = document.getElementById('mm-added');
+    if (!box) return;
+    var id = editingProviderId();
+    var p = id ? providerById(id) : null;
+    var ro = !!(p && p.readonly);
+    var canCaps = serverMode() && !!p; // 能力存在伺服器：新增中的供應商先儲存才能調整
+    var cnt = document.getElementById('mm-count');
+    if (cnt) cnt.textContent = '（聊天 ' + MM.chat.length + (serverMode() ? '、嵌入 ' + MM.embed.length : '') + '）';
+    var rows = [];
+    MM.chat.forEach(function(m) { rows.push(mmAddedRow(m, 'chat', ro, canCaps)); });
+    MM.embed.forEach(function(m) { rows.push(mmAddedRow(m, 'embed', ro, canCaps)); });
+    box.innerHTML = rows.length ? rows.join('') : '<p class="settings-hint" style="margin:2px 0">還沒有模型：按「抓取模型」從供應商取得清單，或在下方手動輸入模型 ID。</p>';
+    renderAvailableModels();
+  }
+  function mmAddedRow(m, kind, ro, canCaps) {
+    var c = capsOf(m);
+    var mid = escapeHtml(m.model_id);
+    var tools = '';
+    if (kind === 'chat' && serverMode()) {
+      tools += capBadges(m, true, canCaps);
+      if (canCaps) {
+        tools += '<select class="form-input" data-mm-effort="' + mid + '" title="推理強度（只在模型支援推理時送出）">' +
+          [['', '推理：預設'], ['off', '推理：關'], ['low', '推理：低'], ['medium', '推理：中'], ['high', '推理：高']].map(function(o) { return '<option value="' + o[0] + '"' + ((c.effort || '') === o[0] ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select>' +
+          '<button type="button" class="topbar-action-btn" data-mm-probe="vision" data-model-id="' + mid + '" title="送一張紅色小圖給模型，看它能否認出顏色">測試視覺</button>' +
+          '<button type="button" class="topbar-action-btn" data-mm-probe="tools" data-model-id="' + mid + '" title="送一個測試工具，看模型是否回傳工具呼叫">測試工具</button>';
+        tools += '<span class="cap-src">' + escapeHtml(CAP_SRC[c.source] || '') + '</span>';
+      }
+    }
+    if (!ro) {
+      tools += '<label class="settings-hint" style="display:flex;align-items:center;gap:3px;margin:0"><input type="checkbox" data-mm-enable="' + mid + '" data-kind="' + kind + '"' + (m.enabled !== false ? ' checked' : '') + '>啟用</label>' +
+        '<button type="button" class="topbar-action-btn" data-mm-remove="' + mid + '" data-kind="' + kind + '" title="移除這個模型">移除</button>';
+    }
+    return '<div class="mm-row' + (m.enabled === false ? ' off' : '') + '" data-mm-row="' + mid + '">' +
+      '<div class="mm-row-main">' + (ro ? '<div class="mm-row-name">' + escapeHtml(m.display_name || m.model_id) + '</div>'
+        : '<input class="mm-row-name" data-mm-name="' + mid + '" data-kind="' + kind + '" value="' + escapeHtml(m.display_name || '') + '" placeholder="' + mid + '" title="顯示名稱（留空＝用模型 ID）" maxlength="200">') +
+      '<div class="mm-row-id">' + mid + '　<span class="prov-tag">' + (kind === 'embed' ? '嵌入' : '聊天') + '</span></div></div>' +
+      '<div class="mm-row-tools">' + tools + '</div></div>';
+  }
+  function mmHas(id, kind) {
+    var list = kind === 'embed' ? MM.embed : MM.chat;
+    for (var i = 0; i < list.length; i++) if (list[i].model_id === id) return true;
+    return false;
+  }
+  function availableFiltered() {
+    var q = ((document.getElementById('mm-filter') || {}).value || '').trim().toLowerCase();
+    var cap = (document.getElementById('mm-cap-filter') || {}).value || '';
+    var st = (document.getElementById('mm-state-filter') || {}).value || '';
+    return MM.available.filter(function(it) {
+      if (q && (it.id + ' ' + (it.name || '')).toLowerCase().indexOf(q) < 0) return false;
+      var c = it.caps || {};
+      if (cap === 'vision' && !c.vision) return false;
+      if (cap === 'tools' && c.tools === false) return false;
+      if (cap === 'reasoning' && c.reasoning === false) return false;
+      if (cap === 'embed' && !it.embed) return false;
+      var added = mmHas(it.id, 'chat') || mmHas(it.id, 'embed');
+      if (st === 'new' && added) return false;
+      if (st === 'added' && !added) return false;
+      return true;
+    });
+  }
+  function renderAvailableModels() {
+    var wrap = document.getElementById('mm-available');
+    var box = document.getElementById('mm-avail-list');
+    if (!wrap || !box) return;
+    wrap.hidden = !MM.fetched;
+    if (!MM.fetched) return;
+    var id = editingProviderId();
+    var p = id ? providerById(id) : null;
+    var ro = !!(p && p.readonly);
+    var list = availableFiltered();
+    var cnt = document.getElementById('mm-avail-count');
+    if (cnt) cnt.textContent = '供應商共 ' + MM.available.length + ' 個模型，顯示 ' + Math.min(list.length, 300) + ' 個';
+    box.innerHTML = list.length ? list.slice(0, 300).map(function(it) {
+      var mid = escapeHtml(it.id);
+      var inChat = mmHas(it.id, 'chat'), inEmbed = mmHas(it.id, 'embed');
+      var c = it.caps || {};
+      var badges = it.embed ? '<span class="cap-badge static on">嵌入</span>' : ['vision', 'tools', 'reasoning'].map(function(k) {
+        var on = k === 'vision' ? !!c.vision : c[k] !== false;
+        return on ? '<span class="cap-badge static on" title="' + escapeHtml(CAP_SRC[c.source] || '') + '">' + CAP_LABEL[k] + '</span>' : '';
+      }).join('');
+      var btns = ro ? '' : (inChat ? '<span class="prov-tag">已加入聊天</span>' : '<button type="button" class="topbar-action-btn" data-mm-add="chat" data-model-id="' + mid + '">加入聊天</button>') +
+        (serverMode() ? (inEmbed ? '<span class="prov-tag">已加入嵌入</span>' : '<button type="button" class="topbar-action-btn" data-mm-add="embed" data-model-id="' + mid + '">加入嵌入</button>') : '');
+      return '<div class="mm-row">' + (ro ? '' : '<input type="checkbox" data-mm-check="' + mid + '"' + (MM.checked[it.id] ? ' checked' : '') + ' aria-label="勾選 ' + mid + '">') +
+        '<div class="mm-row-main"><div class="mm-row-name">' + escapeHtml(it.name || it.id) + '</div>' + (it.name ? '<div class="mm-row-id">' + mid + '</div>' : '') + '</div>' +
+        '<div class="mm-row-tools">' + badges + btns + '</div></div>';
+    }).join('') : '<p class="settings-hint">沒有符合條件的模型。</p>';
+  }
+  function mmAdd(ids, kind) {
+    var added = 0;
+    ids.forEach(function(id) {
+      id = String(id || '').trim();
+      if (!id || id.length > 200 || mmHas(id, kind)) return;
+      var it = null;
+      for (var i = 0; i < MM.available.length; i++) if (MM.available[i].id === id) it = MM.available[i];
+      var row = { model_id: id, display_name: it && it.name ? it.name : '', enabled: true };
+      if (kind === 'chat') { row.caps = it && it.caps ? { vision: !!it.caps.vision, tools: it.caps.tools !== false, reasoning: it.caps.reasoning !== false, effort: '', source: it.caps.source } : null; MM.chat.push(row); }
+      else MM.embed.push(row);
+      added++;
+    });
+    return added;
+  }
+  async function mmProbe(btn, modelId, kind) {
+    var id = editingProviderId();
+    if (!id || !serverMode()) return;
+    btn.disabled = true;
+    var orig = btn.textContent;
+    btn.textContent = '測試中…';
+    try {
+      var r = await storeFetch('POST', '/api/providers/' + encodeURIComponent(id) + '/models/probe', { model_id: modelId, kind: kind });
+      var label = kind === 'vision' ? '視覺' : '工具呼叫';
+      if (r.supported === true) setProviderStatus(modelId + '：支援' + label + '。' + (r.detail ? '（' + r.detail + '）' : ''), false);
+      else if (r.supported === false) setProviderStatus(modelId + '：不支援' + label + '。' + (r.detail ? '（' + r.detail + '）' : ''), true);
+      else setProviderStatus(modelId + '：無法判斷' + label + '支援（' + (r.detail || '') + '），可手動切換徽章。', true);
+      await loadServerProviders();
+    } catch(e) { setProviderStatus('測試失敗：' + (e.message || ''), true); }
+    finally { btn.disabled = false; btn.textContent = orig; }
+  }
+  async function mmSetCaps(modelId, patch, msg) {
+    var id = editingProviderId();
+    if (!id || !serverMode()) return;
+    try {
+      await storeFetch('PUT', '/api/providers/' + encodeURIComponent(id) + '/models/caps', Object.assign({ model_id: modelId }, patch));
+      await loadServerProviders();
+      setProviderStatus(msg || '已更新模型能力', false);
+    } catch(e) { setProviderStatus(e.message || '儲存失敗', true); }
+  }
+  async function modelManagerClick(ev) {
+    var t = ev.target.closest ? ev.target.closest('button,input') : ev.target;
+    if (!t) return;
+    var mid = t.getAttribute('data-model-id');
+    if (t.hasAttribute('data-cap') && mid) {
+      var k = t.getAttribute('data-cap');
+      var m = null;
+      for (var i = 0; i < MM.chat.length; i++) if (MM.chat[i].model_id === mid) m = MM.chat[i];
+      var c = capsOf(m);
+      var on = k === 'vision' ? !!c.vision : c[k] !== false;
+      var patch = {}; patch[k] = !on;
+      await mmSetCaps(mid, patch, mid + '：' + CAP_LABEL[k] + (on ? ' 已設為不支援' : ' 已設為支援'));
+    } else if (t.hasAttribute('data-mm-probe') && mid) {
+      await mmProbe(t, mid, t.getAttribute('data-mm-probe'));
+    } else if (t.hasAttribute('data-mm-remove')) {
+      var rid = t.getAttribute('data-mm-remove'), kind = t.getAttribute('data-kind');
+      if (kind === 'embed') MM.embed = MM.embed.filter(function(x) { return x.model_id !== rid; });
+      else MM.chat = MM.chat.filter(function(x) { return x.model_id !== rid; });
+      await mmPersist('已移除：' + rid);
+    } else if (t.hasAttribute('data-mm-add') && mid) {
+      if (mmAdd([mid], t.getAttribute('data-mm-add'))) await mmPersist('已加入：' + mid);
+    }
+  }
+  async function modelManagerChange(ev) {
+    var t = ev.target;
+    var id;
+    if ((id = t.getAttribute('data-mm-enable'))) {
+      var list = t.getAttribute('data-kind') === 'embed' ? MM.embed : MM.chat;
+      list.forEach(function(m) { if (m.model_id === id) m.enabled = !!t.checked; });
+      await mmPersist(t.checked ? '已啟用：' + id : '已停用：' + id);
+    } else if ((id = t.getAttribute('data-mm-name'))) {
+      var l2 = t.getAttribute('data-kind') === 'embed' ? MM.embed : MM.chat;
+      l2.forEach(function(m) { if (m.model_id === id) m.display_name = t.value.trim().slice(0, 200); });
+      await mmPersist('已更新顯示名稱');
+    } else if ((id = t.getAttribute('data-mm-effort'))) {
+      await mmSetCaps(id, { effort: t.value }, '已設定推理強度');
+    } else if ((id = t.getAttribute('data-mm-check'))) {
+      if (t.checked) MM.checked[id] = true; else delete MM.checked[id];
+    }
+  }
+  async function addCheckedModels(kind) {
+    var ids = Object.keys(MM.checked);
+    if (!ids.length) { setProviderStatus('請先勾選要加入的模型', true); return; }
+    var n = mmAdd(ids, kind);
+    MM.checked = {};
+    if (n) await mmPersist('已加入 ' + n + ' 個' + (kind === 'embed' ? '嵌入' : '聊天') + '模型');
+    else { renderModelManager(); setProviderStatus('勾選的模型都已加入', false); }
+  }
+  async function addManualModel() {
+    var el = document.getElementById('mm-manual-id');
+    var kindEl = document.getElementById('mm-manual-kind');
+    var ids = parseModelList(el ? el.value : '');
+    if (!ids.length) { setProviderStatus('請輸入模型 ID', true); return; }
+    var kind = kindEl && kindEl.value === 'embed' && serverMode() ? 'embed' : 'chat';
+    var n = mmAdd(ids, kind);
+    if (el) el.value = '';
+    if (n) await mmPersist('已加入：' + ids.join('、'));
+    else setProviderStatus('這些模型已在清單中', false);
+  }
   async function saveProvider() {
     var v = providerFormValues();
-    var editing = editingProviderId() ? providerById(editingProviderId()) : null;
+    var currentId = editingProviderId();
+    var editing = currentId ? providerById(currentId) : null;
     if (editing && editing.readonly) { setProviderStatus('此供應商由環境變數管理，無法在這裡修改', true); return; }
     if (!v.name) v.name = '供應商';
     if (!/^https:\/\//i.test(v.baseUrl)) { setProviderStatus('Base URL 必須是 HTTPS', true); return; }
     try { new URL(v.baseUrl); } catch(e) { setProviderStatus('Base URL 格式不正確', true); return; }
-    var models = parseModelList(v.model);
-    var embedModels = serverMode() ? parseModelList(v.embedModels) : [];
-    if (!models.length && !embedModels.length) { setProviderStatus('請填寫至少一個聊天模型或嵌入模型 ID（多個以逗號分隔）', true); return; }
-    if (!serverMode() && !models.length) { setProviderStatus('請填寫至少一個模型 ID（多個以逗號分隔）', true); return; }
+    // 輸入框還有沒按「加入」的模型 ID：一起加入
+    var pendingEl = document.getElementById('mm-manual-id');
+    if (pendingEl && pendingEl.value.trim()) { mmAdd(parseModelList(pendingEl.value), (document.getElementById('mm-manual-kind') || {}).value === 'embed' && serverMode() ? 'embed' : 'chat'); pendingEl.value = ''; renderModelManager(); }
+    if (!serverMode() && !MM.chat.length) { setProviderStatus('請加入至少一個模型（按「抓取模型」或手動輸入）', true); return; }
     // API Key 可以留空：自建模型或不需驗證的相容閘道。
     if (serverMode()) {
-      var currentId = editingProviderId();
-      var body = { name: v.name, base_url: v.baseUrl.replace(/\/+$/, ''), models: models, embed_models: embedModels };
+      var body = { name: v.name, base_url: v.baseUrl.replace(/\/+$/, '') };
+      if (!currentId) Object.assign(body, mmModelsBody());
       if (v.apiKey) body.api_key = v.apiKey;
       else if (currentId && v.clearKey) { body.api_key = ''; body.clear_key = true; }
       setProviderStatus('儲存中…', false);
@@ -2151,28 +2594,27 @@ body:has(.art-panel.open) .tap-builder-pill { width: 32px; padding: 0; justify-c
         var r = currentId ? await storeFetch('PATCH', '/api/providers/' + encodeURIComponent(currentId), body)
                           : await storeFetch('POST', '/api/providers', body);
         var saved = r.provider;
-        var sel = document.getElementById('provider-active-select');
-        if (sel && saved) { sel.innerHTML += '<option value="' + escapeHtml(saved.id) + '"></option>'; sel.value = saved.id; }
+        if (saved) provEditingId = saved.id;
         await loadServerProviders();
-        if (saved && models.length) setModel(saved.id + '|' + models[0]);
+        if (saved && !currentId && saved.models && saved.models.length && !selectedModel) setModel(saved.id + '|' + saved.models[0].model_id);
         var keyEl = document.getElementById('provider-key'); if (keyEl) keyEl.value = '';
-        setProviderStatus('已儲存：' + v.name + (saved && saved.has_key ? '（Key 已加密）' : '（無 Key）'), false);
+        setProviderStatus('已儲存：' + v.name + (saved && saved.has_key ? '（Key 已加密）' : '（無 Key）') + (saved && !saved.models.length && !saved.embed_models.length ? '。接著按「抓取模型」加入模型。' : ''), false);
       } catch(e) { setProviderStatus(e && e.message ? e.message : '儲存失敗', true); }
       return;
     }
     var list = readProviders();
-    var lid = editingProviderId();
-    var existing = lid ? providerById(lid) : null;
-    var item = { id: existing ? existing.id : ('p' + Date.now()), name: v.name, baseUrl: v.baseUrl.replace(/\/+$/, ''), apiKey: v.apiKey, model: models[0] };
+    var existing = currentId ? providerById(currentId) : null;
+    var ids = MM.chat.map(function(m) { return m.model_id; });
+    var item = { id: existing ? existing.id : ('p' + Date.now()), name: v.name, baseUrl: v.baseUrl.replace(/\/+$/, ''), apiKey: v.apiKey, model: ids[0], models: ids };
     if (existing) {
       for (var i = 0; i < list.length; i++) if (list[i].id === existing.id) list[i] = item;
     } else list.push(item);
     writeProviders(list);
     localStorage.setItem(PROVIDER_ACTIVE_KEY, item.id);
-    ensureModel(item.model);
-    var lsel = document.getElementById('provider-active-select');
-    if (lsel) lsel.value = item.id;
+    ids.forEach(ensureModel);
+    provEditingId = item.id;
     setModel(item.model);
+    renderProviderList();
     setProviderStatus('已儲存：' + item.name, false);
   }
   async function deleteProvider() {
@@ -2183,6 +2625,7 @@ body:has(.art-panel.open) .tap-builder-pill { width: 32px; padding: 0; justify-c
     if (!confirm('刪除這個供應商設定？')) return;
     if (serverMode()) {
       try { await storeFetch('DELETE', '/api/providers/' + encodeURIComponent(id)); } catch(e) { setProviderStatus(e.message || '刪除失敗', true); return; }
+      provEditingId = '';
       await loadServerProviders();
       setProviderStatus('已刪除', false);
       return;
@@ -2190,9 +2633,11 @@ body:has(.art-panel.open) .tap-builder-pill { width: 32px; padding: 0; justify-c
     var list = readProviders().filter(function(p) { return p.id !== id; });
     writeProviders(list);
     localStorage.setItem(PROVIDER_ACTIVE_KEY, list[0] ? list[0].id : '');
+    provEditingId = '';
     refreshProviderSelect();
     setProviderStatus('已刪除', false);
   }
+  // 測試連線（apply=false）或抓取模型清單（apply=true，顯示在可搜尋的清單中供勾選加入）
   async function fetchProviderModels(apply) {
     var v = providerFormValues();
     var currentId = editingProviderId();
@@ -2210,32 +2655,62 @@ body:has(.art-panel.open) .tap-builder-pill { width: 32px; padding: 0; justify-c
         data = await res.json().catch(function() { return {}; });
         if (!res.ok) throw new Error(data.message || data.error || ('HTTP ' + res.status));
       }
-      var models = Array.isArray(data.models) ? data.models : [];
-      var list = document.getElementById('provider-model-list');
-      if (list) list.innerHTML = models.map(function(m) { return '<option value="' + escapeHtml(m) + '"></option>'; }).join('');
-      if (apply && models.length && !ro) {
-        var input = document.getElementById('provider-model');
-        if (input) input.value = serverMode() ? models.slice(0, 50).join(', ') : models[0];
+      var items = Array.isArray(data.items) ? data.items : (Array.isArray(data.models) ? data.models : []).map(function(id) { return { id: id, name: '', caps: null, embed: /embed/i.test(id) }; });
+      if (apply) {
+        MM.available = items; MM.checked = {}; MM.fetched = true;
+        renderModelManager();
+        // 中繼資料能力已由伺服器記下：重新整理已加入模型的徽章
+        if (serverMode() && currentId) { try { await loadServerProviders(); } catch(e) {} }
       }
-      setProviderStatus('連線成功，取得 ' + models.length + ' 個模型' + (ro ? '（環境變數供應商的模型清單請改 PROVIDER_N_MODELS / PROVIDER_N_EMBED_MODELS）' : apply && serverMode() && models.length ? '，可刪掉不需要的再儲存' : ''), false);
+      setProviderStatus('連線成功，取得 ' + items.length + ' 個模型' + (apply ? (ro ? '（環境變數供應商的模型清單請改 PROVIDER_N_MODELS / PROVIDER_N_EMBED_MODELS）' : '，在下方搜尋、篩選並勾選要加入的模型') : ''), false);
     } catch(e) {
       setProviderStatus(e && e.message ? e.message : '連線失敗', true);
     }
   }
   function initProviderUI() {
     refreshProviderSelect();
-    var sel = document.getElementById('provider-active-select');
-    if (sel) sel.addEventListener('change', function() { loadProviderForm(this.value === '__new' ? '' : this.value); });
     var bind = function(id, fn) { var el = document.getElementById(id); if (el) el.addEventListener('click', fn); };
+    var list = document.getElementById('provider-list');
+    if (list) {
+      list.addEventListener('click', function(ev) {
+        var t = ev.target;
+        var mv = t.closest && t.closest('[data-prov-move]');
+        if (mv) { ev.stopPropagation(); moveProvider(Number(mv.getAttribute('data-dir')) || 0, mv.getAttribute('data-prov-move')); return; }
+        if (t.hasAttribute && (t.hasAttribute('data-prov-toggle') || (t.closest && t.closest('label')))) return;
+        var card = t.closest && t.closest('[data-provider-id]');
+        if (card) openProvider(card.getAttribute('data-provider-id'));
+      });
+      list.addEventListener('change', function(ev) {
+        var id = ev.target.getAttribute && ev.target.getAttribute('data-prov-toggle');
+        if (id) toggleProviderEnabled(id, ev.target.checked);
+      });
+      list.addEventListener('keydown', function(ev) {
+        if (ev.key !== 'Enter' && ev.key !== ' ') return;
+        var card = ev.target.getAttribute && ev.target.getAttribute('data-provider-id');
+        if (card) { ev.preventDefault(); openProvider(card); }
+      });
+    }
     bind('provider-up-btn', function() { moveProvider(-1); });
     bind('provider-down-btn', function() { moveProvider(1); });
-    bind('provider-new-btn', function() { var sel = document.getElementById('provider-active-select'); if (sel) sel.value = '__new'; loadProviderForm(''); });
+    bind('provider-new-btn', function() { openProvider('__new'); var n = document.getElementById('provider-name'); if (n && n.focus) n.focus(); });
+    bind('provider-back-btn', function() { openProvider(''); });
     bind('provider-save-btn', saveProvider);
     bind('provider-delete-btn', deleteProvider);
     bind('provider-test-btn', function() { fetchProviderModels(false); });
     bind('provider-models-btn', function() { fetchProviderModels(true); });
+    bind('mm-manual-add', addManualModel);
+    bind('mm-add-selected', function() { addCheckedModels('chat'); });
+    bind('mm-add-selected-embed', function() { addCheckedModels('embed'); });
+    var manual = document.getElementById('mm-manual-id');
+    if (manual) manual.addEventListener('keydown', function(ev) { if (ev.key === 'Enter') { ev.preventDefault(); addManualModel(); } });
+    var mmBox = document.getElementById('model-manager');
+    if (mmBox) { mmBox.addEventListener('click', modelManagerClick); mmBox.addEventListener('change', modelManagerChange); }
+    ['mm-filter', 'mm-cap-filter', 'mm-state-filter'].forEach(function(id) {
+      var el = document.getElementById(id);
+      if (el) el.addEventListener(id === 'mm-filter' ? 'input' : 'change', renderAvailableModels);
+    });
     var active = activeProvider();
-    if (active) { ensureModel(active.model); if (active.model) setModel(active.model); }
+    if (active) { ensureModel(active.model); (active.models || []).forEach(ensureModel); if (active.model) setModel(active.model); }
   }
   // ── 伺服器儲存（Netlify + Neon）─────────────────────────────────
   // 取代舊 D1 同步：伺服器為主，localStorage 只當快取。
@@ -2297,7 +2772,9 @@ body:has(.art-panel.open) .tap-builder-pill { width: 32px; padding: 0; justify-c
   function chatToServer(id, c) {
     return { id: id, title: String(c.title || '').slice(0, 300), project_id: c.projectId || null, pinned: !!c.pinned, archived: !!c.archived,
       messages: (c.messages || []).map(function(m) {
-        return { role: m.role === 'ai' ? 'assistant' : m.role, content: m.content || '', sources: m.sources || [], at: m.at, image: m.image && String(m.image).length <= 2000 ? m.image : undefined, mid: m.mid || undefined };
+        var big = m.image && String(m.image).length > 2000;
+        return { role: m.role === 'ai' ? 'assistant' : m.role, content: m.content || '', sources: m.sources || [], at: m.at, image: m.image && !big ? m.image : undefined,
+          attachments: big ? [{ type: 'image', placeholder: true, mime: 'image/jpeg' }] : undefined, mid: m.mid || undefined };
       }) };
   }
   function chatFromServer(sc) {
@@ -2579,7 +3056,7 @@ body:has(.art-panel.open) .tap-builder-pill { width: 32px; padding: 0; justify-c
       var pid = /^[A-Za-z0-9_-]{1,64}$/.test(String(p.id || '')) ? String(p.id) : undefined;
       if (pid && existing[pid]) continue;
       try {
-        await storeFetch('POST', '/api/providers', { id: pid, name: p.name || '供應商', base_url: p.baseUrl, api_key: p.apiKey || '', models: p.model ? [p.model] : [] });
+        await storeFetch('POST', '/api/providers', { id: pid, name: p.name || '供應商', base_url: p.baseUrl, api_key: p.apiKey || '', models: Array.isArray(p.models) && p.models.length ? p.models : (p.model ? [p.model] : []) });
         n++;
       } catch(e) { failed++; }
     }
@@ -2598,6 +3075,7 @@ body:has(.art-panel.open) .tap-builder-pill { width: 32px; padding: 0; justify-c
       await loadServerProviders();
       if (await importLocalProviders()) await loadServerProviders();
     } catch(e) { setProviderStatus('讀取供應商失敗：' + (e && e.message ? e.message : ''), true); }
+    await loadAgentsForComposer();
     await pushSync();
     if (serverFilesEnabled) refreshServerFiles();
     loadSkills();
@@ -2606,7 +3084,7 @@ body:has(.art-panel.open) .tap-builder-pill { width: 32px; padding: 0; justify-c
   function syncNow() {
     if (!syncMeta.enabled) { setSyncStatus('此部署未設定伺服器儲存', true); return; }
     setSyncStatus('同步中…', false);
-    pullSync().then(function() { return loadServerProviders(); }).then(function() { return pushSync(); });
+    pullSync().then(function() { return loadServerProviders(); }).then(function() { return loadAgentsForComposer(); }).then(function() { return pushSync(); });
   }
 
   // ── 檔案上傳（第三階段）──────────────────────────────────────
@@ -3255,6 +3733,328 @@ body:has(.art-panel.open) .tap-builder-pill { width: 32px; padding: 0; justify-c
         mcpReplace(r2.server);
       }
     } catch(e) { p5Status('mcp-status', '儲存失敗：' + (e.message || ''), true); }
+  }
+  // ── Agent／角色（settings.agents、active_agent；權限由伺服器執行）──────────────────────
+  var AGENTS = [];                         // /api/agents 的合併清單（內建＋覆寫、自訂）
+  var AGENTS_SETTING = { overrides: {}, custom: [] }; // 原始設定（儲存時整份送回）
+  var AGENT_TOOLS = { tools: [], servers: [] };       // 工具與 MCP 伺服器（個別權限用）
+  var agentEditingId = '';                 // '' 未編輯；其他＝編輯中的 Agent id（新增時先建立自訂 Agent）
+  var PERM_GROUP_LABEL = { web: '網路搜尋（web__search）', fetch: '讀取網頁（fetch 類工具）', docs_read: '文件工具：讀取', docs_write: '文件工具：寫入（新增／修改／刪除／建立資料夾）', mcp: '其他 MCP 工具' };
+  var PERM_LABEL = { auto: '自動執行', ask: '每次詢問', deny: '禁止' };
+  function agentLang() { try { return (window.TA && TA.lang) ? TA.lang() : 'zh-TW'; } catch(e) { return 'zh-TW'; } }
+  function agentById(id) { for (var i = 0; i < AGENTS.length; i++) if (AGENTS[i].id === id) return AGENTS[i]; return null; }
+  // 舊版本機「自訂角色」文字：第一次載入伺服器 Agent 時轉成自訂 Agent（只做一次）
+  async function migrateLegacyCustomRole() {
+    var text = '', role = '';
+    try { role = localStorage.getItem('ta_prompt_role') || ''; text = (localStorage.getItem('ta_prompt_role_custom') || '').trim(); } catch(e) {}
+    if (!text || localStorage.getItem('ta_custom_role_migrated') === '1') return false;
+    var id = 'legacy-custom';
+    if (!AGENTS_SETTING.custom.some(function(c) { return c.id === id; })) {
+      AGENTS_SETTING.custom.push({ id: id, name: '自訂角色', icon: '✨', prompt: text.slice(0, 8000), permissions: {} });
+      try {
+        var r = await storeFetch('PUT', '/api/agents', { custom: AGENTS_SETTING.custom, lang: agentLang(), active_agent: role === 'custom' ? id : undefined });
+        try { localStorage.setItem('ta_custom_role_migrated', '1'); if (role === 'custom') localStorage.setItem('ta_prompt_role', id); } catch(e) {}
+        applyAgentsPayload(r, true);
+        return true;
+      } catch(e) { return false; }
+    }
+    return false;
+  }
+  function applyAgentsPayload(r, skipMigrate) {
+    AGENTS = Array.isArray(r.agents) ? r.agents : [];
+    AGENTS_SETTING = r.setting && typeof r.setting === 'object' ? r.setting : { overrides: {}, custom: [] };
+    if (!AGENTS_SETTING.overrides) AGENTS_SETTING.overrides = {};
+    if (!Array.isArray(AGENTS_SETTING.custom)) AGENTS_SETTING.custom = [];
+    // 輸入框角色選單與專案預設角色改用伺服器清單
+    if (window.TAP && TAP.setAgents) TAP.setAgents(AGENTS, r.active_agent);
+    else window.TA_PENDING_AGENTS = { agents: AGENTS, active: r.active_agent };
+    if (!skipMigrate) migrateLegacyCustomRole();
+  }
+  async function loadAgentsForComposer() {
+    if (!serverMode()) return;
+    try { applyAgentsPayload(await storeFetch('GET', '/api/agents?lang=' + encodeURIComponent(agentLang()))); } catch(e) {}
+  }
+  // 輸入框切換角色：記到伺服器（跨裝置），有預設模型就切換過去
+  window.TA_AGENT_CHANGED = function(id) {
+    if (!serverMode()) return;
+    storeFetch('PUT', '/api/agents', { active_agent: id }).catch(function() {});
+    var a = agentById(id);
+    if (a && a.model && findModel(a.model.provider_id, a.model.model_id)) setModel(a.model.provider_id + '|' + a.model.model_id);
+    renderAgentList();
+  };
+  window.TA_OPEN_AGENTS = function() { openSettingsModal('pane-agents'); };
+  function setAgentStatus(text, bad) { p5Status('agent-status', text, !!bad); }
+  function permSummary(a) {
+    var g = (a.permissions && a.permissions.groups) || {};
+    var deny = Object.keys(g).filter(function(k) { return g[k] === 'deny'; }).map(function(k) { return PERM_GROUP_LABEL[k].split('（')[0]; });
+    var auto = Object.keys(g).filter(function(k) { return g[k] === 'auto' && (k === 'docs_write' || k === 'mcp' || k === 'fetch'); }).map(function(k) { return PERM_GROUP_LABEL[k].split('（')[0]; });
+    var out = [];
+    if (deny.length) out.push('禁止：' + deny.join('、'));
+    if (auto.length) out.push('自動：' + auto.join('、'));
+    return out.join('　');
+  }
+  function renderAgentList() {
+    var box = document.getElementById('agent-list');
+    if (!box) return;
+    if (!serverMode()) { box.innerHTML = '<p class="settings-hint">需要伺服器儲存（DATABASE_URL）才能管理 Agent 與權限。</p>'; return; }
+    var active = window.TAP && TAP._ && TAP._.currentRoleId ? TAP._.currentRoleId() : '';
+    box.innerHTML = AGENTS.map(function(a) {
+      var tags = '<span class="prov-tag">' + (a.builtin ? '內建' : '自訂') + '</span>' + (a.builtin && a.customized ? '<span class="prov-tag">已修改</span>' : '') +
+        (a.id === active ? '<span class="prov-tag">使用中</span>' : '') + (a.hidden ? '<span class="prov-tag">已隱藏</span>' : '');
+      var sub = [String(a.prompt || '（不加系統提示）').replace(/\s+/g, ' ').slice(0, 60), permSummary(a)].filter(Boolean).join('　·　');
+      return '<div class="prov-card' + (a.id === agentEditingId ? ' active' : '') + (a.hidden ? ' off' : '') + '" role="listitem" tabindex="0" data-agent-id="' + escapeHtml(a.id) + '">' +
+        '<div style="font-size:1.2rem;width:28px;text-align:center">' + escapeHtml(a.icon || '🤖') + '</div>' +
+        '<div class="prov-card-main"><div class="prov-card-name">' + escapeHtml(a.name) + ' ' + tags + '</div><div class="prov-card-sub">' + escapeHtml(sub) + '</div></div></div>';
+    }).join('');
+  }
+  function agentModelOptions(sel, current) {
+    if (!sel) return;
+    var cur = current ? current.provider_id + '|' + current.model_id : '';
+    var html = '<option value="">不指定（沿用目前選的模型）</option>';
+    var found = !cur;
+    MODEL_GROUPS.forEach(function(g) {
+      if (!g.models.length) return;
+      html += '<optgroup label="' + escapeHtml(g.provider.name) + '">' + g.models.map(function(m) {
+        var v = g.provider.id + '|' + m.id;
+        if (v === cur) found = true;
+        return '<option value="' + escapeHtml(v) + '"' + (v === cur ? ' selected' : '') + '>' + escapeHtml(m.name) + (m.caps && m.caps.vision ? ' 👁' : '') + '</option>';
+      }).join('') + '</optgroup>';
+    });
+    if (!found) html += '<option value="' + escapeHtml(cur) + '" selected>' + escapeHtml(current.model_id) + '（已不在清單）</option>';
+    sel.innerHTML = html;
+  }
+  function permSelect(attr, key, value, allowInherit) {
+    var opts = (allowInherit ? [['', '依群組設定']] : []).concat([['auto', PERM_LABEL.auto], ['ask', PERM_LABEL.ask], ['deny', PERM_LABEL.deny]]);
+    return '<select class="form-input" ' + attr + '="' + escapeHtml(key) + '">' + opts.map(function(o) { return '<option value="' + o[0] + '"' + ((value || '') === o[0] ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select>';
+  }
+  function openAgentEditor(id) {
+    agentEditingId = id || '';
+    renderAgentList();
+    var ed = document.getElementById('agent-editor');
+    if (ed) ed.hidden = !agentEditingId;
+    var a = agentById(agentEditingId);
+    if (!a) return;
+    var set = function(elId, v) { var el = document.getElementById(elId); if (el) el.value = v == null ? '' : v; };
+    set('agent-icon', a.icon || '');
+    set('agent-name', a.name || '');
+    set('agent-prompt', a.prompt || '');
+    set('agent-temp', a.temperature == null ? '' : a.temperature);
+    set('agent-effort', a.effort || '');
+    set('agent-tool-rule', a.tool_rule || '');
+    agentModelOptions(document.getElementById('agent-model'), a.model);
+    var title = document.getElementById('agent-editor-title');
+    if (title) title.textContent = (a.builtin ? '內建角色：' : '自訂 Agent：') + a.name;
+    var reset = document.getElementById('agent-reset-btn'); if (reset) reset.hidden = !a.builtin;
+    var del = document.getElementById('agent-delete-btn'); if (del) del.hidden = !!a.builtin;
+    var perms = a.permissions || { groups: {}, mcp: {}, tools: {} };
+    var pBox = document.getElementById('agent-perms');
+    if (pBox) {
+      pBox.innerHTML = ['web', 'fetch', 'docs_read', 'docs_write', 'mcp'].map(function(g) {
+        return '<div class="agent-perm-row"><span>' + escapeHtml(PERM_GROUP_LABEL[g]) + '</span>' + permSelect('data-perm-group', g, (perms.groups || {})[g] || 'ask', false) + '</div>';
+      }).join('') + (AGENT_TOOLS.servers || []).map(function(sv) {
+        return '<div class="agent-perm-row"><span>MCP：' + escapeHtml(sv.name) + '</span>' + permSelect('data-perm-mcp', sv.id, (perms.mcp || {})[sv.id] || '', true) + '</div>';
+      }).join('');
+    }
+    var tBox = document.getElementById('agent-tool-perms');
+    if (tBox) {
+      var tools = AGENT_TOOLS.tools || [];
+      tBox.innerHTML = tools.length ? tools.map(function(t) {
+        return '<div class="agent-perm-row"><span title="' + escapeHtml(t.description || '') + '">' + escapeHtml(t.name) + '　<small class="settings-hint">' + escapeHtml(t.server_name || '') + '</small></span>' + permSelect('data-perm-tool', t.name, (perms.tools || {})[t.name] || '', true) + '</div>';
+      }).join('') : '<p class="settings-hint">目前沒有可用的工具。</p>';
+    }
+    setAgentStatus('', false);
+  }
+  function agentEditorValues() {
+    var get = function(id) { var el = document.getElementById(id); return el ? el.value : ''; };
+    var groups = {}, mcp = {}, tools = {};
+    document.querySelectorAll('#agent-perms [data-perm-group]').forEach(function(s) { groups[s.getAttribute('data-perm-group')] = s.value; });
+    document.querySelectorAll('#agent-perms [data-perm-mcp]').forEach(function(s) { if (s.value) mcp[s.getAttribute('data-perm-mcp')] = s.value; });
+    document.querySelectorAll('#agent-tool-perms [data-perm-tool]').forEach(function(s) { if (s.value) tools[s.getAttribute('data-perm-tool')] = s.value; });
+    var mv = get('agent-model');
+    var bar = mv.indexOf('|');
+    var temp = get('agent-temp').trim();
+    return {
+      name: get('agent-name').trim().slice(0, 60), icon: get('agent-icon').trim().slice(0, 8), prompt: get('agent-prompt'),
+      model: bar > 0 ? { provider_id: mv.slice(0, bar), model_id: mv.slice(bar + 1) } : null,
+      temperature: temp === '' ? null : Math.min(2, Math.max(0, Number(temp) || 0)),
+      effort: get('agent-effort'), tool_rule: get('agent-tool-rule'),
+      permissions: { groups: groups, mcp: mcp, tools: tools }
+    };
+  }
+  async function putAgents(extra, msg) {
+    try {
+      var r = await storeFetch('PUT', '/api/agents', Object.assign({ overrides: AGENTS_SETTING.overrides, custom: AGENTS_SETTING.custom, lang: agentLang() }, extra || {}));
+      applyAgentsPayload(r);
+      renderAgentList();
+      if (agentEditingId && agentById(agentEditingId)) openAgentEditor(agentEditingId); else openAgentEditor('');
+      setAgentStatus(msg || '已儲存', false);
+    } catch(e) { setAgentStatus('儲存失敗：' + (e.message || ''), true); }
+  }
+  async function saveAgent() {
+    var a = agentById(agentEditingId);
+    if (!a) return;
+    var v = agentEditorValues();
+    if (a.builtin) {
+      var o = { permissions: v.permissions, model: v.model, temperature: v.temperature, effort: v.effort, tool_rule: v.tool_rule };
+      if (v.name && v.name !== a.default_name) o.name = v.name;
+      if (v.icon) o.icon = v.icon;
+      if (v.prompt !== a.default_prompt) o.prompt = v.prompt;
+      AGENTS_SETTING.overrides[a.id] = o;
+    } else {
+      if (!v.name) { setAgentStatus('請輸入名稱', true); return; }
+      AGENTS_SETTING.custom = AGENTS_SETTING.custom.map(function(c) { return c.id === a.id ? Object.assign({ id: a.id }, v) : c; });
+    }
+    await putAgents(null, '已儲存：' + (v.name || a.name));
+  }
+  function newAgentId() { return 'a' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5); }
+  async function createAgent(from) {
+    var base = from || { name: '新 Agent', icon: '🤖', prompt: '', model: null, temperature: null, effort: '', tool_rule: '', permissions: {} };
+    var id = newAgentId();
+    AGENTS_SETTING.custom.push(Object.assign({}, base, { id: id }));
+    agentEditingId = id;
+    await putAgents(null, from ? '已複製，可以開始修改。' : '已新增 Agent，填好名稱與系統提示後按「儲存」。');
+  }
+  async function agentButtons(ev) {
+    var id = ev.target && ev.target.id;
+    var a = agentById(agentEditingId);
+    if (id === 'agent-new-btn') return createAgent(null);
+    if (id === 'agent-back-btn') return openAgentEditor('');
+    if (!a) return;
+    if (id === 'agent-save-btn') return saveAgent();
+    if (id === 'agent-dup-btn') { var v = agentEditorValues(); v.name = (v.name || a.name) + '（副本）'; return createAgent(v); }
+    if (id === 'agent-reset-btn' && a.builtin) {
+      if (!window.confirm('把「' + a.name + '」還原成預設？')) return;
+      delete AGENTS_SETTING.overrides[a.id];
+      return putAgents(null, '已還原預設');
+    }
+    if (id === 'agent-delete-btn' && !a.builtin) {
+      if (!window.confirm('刪除 Agent「' + a.name + '」？')) return;
+      AGENTS_SETTING.custom = AGENTS_SETTING.custom.filter(function(c) { return c.id !== a.id; });
+      agentEditingId = '';
+      return putAgents(null, '已刪除');
+    }
+  }
+  async function loadAgentsPane() {
+    var box = document.getElementById('agent-list');
+    if (!box) return;
+    var nb = document.getElementById('agent-new-btn'); if (nb) nb.disabled = !serverMode();
+    if (!serverMode()) { renderAgentList(); return; }
+    try {
+      var r = await storeFetch('GET', '/api/agents?lang=' + encodeURIComponent(agentLang()));
+      applyAgentsPayload(r);
+      try { var tp = await storeFetch('GET', '/api/tool-policy'); AGENT_TOOLS = { tools: tp.tools || [], servers: tp.servers || [] }; } catch(e2) {}
+      renderAgentList();
+      if (agentEditingId && agentById(agentEditingId)) openAgentEditor(agentEditingId);
+    } catch(e) { setAgentStatus('讀取失敗：' + (e.message || ''), true); }
+  }
+  function initAgentsUI() {
+    var list = document.getElementById('agent-list');
+    if (list && !list._bound) {
+      list._bound = true;
+      list.addEventListener('click', function(ev) { var c = ev.target.closest && ev.target.closest('[data-agent-id]'); if (c) openAgentEditor(c.getAttribute('data-agent-id')); });
+      list.addEventListener('keydown', function(ev) { if ((ev.key === 'Enter' || ev.key === ' ') && ev.target.getAttribute('data-agent-id')) { ev.preventDefault(); openAgentEditor(ev.target.getAttribute('data-agent-id')); } });
+    }
+    ['agent-new-btn', 'agent-back-btn', 'agent-save-btn', 'agent-dup-btn', 'agent-reset-btn', 'agent-delete-btn'].forEach(function(id) {
+      var el = document.getElementById(id); if (el) el.addEventListener('click', agentButtons);
+    });
+  }
+
+  // ── 工具規則（settings.tool_policy）─────────────────────────
+  var TP = null; // {policy, default_rule, tools, servers}
+  var TP_ORDER = [];
+  var TP_ROLE_LABEL = { '': '自動', search: '搜尋', fetch: '讀取網頁', code: '執行程式', docs: '文件', other: '其他' };
+  function tpRoleSelect(key, value, autoRole) {
+    return '<select class="form-input" data-tp-role="' + escapeHtml(key) + '" title="分類">' + ['', 'search', 'fetch', 'code', 'docs', 'other'].map(function(r) {
+      var label = r ? TP_ROLE_LABEL[r] : '自動' + (autoRole ? '（' + (TP_ROLE_LABEL[autoRole] || '其他') + '）' : '');
+      return '<option value="' + r + '"' + ((value || '') === r ? ' selected' : '') + '>' + escapeHtml(label) + '</option>';
+    }).join('') + '</select>';
+  }
+  function renderToolRules() {
+    var box = document.getElementById('tp-tools');
+    if (!box || !TP) return;
+    var ov = (TP.policy && TP.policy.role_overrides) || {};
+    var byName = {};
+    (TP.tools || []).forEach(function(t) { byName[t.name] = t; });
+    var servers = (TP.servers || []).map(function(sv) {
+      return '<div class="tp-row"><div class="tp-row-main"><b>MCP 伺服器：' + escapeHtml(sv.name) + '</b><small>套用到這個伺服器的全部工具</small></div>' + tpRoleSelect(sv.id, ov[sv.id] || '', '') + '</div>';
+    }).join('');
+    var rows = TP_ORDER.filter(function(n) { return byName[n]; }).map(function(n, i, arr) {
+      var t = byName[n];
+      return '<div class="tp-row" data-tp-row="' + escapeHtml(n) + '"><div class="tp-row-main">' + escapeHtml(n) + '<small>' + escapeHtml((t.server_name ? t.server_name + '・' : '') + (t.description || '')) + '</small></div>' +
+        tpRoleSelect(n, ov[n] || '', t.auto_role === 'other' ? '' : t.auto_role) +
+        '<button type="button" class="topbar-action-btn" data-tp-move="' + escapeHtml(n) + '" data-dir="-1" title="提高優先"' + (i === 0 ? ' disabled' : '') + '>↑</button>' +
+        '<button type="button" class="topbar-action-btn" data-tp-move="' + escapeHtml(n) + '" data-dir="1" title="降低優先"' + (i === arr.length - 1 ? ' disabled' : '') + '>↓</button></div>';
+    }).join('');
+    box.innerHTML = servers + (rows || '<p class="settings-hint">目前沒有可用的工具（文件工具、網路搜尋或 MCP 都未開啟）。</p>');
+  }
+  async function loadToolRulesPane() {
+    if (!document.getElementById('tp-tools')) return;
+    var save = document.getElementById('tp-save-btn'); if (save) save.disabled = !serverMode();
+    if (!serverMode()) { p5Status('tp-status', '需要伺服器儲存（DATABASE_URL）才能設定工具規則。', true); return; }
+    try {
+      TP = await storeFetch('GET', '/api/tool-policy');
+      var p = TP.policy || {};
+      var set = function(id, v) { var el = document.getElementById(id); if (el) el.value = v; };
+      set('tp-mode', p.mode || 'auto');
+      set('tp-max-rounds', p.max_rounds || 8);
+      var par = document.getElementById('tp-parallel'); if (par) par.checked = p.parallel !== false;
+      set('tp-rule', p.rule_text || TP.default_rule || '');
+      var ruleEl = document.getElementById('tp-rule');
+      if (ruleEl) ruleEl.placeholder = TP.default_rule ? '' : '目前的工具組合不需要額外規則；可自行輸入，例如「抓網頁優先用 X」。';
+      var pri = Array.isArray(p.priority) ? p.priority : [];
+      var names = (TP.tools || []).map(function(t) { return t.name; });
+      TP_ORDER = pri.filter(function(n) { return names.indexOf(n) >= 0; }).concat(names.filter(function(n) { return pri.indexOf(n) < 0; }));
+      renderToolRules();
+      p5Status('tp-status', '', false);
+    } catch(e) { p5Status('tp-status', '讀取失敗：' + (e.message || ''), true); }
+  }
+  async function saveToolRules() {
+    if (!TP) return;
+    var get = function(id) { var el = document.getElementById(id); return el ? el.value : ''; };
+    var ov = {};
+    document.querySelectorAll('#tp-tools [data-tp-role]').forEach(function(s) { if (s.value) ov[s.getAttribute('data-tp-role')] = s.value; });
+    var rule = get('tp-rule');
+    var body = {
+      mode: get('tp-mode') || 'auto',
+      max_rounds: Math.min(20, Math.max(1, Math.floor(Number(get('tp-max-rounds')) || 8))),
+      parallel: !!(document.getElementById('tp-parallel') || {}).checked,
+      // 與預設規則相同就存空字串：之後會隨可用工具自動更新
+      rule_text: rule.trim() === String(TP.default_rule || '').trim() ? '' : rule,
+      role_overrides: ov,
+      priority: TP_ORDER.slice(0, 100)
+    };
+    try {
+      TP = await storeFetch('PUT', '/api/tool-policy', body);
+      var set = function(id, v) { var el = document.getElementById(id); if (el) el.value = v; };
+      set('tp-rule', TP.policy.rule_text || TP.default_rule || '');
+      renderToolRules();
+      p5Status('tp-status', '已儲存工具規則。', false);
+    } catch(e) { p5Status('tp-status', '儲存失敗：' + (e.message || ''), true); }
+  }
+  function initToolRulesUI() {
+    var box = document.getElementById('tp-tools');
+    if (box && !box._bound) {
+      box._bound = true;
+      box.addEventListener('click', function(ev) {
+        var b = ev.target.closest && ev.target.closest('[data-tp-move]');
+        if (!b) return;
+        var n = b.getAttribute('data-tp-move'), d = Number(b.getAttribute('data-dir')) || 0;
+        var i = TP_ORDER.indexOf(n), j = i + d;
+        if (i < 0 || j < 0 || j >= TP_ORDER.length) return;
+        TP_ORDER[i] = TP_ORDER[j]; TP_ORDER[j] = n;
+        // 保留畫面上尚未儲存的分類選擇
+        if (TP && TP.policy) {
+          var ov = {};
+          document.querySelectorAll('#tp-tools [data-tp-role]').forEach(function(s) { if (s.value) ov[s.getAttribute('data-tp-role')] = s.value; });
+          TP.policy.role_overrides = ov;
+        }
+        renderToolRules();
+      });
+    }
+    var reset = document.getElementById('tp-rule-reset');
+    if (reset) reset.addEventListener('click', function() { var el = document.getElementById('tp-rule'); if (el && TP) el.value = TP.default_rule || ''; p5Status('tp-status', '已填入預設規則，按「儲存工具規則」生效。', false); });
+    var save = document.getElementById('tp-save-btn');
+    if (save) save.addEventListener('click', saveToolRules);
   }
   async function loadEmbeddingPane() {
     var card = document.getElementById('embed-card');
@@ -4075,6 +4875,21 @@ body:has(.art-panel.open) .tap-builder-pill { width: 32px; padding: 0; justify-c
   var DOC_READ_TOOLS = { docs__list: 1, docs__search: 1, docs__read: 1, web__search: 1, docs__create_folder: 1 };
   var DOC_WRITE_TOOLS = { docs__save: 1, docs__edit: 1, docs__delete: 1 };
   function isAutoTool(name) { return !!DOC_READ_TOOLS[name]; }
+  // 伺服器依目前 Agent 權限回報每個工具的核准方式（X-Tool-Policies：auto＝自動執行、ask＝每次詢問；禁止的工具不會提供給模型）
+  var toolRun = { policies: null, maxRounds: 8, parallel: true };
+  function readToolHeaders(resp) {
+    if (!resp || !resp.headers) return;
+    var pol = resp.headers.get('x-tool-policies');
+    if (pol) { try { toolRun.policies = JSON.parse(decodeURIComponent(pol)) || null; } catch(e) {} }
+    var mr = Number(resp.headers.get('x-tool-max-rounds'));
+    if (mr >= 1 && mr <= 20) toolRun.maxRounds = Math.floor(mr);
+    var par = resp.headers.get('x-tool-parallel');
+    if (par === '0' || par === '1') toolRun.parallel = par === '1';
+  }
+  function toolPolicy(name) {
+    if (toolRun.policies && (toolRun.policies[name] === 'auto' || toolRun.policies[name] === 'ask')) return toolRun.policies[name];
+    return isAutoTool(name) ? 'auto' : 'ask';
+  }
   function docSaveConfirmHtml(call) {
     var a = {};
     try { a = JSON.parse(call.arguments || '{}') || {}; } catch(e) { a = {}; }
@@ -4223,6 +5038,7 @@ body:has(.art-panel.open) .tap-builder-pill { width: 32px; padding: 0; justify-c
   function newMid() { return 'm' + Date.now().toString(36) + Math.random().toString(36).slice(2, 10); }
   // 工具回合上限：第 MAX_TOOL_ROUNDS 回合的後續請求不再送工具（tools_exhausted），強制模型根據已取得的結果回答
   var MAX_TOOL_ROUNDS = 8;
+  var MAX_TOOL_ROUNDS_CAP = 20; // 「工具規則」可調整回合上限（伺服器以 X-Tool-Max-Rounds 告知）
   var DUP_TOOL_NOTE = '（與先前相同的呼叫，結果同上，請直接使用先前結果）';
   // 參數 JSON 正規化（鍵排序、去空白）；不是 JSON 時用原字串
   function canonJson(v) {
@@ -4307,7 +5123,7 @@ body:has(.art-panel.open) .tap-builder-pill { width: 32px; padding: 0; justify-c
   function searchStatusNote(status) {
     var st = String(status || '');
     if (!st || st === 'off' || st === 'ok' || st === 'cached' || st === 'reused') return '';
-    if (st === 'no_key') return '網路搜尋未執行：未設定搜尋 Key（設定 → 供應商 →「網頁搜尋」）';
+    if (st === 'no_key') return '網路搜尋未執行：未設定搜尋 Key（設定 →「網路搜尋」）';
     if (st === 'skipped') return '網路搜尋未執行：訊息太短或不需要搜尋';
     if (st === 'timeout') return '網路搜尋失敗：逾時';
     var m = /^search_http_(\d+)$/.exec(st);
@@ -4326,14 +5142,18 @@ body:has(.art-panel.open) .tap-builder-pill { width: 32px; padding: 0; justify-c
     var turns = [], roundMid = '';
     var seen = {}; // 同一輪問答的工具呼叫去重：key → 先前結果
     var text = firstText, calls = firstCalls, col = contentCol, tc = textContainer, resp = null, srcs = null;
+    var agentId = basePayload.agent_id || undefined;
     for (var round = 0; calls.length; round++) {
       var results = [];
       for (var i = 0; i < calls.length; i++) {
         var c = calls[i];
         if (!c.id) c.id = 'call_' + round + '_' + i;
+        // 工具規則：不允許一次呼叫多個工具時，只執行第一個
+        if (i > 0 && !toolRun.parallel) { results.push({ id: c.id, content: '一次只能執行一個工具；請根據第一個工具的結果再決定下一步。' }); continue; }
         var key = toolCallKey(c.name, c.arguments);
-        var dedupe = isAutoTool(c.name) || !!DOC_WRITE_TOOLS[c.name];
-        if (isAutoTool(c.name)) {
+        var pol = toolPolicy(c.name);
+        var dedupe = pol === 'auto' || isAutoTool(c.name) || !!DOC_WRITE_TOOLS[c.name];
+        if (pol === 'auto') {
           // 唯讀文件工具：不顯示確認卡，只留一行小字（工具名＋重點參數）
           var label = toolCallLabel(c.name, c.arguments);
           var line = document.createElement('div');
@@ -4346,11 +5166,14 @@ body:has(.art-panel.open) .tap-builder-pill { width: 32px; padding: 0; justify-c
             continue;
           }
           try {
-            var ra = await storeFetch('POST', '/api/tools/call', { name: c.name, arguments: c.arguments });
+            var ra = await storeFetch('POST', '/api/tools/call', { name: c.name, arguments: c.arguments, agent_id: agentId });
             results.push({ id: c.id, content: (ra.result.is_error ? '工具回報錯誤：' : '') + ra.result.content });
             line.textContent = label + ' → ' + (ra.result.summary || (ra.result.is_error ? '工具回報錯誤。' : '完成'));
             if (!ra.result.is_error) seen[key] = 1;
             if (!ra.result.is_error && ra.result.project) applyServerProject(ra.result.project);
+            // Agent 設為「自動執行」的寫入工具：同樣更新本機文件快取
+            if (!ra.result.is_error && ra.result.item) applyServerDoc(ra.result.item);
+            if (!ra.result.is_error && ra.result.deleted_id) removeLocalDoc(ra.result.deleted_id);
             // 網路搜尋結果的來源：併入回答下方的來源框（之後只顯示回答中實際引用的）
             if (!ra.result.is_error && Array.isArray(ra.result.sources)) srcs = mergeSources(srcs, ra.result.sources);
           } catch(e) {
@@ -4380,7 +5203,7 @@ body:has(.art-panel.open) .tap-builder-pill { width: 32px; padding: 0; justify-c
           note.textContent = '執行中…';
           ans.box.appendChild(note);
           try {
-            var r = await storeFetch('POST', '/api/tools/call', { name: c.name, arguments: c.arguments });
+            var r = await storeFetch('POST', '/api/tools/call', { name: c.name, arguments: c.arguments, agent_id: agentId });
             results.push({ id: c.id, content: (r.result.is_error ? '工具回報錯誤：' : '') + r.result.content });
             note.textContent = r.result.is_error ? ('工具回報錯誤' + (r.result.content ? '：' + String(r.result.content).slice(0, 200) : '。')) : (r.result.summary || '已執行。');
             if (!r.result.is_error && r.result.item) applyServerDoc(r.result.item);
@@ -4395,7 +5218,7 @@ body:has(.art-panel.open) .tap-builder-pill { width: 32px; padding: 0; justify-c
       }
       turns.push({ content: text || '', tool_calls: calls.map(function(c) { return { id: c.id, name: c.name, arguments: c.arguments || '{}' }; }), results: results });
       // 已用完回合：最後這次請求不送工具，伺服器把工具結果轉成文字並要求直接回答
-      var lastRound = round >= MAX_TOOL_ROUNDS - 1;
+      var lastRound = round >= Math.min(MAX_TOOL_ROUNDS_CAP, toolRun.maxRounds || MAX_TOOL_ROUNDS) - 1;
       roundMid = newMid();
       // 沿用首輪的 search_web；首輪搜尋結果（search_context）一起送回，伺服器不重新搜尋（不重複計費）
       var payload2 = Object.assign({}, basePayload, { tool_turns: turns, search_web: !!basePayload.search_web });
@@ -4408,6 +5231,7 @@ body:has(.art-panel.open) .tap-builder-pill { width: 32px; padding: 0; justify-c
       if (tc) tc.innerHTML = '<span class="pulse-cursor"></span>';
       var out = await streamToolRound(payload2, tc);
       resp = out.resp; text = out.text; calls = out.calls;
+      readToolHeaders(resp);
       if (lastRound) {
         calls = [];
         if (!text.trim()) {
@@ -5074,9 +5898,11 @@ body:has(.art-panel.open) .tap-builder-pill { width: 32px; padding: 0; justify-c
     var nl = String.fromCharCode(10);
     var fullPrompt = promptText;
     var pendingImage = null;
+    var pendingImageName = '';
     if (attachedFile) {
       if (attachedFile.kind === 'image') {
         pendingImage = attachedFile.dataUrl;
+        pendingImageName = attachedFile.name || '';
         fullPrompt = promptText || t('imageAttached');
       } else {
         fullPrompt = '[DOCUMENTO ADJUNTO: ' + attachedFile.name + ']:' + nl + attachedFile.content + nl + nl + (promptText || 'Analiza este documento.');
@@ -5125,6 +5951,8 @@ body:has(.art-panel.open) .tap-builder-pill { width: 32px; padding: 0; justify-c
       var provider = activeProvider();
       var useServerProvider = serverMode() && !!selectedProviderId;
       if (serverMode() ? (!useServerProvider || !selectedModel || (MODEL_GROUPS.length && !findModel(selectedProviderId, selectedModel))) : !provider) throw new Error(NO_MODEL_MSG);
+      // 圖片只送給支援視覺（👁）的模型；伺服器也會再檢查
+      if (pendingImage && !currentModelVision()) throw new Error(NO_VISION_MSG);
       var headers = { 'Content-Type': 'application/json' };
       var snippets = [];
       if (localStorage.getItem('ta_use_docs') !== '0' && serverMode() && documents.length) {
@@ -5153,11 +5981,13 @@ body:has(.art-panel.open) .tap-builder-pill { width: 32px; padding: 0; justify-c
           prompt: fullPrompt,
           model: resolvedModel,
           temperature: temperature,
-          custom_prompt: [projectContext(), (window.TAP ? TAP.roleContext() : ''), langInstr, toneInstr, customPrompt].filter(Boolean).join('\n'),
+          // Agent／角色：伺服器模式送 agent_id，由伺服器從設定載入系統提示與權限；本機模式沿用前端角色文字
+          custom_prompt: [projectContext(), (window.TAP && !currentAgentId() ? TAP.roleContext() : ''), langInstr, toneInstr, customPrompt].filter(Boolean).join('\n'),
           knowledge_snippets: snippets,
           search_web: isWebSearch && !pendingImage,
+          // 歷史訊息不重送圖片：伺服器會把有圖片的訊息標成「[圖片]」
           chat_history: chats[currentChatId].messages.slice(-8).map(function(m) {
-            return { role: m.role, content: m.content };
+            return m.image ? { role: m.role, content: m.content, image: true } : { role: m.role, content: m.content };
           }),
           length_mode: currentLength,
           locale: (window.TA && TA.lang) ? TA.lang() : 'es',
@@ -5168,14 +5998,17 @@ body:has(.art-panel.open) .tap-builder-pill { width: 32px; padding: 0; justify-c
         };
       serverContextPayload(payload);
       if (useServerProvider) payload.provider_id = selectedProviderId;
+      if (currentAgentId()) payload.agent_id = currentAgentId();
       // 伺服器端保存回答：關掉或重新整理頁面，回答仍會寫進對話（以 mid 去重）
       if (serverMode() && localStorage.getItem('ta_ephemeral') !== '1' && !chats[currentChatId].ephemeral && /^[A-Za-z0-9_-]{1,100}$/.test(String(currentChatId))) {
         payload.persist = { conversation_id: String(currentChatId), title: chats[currentChatId].title || '', project_id: chats[currentChatId].projectId || null,
-          user: pendingImage ? null : { mid: userMid, content: userLabel, at: userAt }, assistant_mid: aiMid };
+          user: { mid: userMid, content: userLabel, at: userAt, attachments: pendingImage ? [{ type: 'image', name: pendingImageName || 'image.jpg', mime: 'image/jpeg' }] : undefined }, assistant_mid: aiMid };
       }
       else if (provider) payload.provider = { baseUrl: provider.baseUrl, apiKey: provider.apiKey, model: provider.model || selectedModel };
       if (window.TAP) { var tapPreset = TAP.rolePreset(); if (tapPreset) payload.role_preset = tapPreset; }
-      if (pendingImage) payload.image = { dataUrl: pendingImage };
+      // 圖片只放在本輪（OpenAI content parts，由伺服器組裝）；資料庫只存「有圖片」的標記，不存 base64
+      if (pendingImage) payload.images = [pendingImage];
+      toolRun.policies = null; toolRun.maxRounds = MAX_TOOL_ROUNDS; toolRun.parallel = true;
       var response = await fetch('/api/chat', {
         method: 'POST',
         headers: headers,
@@ -5186,6 +6019,7 @@ body:has(.art-panel.open) .tap-builder-pill { width: 32px; padding: 0; justify-c
         var errJson = await response.json().catch(function() { return {}; });
         throw new Error(errJson.message || errJson.error || ('HTTP ' + response.status));
       }
+      readToolHeaders(response);
       var reader = response.body.getReader();
       var decoder = new TextDecoder();
       var buffer = '';
@@ -5310,6 +6144,41 @@ body:has(.art-panel.open) .tap-builder-pill { width: 32px; padding: 0; justify-c
   function abortGeneration() {
     if (abortCtl) abortCtl.abort();
   }
+  var NO_VISION_MSG = '目前模型不支援圖片，請改選有 👁 的模型';
+  // 目前模型是否支援影像輸入（模型能力 caps.vision；本機模式交給伺服器判斷）
+  function currentModelVision() {
+    if (!serverMode() || !MODEL_GROUPS.length) return true;
+    var f = findModel(selectedProviderId, selectedModel);
+    return !!(f && f.model.caps && f.model.caps.vision);
+  }
+  // 目前 Agent（伺服器模式且角色清單來自伺服器時才送 agent_id）
+  function currentAgentId() {
+    try { return serverMode() && window.TAP && TAP.agentId ? (TAP.agentId() || '') : ''; } catch(e) { return ''; }
+  }
+  function modelCapsHtml(m) {
+    var c = m && m.caps;
+    if (!c) return '';
+    var out = '';
+    if (c.vision) out += '<span class="model-cap" title="支援圖片輸入">👁 視覺</span>';
+    if (c.tools === false) out += '<span class="model-cap" title="不支援工具呼叫">🛠✕</span>';
+    if (c.reasoning === false) out += '<span class="model-cap" title="不送推理參數">🧠✕</span>';
+    return out;
+  }
+  // 已附加圖片但換成不支援視覺的模型：提示使用者
+  function paintVisionNotice() {
+    var host = document.getElementById('attached-badge');
+    var note = document.getElementById('vision-notice');
+    var need = !!(attachedFile && attachedFile.kind === 'image' && !currentModelVision());
+    if (!need) { if (note) note.remove(); return; }
+    if (!note && host && host.parentNode) {
+      note = document.createElement('div');
+      note.id = 'vision-notice';
+      note.className = 'vision-notice';
+      note.setAttribute('role', 'alert');
+      host.parentNode.insertBefore(note, host.nextSibling);
+    }
+    if (note) note.textContent = NO_VISION_MSG;
+  }
   function currentModelMeta() {
     if (MODEL_GROUPS.length) {
       var f = findModel(selectedProviderId, selectedModel);
@@ -5334,7 +6203,7 @@ body:has(.art-panel.open) .tap-builder-pill { width: 32px; padding: 0; justify-c
           var active = g.provider.id === selectedProviderId && m.id === selectedModel;
           var desc = m.name !== m.id ? m.id : '';
           return '<button type="button" class="model-option' + (active ? ' active' : '') + '" data-model="' + escapeHtml(g.provider.id + '|' + m.id) + '" role="option">' +
-            '<div class="model-option-name">' + escapeHtml(m.name) + '</div>' + (desc ? '<div class="model-option-desc">' + escapeHtml(desc) + '</div>' : '') + '</button>';
+            '<div class="model-option-name">' + escapeHtml(m.name) + modelCapsHtml(m) + '</div>' + (desc ? '<div class="model-option-desc">' + escapeHtml(desc) + '</div>' : '') + '</button>';
         }).join('');
       }).join('');
       return;
@@ -5358,6 +6227,7 @@ body:has(.art-panel.open) .tap-builder-pill { width: 32px; padding: 0; justify-c
     try { localStorage.setItem('ta_model', id); } catch(e) {}
     scheduleSync();
     renderModelPicker();
+    try { paintVisionNotice(); } catch(e) {}
     var picker = document.getElementById('model-picker');
     if (picker) picker.classList.remove('open');
     var btn = document.getElementById('model-picker-btn');
@@ -6328,7 +7198,9 @@ body:has(.art-panel.open) .tap-builder-pill { width: 32px; padding: 0; justify-c
     if (!f) return;
     if (/^image\//.test(f.type)) {
       if (f.size > 8 * 1024 * 1024) return alert(t('maxImage'));
-      compressImageFile(f, 1280, 0.72).then(function(dataUrl) {
+      // 只有支援視覺（👁）的模型能附加圖片
+      if (!currentModelVision()) { showComposerNotice(NO_VISION_MSG); return; }
+      compressImageFile(f, 1568, 0.85).then(function(dataUrl) {
         attachedFile = { name: f.name, kind: 'image', dataUrl: dataUrl, mime: 'image/jpeg' };
         paintAttachedBadge(attachedFile);
       }).catch(function() { alert(t('error')); });
@@ -6346,7 +7218,24 @@ body:has(.art-panel.open) .tap-builder-pill { width: 32px; padding: 0; justify-c
     var f = e.target.files[0];
     attachDroppedFile(f);
   }
+  function showComposerNotice(text) {
+    var host = document.getElementById('attached-badge') || document.getElementById('prompt-input');
+    var note = document.getElementById('vision-notice');
+    if (!note && host && host.parentNode) {
+      note = document.createElement('div');
+      note.id = 'vision-notice';
+      note.className = 'vision-notice';
+      note.setAttribute('role', 'alert');
+      host.parentNode.insertBefore(note, host.nextSibling);
+    }
+    if (note) {
+      note.textContent = text;
+      clearTimeout(note._t);
+      note._t = setTimeout(function() { if (note.parentNode && !(attachedFile && attachedFile.kind === 'image' && !currentModelVision())) note.remove(); }, 6000);
+    }
+  }
   function removeAttachedFile() {
+    var vn = document.getElementById('vision-notice'); if (vn) vn.remove();
     attachedFile = null;
     var badge = document.getElementById('attached-badge');
     if (badge) badge.classList.remove('active');
@@ -6464,7 +7353,12 @@ body:has(.art-panel.open) .tap-builder-pill { width: 32px; padding: 0; justify-c
   function showSettingsPane(id) {
     if (id === 'pane-skills') loadSkills();
     if (id === 'pane-memory') loadMemories();
-    if (id === 'pane-providers') { loadEmbeddingPane(); loadKeywordPane(); loadWebSearchPane(); loadMcpPane(); loadDocToolsSetting(); }
+    if (id === 'pane-providers') { if (serverMode()) loadServerProviders().catch(function() {}); else refreshProviderSelect(); }
+    if (id === 'pane-search') { loadWebSearchPane(); loadDocToolsSetting(); }
+    if (id === 'pane-mcp') loadMcpPane();
+    if (id === 'pane-kb') { loadEmbeddingPane(); loadKeywordPane(); loadDocToolsSetting(); }
+    if (id === 'pane-agents') loadAgentsPane();
+    if (id === 'pane-tool-rules') loadToolRulesPane();
     if (id === 'pane-data') { loadKeyStatus(); var bc = document.getElementById('backup-card'); if (bc) bc.style.display = serverMode() ? '' : 'none'; }
     document.querySelectorAll('.settings-pane').forEach(function(p) { p.classList.toggle('active', p.id === id); });
     document.querySelectorAll('.settings-nav-btn').forEach(function(b) { b.classList.toggle('active', b.getAttribute('data-pane') === id); });
@@ -6885,6 +7779,8 @@ body:has(.art-panel.open) .tap-builder-pill { width: 32px; padding: 0; justify-c
       fillLangSelect();
       renderModelPicker();
       initProviderUI();
+      initAgentsUI();
+      initToolRulesUI();
       applyI18n();
       var syncBtn = document.getElementById('sync-now-btn');
       if (syncBtn) syncBtn.addEventListener('click', syncNow);
