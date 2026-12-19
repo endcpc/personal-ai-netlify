@@ -85,7 +85,7 @@ test('frontend files: upload PDF (CJK) / DOCX / scanned PDF, knowledge search, d
   // 真的 pdf.js（Node 版）＋ 自架的 cmaps；真的 mammoth 瀏覽器版
   pdfjs.GlobalWorkerOptions.workerSrc = path.join(root, 'node_modules/pdfjs-dist/legacy/build/pdf.worker.mjs')
   w.__TA_PDFJS = pdfjs
-  w.__TA_PDFJS_BASE = path.join(root, 'public/assets/vendor/pdfjs-4.10.38') + '/'
+  w.__TA_PDFJS_BASE = path.join(root, 'public/assets/vendor/pdfjs-6.5.438') + '/'
   w.eval(read('public/assets/vendor/mammoth-1.8.0.min.js'))
   assert.equal(typeof w.mammoth.extractRawText, 'function')
 

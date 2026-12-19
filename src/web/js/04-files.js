@@ -1,7 +1,7 @@
   // ── 檔案上傳（第三階段）──────────────────────────────────────
   // 1) POST /api/files 取得 presigned PUT → 2) 瀏覽器直傳物件儲存（不經 Netlify Function）
   // 3) 瀏覽器抽文字（PDF: pdf.js、DOCX: mammoth、文字檔直接讀）→ 4) POST /api/files/:id/complete 寫入知識庫
-  var PDFJS_BASE = window.__TA_PDFJS_BASE || '/assets/vendor/pdfjs-4.10.38/'; // __TA_PDFJS_* 只給測試用
+  var PDFJS_BASE = window.__TA_PDFJS_BASE || '/assets/vendor/pdfjs-6.5.438/'; // __TA_PDFJS_* 只給測試用
   var MAMMOTH_SRC = '/assets/vendor/mammoth-1.8.0.min.js';
   var MAX_EXTRACT_CHARS = 900000;
   var serverFilesEnabled = false;
@@ -55,12 +55,13 @@
       }
       if (kind === 'pdf') {
         var pdfjs = await loadPdfjs();
-        var pdf = await pdfjs.getDocument({
+        var loadingTask = pdfjs.getDocument({
           data: new Uint8Array(await f.arrayBuffer()),
           cMapUrl: PDFJS_BASE + 'cmaps/', cMapPacked: true,
           standardFontDataUrl: PDFJS_BASE + 'standard_fonts/',
           isEvalSupported: false
-        }).promise;
+        });
+        var pdf = await loadingTask.promise;
         var parts = [], total = 0;
         for (var p = 1; p <= pdf.numPages; p++) {
           if (onStatus) onStatus('抽取文字 ' + p + '/' + pdf.numPages + ' 頁');
@@ -74,7 +75,7 @@
           if (total > MAX_EXTRACT_CHARS) break;
         }
         var pages = pdf.numPages;
-        await pdf.destroy();
+        await loadingTask.destroy(); // pdf.js 6 起 PDFDocumentProxy 沒有 destroy()
         var t2 = parts.join('\n\n').slice(0, MAX_EXTRACT_CHARS);
         // 幾乎沒有文字 → 多半是掃描檔（只有圖片），需要 OCR，第一版不處理
         return { text: t2.replace(/\s/g, '').length >= 10 ? t2 : '', extract: t2.replace(/\s/g, '').length >= 10 ? 'ok' : 'none', pages: pages };

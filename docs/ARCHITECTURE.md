@@ -134,7 +134,7 @@ Edge Functions（[limits](https://docs.netlify.com/build/edge-functions/limits/)
 - `src/storage.js`：以 WebCrypto 自寫 SigV4（不用 AWS SDK），path-style；presigned PUT/GET、HEAD、DELETE。用 AWS 官方文件的兩組範例簽章驗證正確。
 - 環境變數用 `STORAGE_*`（不用 `AWS_*`，避免與 Lambda 保留名稱衝突，屬推測，部署時確認）；本機也接受 Neon CLI 產生的 `AWS_*`。
 - API：`POST /api/files`（回 presigned PUT）→ 瀏覽器直傳 → `POST /api/files/:id/complete`（附抽出的文字）。complete 時伺服器 HEAD 檢查：物件不存在就拒絕；實際大小超過上限（presigned PUT 無法限制大小）就刪除物件。實作上文字併在 complete 一次送出，不另外呼叫 `/api/documents`。
-- 抽文字函式庫**自架**在 `/assets/vendor/`（pdf.js 4.10.38 含中文 CMap、mammoth 1.8.0），build 時從 npm 複製，按需載入；CSP 不必開放 CDN，只在 `connect-src` 加上物件儲存的 origin。
+- 抽文字函式庫**自架**在 `/assets/vendor/`（pdf.js 6.5.438 含中文 CMap、mammoth 1.8.0），build 時從 npm 複製，按需載入；CSP 不必開放 CDN，只在 `connect-src` 加上物件儲存的 origin。
 - 掃描型 PDF：可抽文字少於 10 字視為無文字層，只保存檔案、標示「無文字層」，不做 OCR。
 - 前端：知識庫「匯入檔案」改走上傳（PDF、DOCX、文字檔）；專案編輯視窗的檔案也一樣，按儲存時先確認專案已在伺服器，再帶 `project_id` 上傳。檔案清單可下載（5 分鐘 presigned GET）與刪除（物件＋知識庫文件一起刪）。
 - 本機快取只存檔案文件的前 3000 字（`full=compact`），全文留在伺服器做檢索，避免 localStorage 爆量；這類文件前端不回寫。
